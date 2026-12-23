@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EDGECASE | 2–6 Player Platform Fighter — tykoe.com</title>
+  <meta name="description" content="Edgecase is a deterministic 2–6 player PC platform fighter with fixed-point physics, UDP rollback netcode, 12-slot roster, 8 stages, and native Windows & Linux builds.">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tykoe.com/edgecase/">
+  <meta property="og:title" content="EDGECASE — 2–6 Player Platform Fighter">
+  <meta property="og:description" content="Deterministic fixed-point PC platform fighter with rollback netcode, 12-slot roster, 8 sloped stages, and 2 MB native Windows & Linux downloads.">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="EDGECASE — 2–6 Player Platform Fighter">
+  <meta name="twitter:description" content="Deterministic 2–6 player PC platform fighter with rollback netcode and native Windows & Linux builds.">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%230B0C0E'/%3E%3Cpolygon points='50,12 86,32 86,68 50,88 14,68 14,32' fill='none' stroke='%23FA7A1E' stroke-width='7'/%3E%3Cpolygon points='50,27 72,50 50,73 28,50' fill='%23FACC15'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Science+Gothic:wght@400..800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    @layer base, layout, components, utilities;
+
+    :root {
+      color-scheme: dark;
+
+      /* Edgecase + Tykoe canonical design tokens */
+      --bg-void: #0B0C0E;
+      --bg-panel: #121417;
+      --bg-card: #1A1D22;
+      --bg-card-hover: #22262E;
+      --bg-input: #0F1115;
+
+      --border-subtle: #272B33;
+      --border-strong: #3A404C;
+
+      --text-primary: #F3F4F6;
+      --text-secondary: #B0B7C3;
+      --text-muted: #8E97A8;
+
+      --accent-orange: #FA7A1E;
+      --accent-orange-hover: #FB923C;
+      --accent-orange-active: #EA580C;
+      --accent-amber: #FACC15;
+      --accent-cyan: #22D3EE;
+      --accent-emerald: #22C55E;
+      --accent-crimson: #F25050;
+      --accent-violet: #A78BFA;
+
+      --font-display: 'Science Gothic', system-ui, -apple-system, sans-serif;
+      --font-mono: 'Space Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+      --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --max-w: 1120px;
+    }
+
+    @layer base {
+      html {
+        background-color: var(--bg-void);
+        color: var(--text-primary);
+        font-family: var(--font-sans);
+        line-height: 1.6;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-block-size: 100dvh;
+        display: flex;
+        flex-direction: column;
+        background:
+          radial-gradient(ellipse 80% 45% at 50% -10%, color-mix(in oklab, var(--accent-orange) 18%, transparent), transparent 70%),
+          radial-gradient(ellipse 55% 40% at 85% 18%, color-mix(in oklab, var(--accent-cyan) 9%, transparent), transparent 65%),
+          var(--bg-void);
+        overflow-x: clip;
+      }
+
+      h1, h2, h3 {
+        margin: 0;
+        line-height: 1.15;
+        letter-spacing: 0.02em;
+      }
+
+      p {
+        margin: 0;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      :where(a:any-link, button, summary, [tabindex="0"]):focus-visible {
+        outline: 2px solid var(--accent-amber);
+        outline-offset: 3px;
+      }
+    }
+
+    @layer layout {
+      .container {
+        inline-size: min(var(--max-w), calc(100% - 2rem));
+        margin-inline: auto;
+      }
+
+      main {
+        flex: 1 0 auto;
+        padding-block: clamp(2.5rem, 6vw, 4.75rem) 5rem;
+      }
+
+      section + section {
+        margin-block-start: clamp(3.25rem, 6vw, 5rem);
+      }
+    }
+
+    @layer components {
+      .skip-link:where(:not(:focus-within, :active)) {
+        position: absolute;
+        clip-path: inset(50%);
+        overflow: hidden;
+        inline-size: 1px;
+        block-size: 1px;
+        white-space: nowrap;
+      }
+
+      .skip-link:focus-visible {
+        position: fixed;
+        inset-block-start: 0.75rem;
+        inset-inline-start: 0.75rem;
+        z-index: 200;
+        padding: 0.6rem 1rem;
+        border-radius: var(--radius-sm);
+        background: var(--accent-orange);
+        color: var(--bg-void);
+        font-family: var(--font-mono);
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      /* Header */
+      .site-header {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 100;
+        background: color-mix(in oklab, var(--bg-panel) 88%, transparent);
+        backdrop-filter: blur(12px);
+        border-block-end: 1px solid var(--border-subtle);
+      }
+
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        min-block-size: 4rem;
+      }
+
+      .brand-group {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        font-family: var(--font-mono);
+      }
+
+      .tykoe-link {
+        font-family: var(--font-display);
+        font-size: 1.15rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-decoration: none;
+        color: var(--accent-amber);
+        padding-block: 0.35rem;
+      }
+
+      .tykoe-link:hover {
+        color: var(--text-primary);
+      }
+
+      .crumb-sep {
+        color: var(--border-strong);
+        user-select: none;
+      }
+
+      .crumb-current {
+        font-size: 0.85rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        color: var(--text-primary);
+      }
+
+      .header-nav ul {
+        display: flex;
+        align-items: center;
+        gap: 1.25rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        font-family: var(--font-mono);
+        font-size: 0.82rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      .header-nav a {
+        text-decoration: none;
+        color: var(--text-secondary);
+        padding: 0.45rem 0.25rem;
+        min-block-size: 2.5rem;
+        display: inline-flex;
+        align-items: center;
+        transition: color 140ms ease;
+      }
+
+      .header-nav a:hover {
+        color: var(--accent-orange);
+      }
+
+      /* Hero */
+      .hero {
+        position: relative;
+        display: grid;
+        gap: 2.5rem;
+        align-items: center;
+      }
+
+      @media (min-width: 860px) {
+        .hero {
+          grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+        }
+      }
+
+      .hero-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.65rem;
+        margin-block-end: 1.25rem;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.3rem 0.7rem;
+        border-radius: 999px;
+        border: 1px solid var(--border-strong);
+        background: var(--bg-card);
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--text-secondary);
+      }
+
+      .pill-live {
+        border-color: color-mix(in oklab, var(--accent-emerald) 55%, var(--border-strong));
+        color: var(--text-primary);
+      }
+
+      .status-dot {
+        inline-size: 0.5rem;
+        block-size: 0.5rem;
+        border-radius: 50%;
+        background: var(--accent-emerald);
+        box-shadow: 0 0 10px var(--accent-emerald);
+      }
+
+      .pill-version {
+        border-color: color-mix(in oklab, var(--accent-orange) 55%, var(--border-strong));
+        color: var(--accent-amber);
+      }
+
+      .hero h1 {
+        font-family: var(--font-display);
+        font-size: clamp(3rem, 8vw, 5.25rem);
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        background: linear-gradient(95deg, #FFFFFF 15%, var(--accent-amber) 62%, var(--accent-orange) 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        margin-block-end: 1rem;
+      }
+
+      .hero-lead {
+        font-size: clamp(1.05rem, 1.8vw, 1.2rem);
+        color: var(--text-secondary);
+        max-inline-size: 56ch;
+        margin-block-end: 2rem;
+      }
+
+      /* Download CTAs */
+      .cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.85rem;
+        margin-block-end: 1.35rem;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.65rem;
+        min-block-size: 3.1rem;
+        padding: 0.75rem 1.35rem;
+        border-radius: var(--radius-md);
+        border: 1px solid transparent;
+        font-family: var(--font-mono);
+        font-size: 0.88rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease;
+      }
+
+      .btn:active {
+        transform: translateY(1px);
+      }
+
+      .btn-primary {
+        background: var(--accent-orange);
+        color: var(--bg-void);
+        box-shadow: 0 8px 28px -8px color-mix(in oklab, var(--accent-orange) 55%, transparent);
+      }
+
+      .btn-primary:hover {
+        background: var(--accent-orange-hover);
+      }
+
+      .btn-secondary {
+        background: var(--bg-card);
+        color: var(--text-primary);
+        border-color: var(--border-strong);
+      }
+
+      .btn-secondary:hover {
+        background: var(--bg-card-hover);
+        border-color: var(--accent-amber);
+      }
+
+      .btn-sub {
+        font-weight: 400;
+        font-size: 0.76rem;
+        opacity: 0.82;
+      }
+
+      .cta-links {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1.15rem;
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        color: var(--text-muted);
+      }
+
+      .cta-links a {
+        color: var(--text-secondary);
+        text-decoration: underline;
+        text-underline-offset: 4px;
+        text-decoration-color: var(--border-strong);
+        display: inline-flex;
+        align-items: center;
+        min-block-size: 1.75rem;
+      }
+
+      .cta-links a:hover {
+        color: var(--accent-amber);
+        text-decoration-color: var(--accent-amber);
+      }
+
+      /* Server strip */
+      .server-bar {
+        margin-block-start: 1.75rem;
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.65rem 0.9rem;
+        border-radius: var(--radius-md);
+        background: var(--bg-panel);
+        border: 1px solid var(--border-subtle);
+        font-family: var(--font-mono);
+        font-size: 0.82rem;
+      }
+
+      .server-label {
+        color: var(--text-muted);
+        text-transform: uppercase;
+        font-size: 0.72rem;
+        letter-spacing: 0.1em;
+      }
+
+      .server-host {
+        color: var(--accent-cyan);
+        font-weight: 700;
+      }
+
+      .copy-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        min-block-size: 2rem;
+        padding: 0.25rem 0.65rem;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-strong);
+        background: var(--bg-card);
+        color: var(--text-primary);
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        cursor: pointer;
+        transition: border-color 140ms ease, background-color 140ms ease;
+      }
+
+      .copy-btn:hover {
+        background: var(--bg-card-hover);
+        border-color: var(--accent-orange);
+      }
+
+      .copy-feedback {
+        color: var(--accent-emerald);
+        font-size: 0.74rem;
+      }
+
+      /* Hero Visual Panel */
+      .hero-visual {
+        position: relative;
+        padding: 1.5rem;
+        border-radius: var(--radius-lg);
+        background:
+          linear-gradient(155deg, color-mix(in oklab, var(--bg-card) 92%, var(--accent-orange) 8%), var(--bg-panel));
+        border: 1px solid var(--border-strong);
+        box-shadow: 0 24px 60px -28px rgba(0, 0, 0, 0.9);
+      }
+
+      .arena-svg {
+        display: block;
+        inline-size: 100%;
+        block-size: auto;
+        border-radius: var(--radius-md);
+        background: var(--bg-input);
+        border: 1px solid var(--border-subtle);
+      }
+
+      .spec-strip {
+        margin-block-start: 1rem;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.65rem;
+        text-align: center;
+      }
+
+      .spec-cell {
+        padding: 0.65rem 0.4rem;
+        border-radius: var(--radius-sm);
+        background: var(--bg-input);
+        border: 1px solid var(--border-subtle);
+      }
+
+      .spec-val {
+        display: block;
+        font-family: var(--font-display);
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--accent-amber);
+      }
+
+      .spec-key {
+        display: block;
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+      }
+
+      /* Section headings */
+      .section-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.75rem;
+        margin-block-end: 1.5rem;
+        padding-block-end: 0.75rem;
+        border-block-end: 1px solid var(--border-subtle);
+      }
+
+      .section-head h2 {
+        font-family: var(--font-display);
+        font-size: clamp(1.5rem, 3vw, 2rem);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--text-primary);
+      }
+
+      .section-head h2::before {
+        content: "";
+        display: inline-block;
+        inline-size: 0.25rem;
+        block-size: 1em;
+        margin-inline-end: 0.65rem;
+        vertical-align: -0.1em;
+        border-radius: 2px;
+        background: var(--accent-orange);
+      }
+
+      .section-tag {
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+      }
+
+      /* Grids & Cards */
+      .card-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1rem;
+      }
+
+      .card {
+        padding: 1.35rem;
+        border-radius: var(--radius-md);
+        background: var(--bg-card);
+        border: 1px solid var(--border-subtle);
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+      }
+
+      .card h3 {
+        font-family: var(--font-mono);
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+
+      .card p {
+        color: var(--text-secondary);
+        font-size: 0.94rem;
+      }
+
+      /* Roster grid */
+      .roster-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+        gap: 0.85rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .fighter-card {
+        padding: 1.05rem;
+        border-radius: var(--radius-md);
+        background: var(--bg-panel);
+        border: 1px solid var(--border-subtle);
+        border-block-start: 3px solid var(--fighter-accent, var(--accent-orange));
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+      }
+
+      .fighter-name {
+        font-family: var(--font-display);
+        font-size: 1.15rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--text-primary);
+      }
+
+      .fighter-role {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--fighter-accent, var(--accent-amber));
+      }
+
+      .fighter-kit {
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+        margin-block-start: 0.25rem;
+      }
+
+      /* Disclosures */
+      .guide-stack {
+        display: grid;
+        gap: 0.75rem;
+      }
+
+      details.guide {
+        border-radius: var(--radius-md);
+        background: var(--bg-panel);
+        border: 1px solid var(--border-subtle);
+        overflow: hidden;
+      }
+
+      details.guide[open] {
+        border-color: var(--border-strong);
+      }
+
+      details.guide summary {
+        list-style: none;
+        cursor: pointer;
+        padding: 1rem 1.25rem;
+        font-family: var(--font-mono);
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      details.guide summary::-webkit-details-marker {
+        display: none;
+      }
+
+      details.guide summary::after {
+        content: "+";
+        font-size: 1.15rem;
+        color: var(--accent-orange);
+        flex-shrink: 0;
+      }
+
+      details.guide[open] summary::after {
+        content: "−";
+        color: var(--accent-amber);
+      }
+
+      .guide-body {
+        padding: 0 1.25rem 1.2rem;
+        color: var(--text-secondary);
+        font-size: 0.94rem;
+        border-block-start: 1px solid var(--border-subtle);
+        padding-block-start: 1rem;
+      }
+
+      .guide-body ol {
+        margin: 0;
+        padding-inline-start: 1.25rem;
+        display: grid;
+        gap: 0.5rem;
+      }
+
+      .guide-body code {
+        font-family: var(--font-mono);
+        font-size: 0.84em;
+        padding: 0.12rem 0.4rem;
+        border-radius: var(--radius-sm);
+        background: var(--bg-input);
+        border: 1px solid var(--border-subtle);
+        color: var(--accent-amber);
+      }
+
+      .release-notes {
+        font-family: var(--font-mono);
+        font-size: 0.84rem;
+        color: var(--text-secondary);
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+
+      /* Footer */
+      .site-footer {
+        border-block-start: 1px solid var(--border-subtle);
+        background: var(--bg-panel);
+        padding-block: 1.75rem;
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        color: var(--text-muted);
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1.1rem;
+      }
+
+      .footer-links a {
+        color: var(--text-secondary);
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        min-block-size: 1.75rem;
+      }
+
+      .footer-links a:hover {
+        color: var(--accent-orange);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .btn {
+        transition: none;
+      }
+      .pulse-ring {
+        animation: none;
+      }
+    }
+
+    @media (forced-colors: active) {
+      .hero h1 {
+        background: none;
+        color: CanvasText;
+      }
+      .btn-primary,
+      .btn-secondary,
+      .copy-btn,
+      .card,
+      .fighter-card,
+      details.guide {
+        border: 1px solid ButtonText;
+      }
+      .status-dot {
+        background: Highlight;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a href="/" class="tykoe-link">TYKOE</a>
+        <span class="crumb-sep" aria-hidden="true">//</span>
+        <span class="crumb-current">EDGECASE</span>
+      </div>
+      <nav class="header-nav" aria-label="Primary">
+        <ul>
+          <li><a href="#roster">Roster</a></li>
+          <li><a href="#quickstart">Quick Start</a></li>
+          <li><a href="https://github.com/xtkoeller/edgecase" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <div class="container">
+      <!-- Hero -->
+      <section class="hero">
+        <div>
+          <div class="hero-meta">
+            <span class="pill pill-live">
+              <span class="status-dot" aria-hidden="true"></span>
+              Online Lobby Live
+            </span>
+            <span class="pill pill-version" id="version-badge">v0.4.0</span>
+            <span class="pill">Windows &amp; Linux</span>
+          </div>
+
+          <h1>EDGECASE</h1>
+
+          <p class="hero-lead">
+            A deterministic 2–6 player PC platform fighter built from scratch in C++20. Fixed-point 60&nbsp;Hz physics, UDP rollback netcode, sloped hazard stages, signature specials, and native 2&nbsp;MB builds with built-in auto-updates.
+          </p>
+
+          <div class="cta-row">
+            <a id="dl-windows" class="btn btn-primary" href="https://github.com/xtkoeller/edgecase/releases/latest">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span>Download Windows <span class="btn-sub" id="win-meta">(.zip)</span></span>
+            </a>
+
+            <a id="dl-linux" class="btn btn-secondary" href="https://github.com/xtkoeller/edgecase/releases/latest">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span>Download Linux <span class="btn-sub" id="linux-meta">(.AppImage)</span></span>
+            </a>
+          </div>
+
+          <div class="cta-links">
+            <a id="release-page-link" href="https://github.com/xtkoeller/edgecase/releases/latest" target="_blank" rel="noopener noreferrer">All releases &amp; SHA-256 checksums</a>
+            <span aria-hidden="true">&middot;</span>
+            <a href="https://github.com/xtkoeller/edgecase" target="_blank" rel="noopener noreferrer">Source code on GitHub</a>
+          </div>
+
+          <div class="server-bar">
+            <span class="server-label">Default Server</span>
+            <code class="server-host" id="server-host">play.tykoe.com:7777</code>
+            <button type="button" class="copy-btn" id="copy-server-btn">Copy</button>
+            <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <svg class="arena-svg" viewBox="0 0 560 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stylized geometric arena silhouette with floating platforms and two opposing fighters">
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#141821"/>
+                <stop offset="100%" stop-color="#0A0C10"/>
+              </linearGradient>
+              <linearGradient id="stageTop" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#FA7A1E"/>
+                <stop offset="50%" stop-color="#FACC15"/>
+                <stop offset="100%" stop-color="#22D3EE"/>
+              </linearGradient>
+              <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+                <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#1E2430" stroke-width="1"/>
+              </pattern>
+            </defs>
+
+            <rect width="560" height="340" fill="url(#sky)"/>
+            <rect width="560" height="340" fill="url(#grid)" opacity="0.7"/>
+
+            <!-- Distant geometric rings -->
+            <polygon points="280,26 420,104 420,236 280,314 140,236 140,104" fill="none" stroke="#272B33" stroke-width="1.5"/>
+            <polygon points="280,58 386,118 386,222 280,282 174,222 174,118" fill="none" stroke="#FA7A1E" stroke-opacity="0.22" stroke-width="1.2"/>
+
+            <!-- Floating platforms -->
+            <rect x="112" y="168" width="96" height="7" rx="2" fill="#2A3140" stroke="#22D3EE" stroke-width="1.2"/>
+            <rect x="352" y="168" width="96" height="7" rx="2" fill="#2A3140" stroke="#FA7A1E" stroke-width="1.2"/>
+            <rect x="228" y="114" width="104" height="7" rx="2" fill="#2A3140" stroke="#FACC15" stroke-width="1.2"/>
+
+            <!-- Main sloped stage hull -->
+            <polygon points="84,234 150,224 410,224 476,234 446,274 114,274" fill="#181C24" stroke="#3A404C" stroke-width="1.6"/>
+            <polyline points="84,234 150,224 410,224 476,234" fill="none" stroke="url(#stageTop)" stroke-width="3.5" stroke-linecap="round"/>
+
+            <!-- Clash energy burst -->
+            <circle cx="280" cy="184" r="36" fill="#FA7A1E" fill-opacity="0.14"/>
+            <circle cx="280" cy="184" r="18" fill="none" stroke="#FACC15" stroke-width="2" stroke-dasharray="6 5"/>
+            <line x1="252" y1="168" x2="308" y2="200" stroke="#FACC15" stroke-width="2.2" stroke-linecap="round"/>
+            <line x1="260" y1="202" x2="302" y2="164" stroke="#22D3EE" stroke-width="2" stroke-linecap="round"/>
+
+            <!-- Left fighter silhouette (orange/gold) -->
+            <g transform="translate(206 168)">
+              <polygon points="0,-18 10,-8 0,2 -10,-8" fill="#FACC15"/>
+              <polygon points="-12,4 14,4 18,32 -14,32" fill="#FA7A1E"/>
+              <line x1="12" y1="12" x2="46" y2="8" stroke="#FACC15" stroke-width="6" stroke-linecap="round"/>
+              <line x1="-8" y1="32" x2="-16" y2="54" stroke="#FA7A1E" stroke-width="6" stroke-linecap="round"/>
+              <line x1="8" y1="32" x2="18" y2="54" stroke="#FA7A1E" stroke-width="6" stroke-linecap="round"/>
+            </g>
+
+            <!-- Right fighter silhouette (cyan) -->
+            <g transform="translate(352 168)">
+              <polygon points="0,-18 10,-8 0,2 -10,-8" fill="#E0F2FE"/>
+              <polygon points="-14,4 12,4 14,32 -18,32" fill="#22D3EE"/>
+              <line x1="-12" y1="12" x2="-46" y2="16" stroke="#22D3EE" stroke-width="6" stroke-linecap="round"/>
+              <line x1="-8" y1="32" x2="-18" y2="54" stroke="#22D3EE" stroke-width="6" stroke-linecap="round"/>
+              <line x1="8" y1="32" x2="16" y2="54" stroke="#22D3EE" stroke-width="6" stroke-linecap="round"/>
+            </g>
+          </svg>
+
+          <div class="spec-strip">
+            <div class="spec-cell">
+              <span class="spec-val">2–6P</span>
+              <span class="spec-key">Rollback Online</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-val">12 Slots</span>
+              <span class="spec-key">Roster + Custom</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-val">8 Stages</span>
+              <span class="spec-key">Slopes &amp; Hazards</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section aria-labelledby="features-heading">
+        <div class="section-head">
+          <h2 id="features-heading">Built for Low-Latency Chaos</h2>
+          <span class="section-tag">C++20 // OpenGL 3.3 // UDP</span>
+        </div>
+
+        <div class="card-grid">
+          <article class="card">
+            <h3>Deterministic 60&nbsp;Hz Core</h3>
+            <p>Zero-dependency fixed-point (Q16.16) physics and combat simulation engineered for bit-identical replay and clean multi-frame rollback.</p>
+          </article>
+          <article class="card">
+            <h3>Online Lobbies &amp; ELO</h3>
+            <p>Single-port UDP relay means zero router setup for players. Persistent accounts, pairwise 2–6P ELO, leaderboard, and lobby chat included.</p>
+          </article>
+          <article class="card">
+            <h3>Sloped Stages &amp; Hazards</h3>
+            <p>8 multi-tone arenas featuring angled terrain with foot-slope alignment plus toggleable stage hazards when you want pure tournament stock or party mayhem.</p>
+          </article>
+          <article class="card">
+            <h3>Tiny Self-Updating Client</h3>
+            <p>No launcher, no 40&nbsp;GB install, no Wine on Linux. Unzip once and click <strong>Update &amp; Restart</strong> inside the Online menu whenever a patch drops.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Roster -->
+      <section id="roster" aria-labelledby="roster-heading">
+        <div class="section-head">
+          <h2 id="roster-heading">The Roster</h2>
+          <span class="section-tag">6 Built-In + 6 Custom Slots</span>
+        </div>
+
+        <ul class="roster-grid" role="list">
+          <li class="fighter-card" style="--fighter-accent: #FA7A1E;">
+            <span class="fighter-name">Vanguard</span>
+            <span class="fighter-role">All-Rounder</span>
+            <p class="fighter-kit">Balanced air/ground kit with crisp fireballs and reliable rising recovery.</p>
+          </li>
+          <li class="fighter-card" style="--fighter-accent: #F25050;">
+            <span class="fighter-name">Striker</span>
+            <span class="fighter-role">Rushdown</span>
+            <p class="fighter-kit">Explosive horizontal speed, sharp combos, and high-momentum dive pressure.</p>
+          </li>
+          <li class="fighter-card" style="--fighter-accent: #22D3EE;">
+            <span class="fighter-name">Blitz</span>
+            <span class="fighter-role">Technical</span>
+            <p class="fighter-kit">Rapid blaster pressure paired with a jump-cancelable projectile Reflector.</p>
+          </li>
+          <li class="fighter-card" style="--fighter-accent: #F472B6;">
+            <span class="fighter-name">Zephyr</span>
+            <span class="fighter-role">Multi-Jump</span>
+            <p class="fighter-kit">Floaty multi-jump control with Inhale Copy to steal rival specials &amp; headgear.</p>
+          </li>
+          <li class="fighter-card" style="--fighter-accent: #FACC15;">
+            <span class="fighter-name">Titan</span>
+            <span class="fighter-role">Heavy Bruiser</span>
+            <p class="fighter-kit">Bankable Charge Punch with heavy armor at high charge for devastating KOs.</p>
+          </li>
+          <li class="fighter-card" style="--fighter-accent: #A78BFA;">
+            <span class="fighter-name">Quake</span>
+            <span class="fighter-role">Siege Heavy</span>
+            <p class="fighter-kit">Armored brawler firing terrain-hugging Seismic Waves across slopes and ledges.</p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Quick Start & Release Notes -->
+      <section id="quickstart" aria-labelledby="quickstart-heading">
+        <div class="section-head">
+          <h2 id="quickstart-heading">Quick Start</h2>
+          <span class="section-tag">Plug-and-Play Gamepad or Keyboard</span>
+        </div>
+
+        <div class="guide-stack">
+          <details class="guide" open>
+            <summary>Windows Install &amp; First Launch</summary>
+            <div class="guide-body">
+              <ol>
+                <li>Download <code>Edgecase-*-windows-x64.zip</code> above and extract it into a writable folder (e.g. <code>Desktop\Edgecase</code>).</li>
+                <li>Double-click <code>edgecase_app.exe</code>. Because indie builds are unsigned, Windows SmartScreen may appear once — click <strong>More info</strong> &rarr; <strong>Run anyway</strong>.</li>
+                <li>Click <strong>Play Online</strong> (pre-configured for <code>play.tykoe.com:7777</code>), register a username, join or create a lobby, Ready Up, and fight!</li>
+              </ol>
+            </div>
+          </details>
+
+          <details class="guide">
+            <summary>Linux Native AppImage</summary>
+            <div class="guide-body">
+              <ol>
+                <li>Download <code>Edgecase-*-linux-x64.AppImage</code> into a writable folder such as <code>~/Games/</code>.</li>
+                <li>Make it executable once: <code>chmod +x Edgecase-*-linux-x64.AppImage</code></li>
+                <li>Run <code>./Edgecase-*-linux-x64.AppImage</code> natively (Ubuntu 22.04+, Fedora, Arch, Mint, SteamOS — no Wine or Proton required).</li>
+              </ol>
+            </div>
+          </details>
+
+          <details class="guide">
+            <summary>Latest Release Notes</summary>
+            <div class="guide-body">
+              <p class="release-notes" id="release-notes">Edgecase v0.4.0: 12-slot roster, signature specials, 8 sloped/hazard stages, stylized UI, VFX/rumble, and play.tykoe.com online lobby.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-links">
+        <a href="/">TYKOE.COM</a>
+        <span aria-hidden="true">//</span>
+        <a href="https://github.com/xtkoeller/edgecase" target="_blank" rel="noopener noreferrer">GITHUB</a>
+        <span aria-hidden="true">//</span>
+        <a href="https://github.com/xtkoeller/edgecase/releases/latest" target="_blank" rel="noopener noreferrer">RELEASES</a>
+      </div>
+      <div>&copy; <span id="year">2026</span> TYKOE</div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+      const copyBtn = document.getElementById('copy-server-btn');
+      const serverHost = document.getElementById('server-host');
+      const copyFeedback = document.getElementById('copy-feedback');
+      let clearTimer = null;
+
+      if (copyBtn && serverHost && copyFeedback) {
+        copyBtn.addEventListener('click', async () => {
+          const text = serverHost.textContent.trim();
+          try {
+            await navigator.clipboard.writeText(text);
+            copyFeedback.textContent = 'Copied';
+          } catch {
+            copyFeedback.textContent = text;
+          }
+          if (clearTimer) window.clearTimeout(clearTimer);
+          clearTimer = window.setTimeout(() => {
+            copyFeedback.textContent = '';
+          }, 2200);
+        });
+      }
+
+      const formatMb = (bytes) => {
+        if (!Number.isFinite(bytes) || bytes <= 0) return '';
+        return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+      };
+
+      const isSafeGithubUrl = (url) => {
+        try {
+          const parsed = new URL(url);
+          return parsed.protocol === 'https:' &&
+            parsed.hostname === 'github.com' &&
+            parsed.pathname.startsWith('/xtkoeller/edgecase/');
+        } catch {
+          return false;
+        }
+      };
+
+      fetch('https://api.github.com/repos/xtkoeller/edgecase/releases/latest', {
+        headers: { 'Accept': 'application/vnd.github+json' }
+      })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((rel) => {
+          if (!rel || typeof rel !== 'object') return;
+
+          const badge = document.getElementById('version-badge');
+          if (badge && typeof rel.tag_name === 'string' && rel.tag_name.length > 0 && rel.tag_name.length <= 24) {
+            badge.textContent = rel.tag_name;
+          }
+
+          const relLink = document.getElementById('release-page-link');
+          if (relLink && typeof rel.html_url === 'string' && isSafeGithubUrl(rel.html_url)) {
+            relLink.href = rel.html_url;
+          }
+
+          if (Array.isArray(rel.assets)) {
+            const winAsset = rel.assets.find((a) => typeof a?.name === 'string' && a.name.endsWith('-windows-x64.zip'));
+            const linuxAsset = rel.assets.find((a) => typeof a?.name === 'string' && a.name.endsWith('-linux-x64.AppImage'));
+
+            const winLink = document.getElementById('dl-windows');
+            const winMeta = document.getElementById('win-meta');
+            if (winAsset && winLink && isSafeGithubUrl(winAsset.browser_download_url)) {
+              winLink.href = winAsset.browser_download_url;
+              const sz = formatMb(winAsset.size);
+              if (winMeta && sz) winMeta.textContent = '(' + sz + ' .zip)';
+            }
+
+            const linuxLink = document.getElementById('dl-linux');
+            const linuxMeta = document.getElementById('linux-meta');
+            if (linuxAsset && linuxLink && isSafeGithubUrl(linuxAsset.browser_download_url)) {
+              linuxLink.href = linuxAsset.browser_download_url;
+              const sz = formatMb(linuxAsset.size);
+              if (linuxMeta && sz) linuxMeta.textContent = '(' + sz + ' .AppImage)';
+            }
+          }
+
+          const notesEl = document.getElementById('release-notes');
+          if (notesEl && typeof rel.body === 'string' && rel.body.trim().length > 0) {
+            notesEl.textContent = rel.body.trim();
+          }
+        })
+        .catch(() => {
+          // Keep static fallback links pointing at /releases/latest
+        });
+    })();
+  </script>
+</body>
+</html>
