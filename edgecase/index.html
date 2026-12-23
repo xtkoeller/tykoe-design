@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>EDGECASE | 2–6 Player Platform Fighter — tykoe.com</title>
-  <meta name="description" content="Edgecase is a deterministic 2–6 player PC platform fighter with fixed-point physics, UDP rollback netcode, 12-slot roster, 8 stages, and native Windows & Linux builds.">
+  <meta name="description" content="Edgecase is a fast 2–6 player PC platform fighter for Windows and Linux with online lobbies, six stylized fighters, eight dynamic stages, arena items, and full controller support.">
   <meta name="theme-color" content="#FA7A1E">
   <link rel="canonical" href="https://tykoe.com/edgecase/">
 
@@ -12,21 +12,21 @@
   <meta property="og:site_name" content="TYKOE">
   <meta property="og:url" content="https://tykoe.com/edgecase/">
   <meta property="og:title" content="EDGECASE — 2–6 Player Platform Fighter">
-  <meta property="og:description" content="Deterministic fixed-point PC platform fighter with rollback netcode, 12-slot roster, 8 sloped stages, and 2 MB native Windows & Linux downloads.">
-  <meta property="og:image" content="https://tykoe.com/edgecase/og-edgecase.jpg">
+  <meta property="og:description" content="Fast 2–6 player PC arena brawls with online lobbies, 6 fighters, 8 stages, 8 items, and native Windows & Linux downloads.">
+  <meta property="og:image" content="https://tykoe.com/edgecase/og-edgecase.jpg?v=5">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="EDGECASE — 2-6P rollback platform fighter for Windows and Linux, showing two faceted fighters clashing over a glowing floating arena">
+  <meta property="og:image:alt" content="EDGECASE — 2–6 Player PC Platform Fighter showing two stylized fighters clashing on the dorsal fin of the Starship Cruiser arena">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://tykoe.com/edgecase/">
   <meta name="twitter:title" content="EDGECASE — 2–6 Player Platform Fighter">
-  <meta name="twitter:description" content="Deterministic 2–6 player PC platform fighter with rollback netcode and native Windows & Linux builds.">
-  <meta name="twitter:image" content="https://tykoe.com/edgecase/og-edgecase.jpg">
-  <meta name="twitter:image:alt" content="EDGECASE — 2-6P rollback platform fighter for Windows and Linux">
+  <meta name="twitter:description" content="Fast 2–6 player PC arena brawls with online lobbies, 6 fighters, 8 stages, 8 items, and native Windows & Linux downloads.">
+  <meta name="twitter:image" content="https://tykoe.com/edgecase/og-edgecase.jpg?v=5">
+  <meta name="twitter:image:alt" content="EDGECASE — 2–6 Player PC Platform Fighter for Windows and Linux">
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%230B0C0E'/%3E%3Cpolygon points='50,12 86,32 86,68 50,88 14,68 14,32' fill='none' stroke='%23FA7A1E' stroke-width='7'/%3E%3Cpolygon points='50,27 72,50 50,73 28,50' fill='%23FACC15'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Crect x='8' y='8' width='240' height='240' rx='44' fill='%230D0F12' stroke='%232D333E' stroke-width='8'/%3E%3Cpolygon points='128,34 212,78 194,186 128,224 62,186 44,78' fill='%23171B22' stroke='%23F97316' stroke-width='8' stroke-linejoin='round'/%3E%3Cpolygon points='128,58 184,88 128,128 72,88' fill='%23F97316'/%3E%3Cpolygon points='72,110 128,150 184,110 172,172 128,198 84,172' fill='%23F59E0B'/%3E%3Cpolygon points='128,136 160,156 128,176 96,156' fill='%230D0F12'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Science+Gothic:wght@400..800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -48,7 +48,7 @@
       --border-strong: #3A404C;
 
       --text-primary: #F3F4F6;
-      --text-secondary: #B0B7C3;
+      --text-secondary: #B8C0CC;
       --text-muted: #8E97A8;
 
       --accent-orange: #FA7A1E;
@@ -71,12 +71,19 @@
     }
 
     @layer base {
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
       html {
         background-color: var(--bg-void);
         color: var(--text-primary);
         font-family: var(--font-sans);
-        line-height: 1.6;
+        line-height: 1.5;
         scroll-behavior: smooth;
+        overflow-x: clip;
       }
 
       body {
@@ -84,6 +91,7 @@
         min-block-size: 100dvh;
         display: flex;
         flex-direction: column;
+        text-align: start;
         background:
           radial-gradient(ellipse 80% 45% at 50% -10%, color-mix(in oklab, var(--accent-orange) 18%, transparent), transparent 70%),
           radial-gradient(ellipse 55% 40% at 85% 18%, color-mix(in oklab, var(--accent-cyan) 9%, transparent), transparent 65%),
@@ -95,14 +103,23 @@
         margin: 0;
         line-height: 1.15;
         letter-spacing: 0.02em;
+        text-wrap: balance;
       }
 
       p {
         margin: 0;
+        text-wrap: pretty;
+        overflow-wrap: break-word;
       }
 
       a {
         color: inherit;
+      }
+
+      img {
+        display: block;
+        max-inline-size: 100%;
+        block-size: auto;
       }
 
       :where(a:any-link, button, summary, [tabindex="0"]):focus-visible {
@@ -119,11 +136,15 @@
 
       main {
         flex: 1 0 auto;
-        padding-block: clamp(2.5rem, 6vw, 4.75rem) 5rem;
+        padding-block: clamp(2rem, 5vw, 4.25rem) 4.5rem;
       }
 
       section + section {
-        margin-block-start: clamp(3.25rem, 6vw, 5rem);
+        margin-block-start: clamp(3rem, 5.5vw, 4.75rem);
+      }
+
+      [id] {
+        scroll-margin-block-start: 5rem;
       }
     }
 
@@ -151,12 +172,12 @@
         text-decoration: none;
       }
 
-      /* Header */
+      /* Header & Responsive Popover Navbar */
       .site-header {
         position: sticky;
         inset-block-start: 0;
         z-index: 100;
-        background: color-mix(in oklab, var(--bg-panel) 88%, transparent);
+        background: color-mix(in oklab, var(--bg-panel) 90%, transparent);
         backdrop-filter: blur(12px);
         border-block-end: 1px solid var(--border-subtle);
       }
@@ -165,22 +186,33 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 1rem;
+        gap: 0.75rem;
         min-block-size: 4rem;
+        padding-block: 0.45rem;
+      }
+
+      .header-inner > * {
+        flex-shrink: 0;
+        white-space: nowrap;
+      }
+
+      .site-header.is-measuring * {
+        transition: none !important;
       }
 
       .brand-group {
-        display: flex;
+        display: inline-flex;
         align-items: center;
-        gap: 0.85rem;
+        gap: 0.65rem;
         font-family: var(--font-mono);
+        min-inline-size: 0;
       }
 
       .tykoe-link {
         font-family: var(--font-display);
-        font-size: 1.15rem;
+        font-size: clamp(1rem, 0.9rem + 0.4vw, 1.15rem);
         font-weight: 700;
-        letter-spacing: 0.18em;
+        letter-spacing: 0.14em;
         text-decoration: none;
         color: var(--accent-amber);
         padding-block: 0.35rem;
@@ -196,50 +228,151 @@
       }
 
       .crumb-current {
-        font-size: 0.85rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        font-size: 0.84rem;
         font-weight: 700;
-        letter-spacing: 0.14em;
+        letter-spacing: 0.12em;
         color: var(--text-primary);
       }
 
-      .header-nav ul {
+      .brand-emblem {
+        inline-size: 1.35rem;
+        block-size: 1.35rem;
+        flex-shrink: 0;
+      }
+
+      .site-nav {
         display: flex;
         align-items: center;
-        gap: 1.25rem;
-        list-style: none;
+      }
+
+      .menu-button {
+        anchor-name: --menu-button;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        min-block-size: 2.5rem;
+        padding: 0.4rem 0.75rem;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-strong);
+        background: var(--bg-card);
+        color: var(--text-primary);
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: border-color 140ms ease, background-color 140ms ease;
+      }
+
+      .menu-button:hover {
+        background: var(--bg-card-hover);
+        border-color: var(--accent-orange);
+      }
+
+      .site-menu {
+        position: fixed;
+        inset: auto;
+        inset-block-start: 4.5rem;
+        inset-block-start: anchor(--menu-button bottom);
+        inset-inline-end: 1rem;
+        inline-size: min(82dvw, 16rem);
+        max-inline-size: calc(100dvw - 2rem);
+        block-size: fit-content;
+        max-block-size: calc(100dvh - 6rem);
         margin: 0;
-        padding: 0;
+        margin-block-start: 0.45rem;
+        padding: 0.5rem;
+        list-style: none;
+        overflow: auto;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border-strong);
+        background: var(--bg-panel);
+        box-shadow: 0 20px 48px -12px rgba(0, 0, 0, 0.85);
         font-family: var(--font-mono);
         font-size: 0.82rem;
         text-transform: uppercase;
         letter-spacing: 0.08em;
       }
 
-      .header-nav a {
-        text-decoration: none;
-        color: var(--text-secondary);
-        padding: 0.45rem 0.25rem;
-        min-block-size: 2.5rem;
-        display: inline-flex;
-        align-items: center;
-        transition: color 140ms ease;
+      .site-menu::backdrop {
+        background: rgba(5, 6, 8, 0.5);
       }
 
-      .header-nav a:hover {
+      @supports not selector(:popover-open) {
+        .site-menu[popover]:not(.\:popover-open) {
+          display: none;
+        }
+      }
+
+      .site-menu[popover]:is(:popover-open, .\:popover-open) {
+        display: grid;
+        gap: 0.2rem;
+      }
+
+      .site-menu a {
+        text-decoration: none;
+        color: var(--text-secondary);
+        padding: 0.6rem 0.75rem;
+        min-block-size: 2.5rem;
+        border-radius: var(--radius-sm);
+        display: flex;
+        align-items: center;
+        transition: color 140ms ease, background-color 140ms ease;
+      }
+
+      .site-menu a:hover {
         color: var(--accent-orange);
+        background: var(--bg-card);
+      }
+
+      .site-header.is-wide .menu-button {
+        display: none;
+      }
+
+      .site-header.is-wide .site-menu {
+        position: static;
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+        inline-size: auto;
+        max-inline-size: none;
+        block-size: auto;
+        max-block-size: none;
+        overflow: visible;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+      }
+
+      .site-header.is-wide .site-menu::backdrop {
+        display: none;
+      }
+
+      .site-header.is-wide .site-menu a {
+        padding: 0.45rem 0.55rem;
+      }
+
+      .site-header.is-wide .site-menu a:hover {
+        background: transparent;
       }
 
       /* Hero */
       .hero {
         position: relative;
         display: grid;
-        gap: 2.5rem;
+        gap: clamp(1.75rem, 4vw, 2.75rem);
         align-items: center;
       }
 
-      @media (min-width: 860px) {
+      @media (min-width: 900px) {
         .hero {
-          grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+          grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
         }
       }
 
@@ -247,20 +380,20 @@
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 0.65rem;
-        margin-block-end: 1.25rem;
+        gap: 0.55rem;
+        margin-block-end: 1.15rem;
       }
 
       .pill {
         display: inline-flex;
         align-items: center;
         gap: 0.45rem;
-        padding: 0.3rem 0.7rem;
+        padding: 0.28rem 0.7rem;
         border-radius: 999px;
         border: 1px solid var(--border-strong);
         background: var(--bg-card);
         font-family: var(--font-mono);
-        font-size: 0.75rem;
+        font-size: 0.74rem;
         letter-spacing: 0.08em;
         text-transform: uppercase;
         color: var(--text-secondary);
@@ -277,6 +410,7 @@
         border-radius: 50%;
         background: var(--accent-emerald);
         box-shadow: 0 0 10px var(--accent-emerald);
+        flex-shrink: 0;
       }
 
       .pill-version {
@@ -286,43 +420,43 @@
 
       .hero h1 {
         font-family: var(--font-display);
-        font-size: clamp(3rem, 8vw, 5.25rem);
+        font-size: clamp(2.5rem, 1.4rem + 5vw, 4.75rem);
         font-weight: 800;
-        letter-spacing: 0.08em;
+        letter-spacing: 0.07em;
         text-transform: uppercase;
         background: linear-gradient(95deg, #FFFFFF 15%, var(--accent-amber) 62%, var(--accent-orange) 100%);
         -webkit-background-clip: text;
         background-clip: text;
         color: transparent;
-        margin-block-end: 1rem;
+        margin-block-end: 0.9rem;
       }
 
       .hero-lead {
-        font-size: clamp(1.05rem, 1.8vw, 1.2rem);
+        font-size: clamp(1.02rem, 0.95rem + 0.35vw, 1.16rem);
         color: var(--text-secondary);
         max-inline-size: 56ch;
-        margin-block-end: 2rem;
+        margin-block-end: 1.75rem;
       }
 
       /* Download CTAs */
       .cta-row {
         display: flex;
         flex-wrap: wrap;
-        gap: 0.85rem;
-        margin-block-end: 1.35rem;
+        gap: 0.8rem;
+        margin-block-end: 1.2rem;
       }
 
       .btn {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 0.65rem;
+        gap: 0.6rem;
         min-block-size: 3.1rem;
-        padding: 0.75rem 1.35rem;
+        padding: 0.75rem 1.3rem;
         border-radius: var(--radius-md);
         border: 1px solid transparent;
         font-family: var(--font-mono);
-        font-size: 0.88rem;
+        font-size: 0.86rem;
         font-weight: 700;
         letter-spacing: 0.04em;
         text-decoration: none;
@@ -358,16 +492,16 @@
       .btn-sub {
         font-weight: 400;
         font-size: 0.76rem;
-        opacity: 0.82;
+        opacity: 0.85;
       }
 
       .cta-links {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 1.15rem;
+        gap: 0.85rem 1.1rem;
         font-family: var(--font-mono);
-        font-size: 0.8rem;
+        font-size: 0.79rem;
         color: var(--text-muted);
       }
 
@@ -388,29 +522,31 @@
 
       /* Server strip */
       .server-bar {
-        margin-block-start: 1.75rem;
+        margin-block-start: 1.5rem;
         display: inline-flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 0.75rem;
-        padding: 0.65rem 0.9rem;
+        gap: 0.6rem 0.75rem;
+        max-inline-size: 100%;
+        padding: 0.6rem 0.85rem;
         border-radius: var(--radius-md);
         background: var(--bg-panel);
         border: 1px solid var(--border-subtle);
         font-family: var(--font-mono);
-        font-size: 0.82rem;
+        font-size: 0.8rem;
       }
 
       .server-label {
         color: var(--text-muted);
         text-transform: uppercase;
-        font-size: 0.72rem;
-        letter-spacing: 0.1em;
+        font-size: 0.7rem;
+        letter-spacing: 0.08em;
       }
 
       .server-host {
         color: var(--accent-cyan);
         font-weight: 700;
+        overflow-wrap: anywhere;
       }
 
       .copy-btn {
@@ -442,7 +578,7 @@
       /* Hero Visual Panel */
       .hero-visual {
         position: relative;
-        padding: 1.5rem;
+        padding: 1rem;
         border-radius: var(--radius-lg);
         background:
           linear-gradient(155deg, color-mix(in oklab, var(--bg-card) 92%, var(--accent-orange) 8%), var(--bg-panel));
@@ -450,43 +586,69 @@
         box-shadow: 0 24px 60px -28px rgba(0, 0, 0, 0.9);
       }
 
-      .arena-svg {
-        display: block;
+      .hero-shot-figure {
+        margin: 0;
+      }
+
+      .hero-shot {
         inline-size: 100%;
-        block-size: auto;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
         border-radius: var(--radius-md);
         background: var(--bg-input);
         border: 1px solid var(--border-subtle);
       }
 
+      .hero-shot-cap {
+        margin-block-start: 0.55rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        color: var(--text-muted);
+      }
+
+      .hero-shot-cap strong {
+        color: var(--text-secondary);
+        font-weight: 700;
+      }
+
       .spec-strip {
-        margin-block-start: 1rem;
+        margin-block-start: 0.9rem;
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 0.65rem;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.6rem;
         text-align: center;
       }
 
       .spec-cell {
-        padding: 0.65rem 0.4rem;
+        padding: 0.65rem 0.5rem;
         border-radius: var(--radius-sm);
         background: var(--bg-input);
         border: 1px solid var(--border-subtle);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 0.15rem;
       }
 
       .spec-val {
         display: block;
         font-family: var(--font-display);
-        font-size: 1.25rem;
+        font-size: clamp(1rem, 0.88rem + 0.45vw, 1.22rem);
         font-weight: 700;
+        line-height: 1.2;
         color: var(--accent-amber);
+        white-space: nowrap;
       }
 
       .spec-key {
         display: block;
         font-family: var(--font-mono);
         font-size: 0.68rem;
-        letter-spacing: 0.08em;
+        letter-spacing: 0.06em;
         text-transform: uppercase;
         color: var(--text-muted);
       }
@@ -497,16 +659,16 @@
         flex-wrap: wrap;
         align-items: baseline;
         justify-content: space-between;
-        gap: 0.75rem;
-        margin-block-end: 1.5rem;
-        padding-block-end: 0.75rem;
+        gap: 0.6rem 1rem;
+        margin-block-end: 1.4rem;
+        padding-block-end: 0.7rem;
         border-block-end: 1px solid var(--border-subtle);
       }
 
       .section-head h2 {
         font-family: var(--font-display);
-        font-size: clamp(1.5rem, 3vw, 2rem);
-        letter-spacing: 0.08em;
+        font-size: clamp(1.35rem, 1.05rem + 1.5vw, 1.95rem);
+        letter-spacing: 0.07em;
         text-transform: uppercase;
         color: var(--text-primary);
       }
@@ -524,47 +686,94 @@
 
       .section-tag {
         font-family: var(--font-mono);
-        font-size: 0.78rem;
+        font-size: 0.76rem;
         color: var(--text-muted);
         text-transform: uppercase;
-        letter-spacing: 0.1em;
+        letter-spacing: 0.08em;
       }
 
       /* Grids & Cards */
       .card-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
         gap: 1rem;
       }
 
       .card {
-        padding: 1.35rem;
+        padding: 1.3rem;
         border-radius: var(--radius-md);
         background: var(--bg-card);
         border: 1px solid var(--border-subtle);
         display: flex;
         flex-direction: column;
-        gap: 0.6rem;
+        gap: 0.55rem;
       }
 
       .card h3 {
         font-family: var(--font-mono);
-        font-size: 0.95rem;
+        font-size: 0.92rem;
         font-weight: 700;
         color: var(--text-primary);
         text-transform: uppercase;
-        letter-spacing: 0.06em;
+        letter-spacing: 0.05em;
       }
 
       .card p {
         color: var(--text-secondary);
-        font-size: 0.94rem;
+        font-size: 0.93rem;
+        max-inline-size: 60ch;
+      }
+
+      /* Screenshot Showcase */
+      .showcase-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+        gap: 1rem;
+      }
+
+      .shot-card {
+        margin: 0;
+        border-radius: var(--radius-md);
+        background: var(--bg-panel);
+        border: 1px solid var(--border-subtle);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .shot-card img {
+        inline-size: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        background: var(--bg-input);
+        border-block-end: 1px solid var(--border-subtle);
+      }
+
+      .shot-card figcaption {
+        padding: 0.9rem 1rem 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+      }
+
+      .shot-title {
+        font-family: var(--font-mono);
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      .shot-desc {
+        font-size: 0.88rem;
+        color: var(--text-secondary);
       }
 
       /* Roster grid */
       .roster-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr));
         gap: 0.85rem;
         list-style: none;
         margin: 0;
@@ -584,7 +793,7 @@
 
       .fighter-name {
         font-family: var(--font-display);
-        font-size: 1.15rem;
+        font-size: 1.12rem;
         font-weight: 700;
         letter-spacing: 0.06em;
         text-transform: uppercase;
@@ -600,12 +809,12 @@
       }
 
       .fighter-kit {
-        font-size: 0.85rem;
+        font-size: 0.86rem;
         color: var(--text-secondary);
-        margin-block-start: 0.25rem;
+        margin-block-start: 0.2rem;
       }
 
-      /* Disclosures */
+      /* Non-exclusive Disclosures */
       .guide-stack {
         display: grid;
         gap: 0.75rem;
@@ -625,71 +834,124 @@
       details.guide summary {
         list-style: none;
         cursor: pointer;
-        padding: 1rem 1.25rem;
+        padding: 1rem 1.2rem;
         font-family: var(--font-mono);
-        font-size: 0.9rem;
+        font-size: 0.88rem;
         font-weight: 700;
         color: var(--text-primary);
         display: flex;
         align-items: center;
-        justify-content: space-between;
-        gap: 1rem;
+        gap: 0.65rem;
       }
 
       details.guide summary::-webkit-details-marker {
         display: none;
       }
 
-      details.guide summary::after {
-        content: "+";
-        font-size: 1.15rem;
-        color: var(--accent-orange);
+      details.guide summary::before {
+        content: "";
+        inline-size: 0.85em;
+        block-size: 0.85em;
         flex-shrink: 0;
+        background-color: var(--accent-orange);
+        -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 5.5 8 10l4.5-4.5' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 5.5 8 10l4.5-4.5' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain;
+        rotate: -90deg;
       }
 
-      details.guide[open] summary::after {
-        content: "−";
-        color: var(--accent-amber);
+      details.guide[open] > summary::before {
+        background-color: var(--accent-amber);
+        rotate: 0deg;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        details.guide summary::before {
+          transition: rotate 180ms ease, background-color 180ms ease;
+        }
+      }
+
+      details.guide::details-content {
+        interpolate-size: allow-keywords;
+        overflow: clip;
+        contain: layout;
+      }
+
+      details.guide:not([open])::details-content {
+        block-size: 0;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        details.guide::details-content {
+          transition: block-size, content-visibility, display;
+          transition-duration: 240ms;
+          transition-timing-function: ease-in-out;
+          transition-behavior: allow-discrete;
+        }
       }
 
       .guide-body {
-        padding: 0 1.25rem 1.2rem;
+        padding: 1rem 1.2rem 1.2rem;
         color: var(--text-secondary);
-        font-size: 0.94rem;
+        font-size: 0.93rem;
         border-block-start: 1px solid var(--border-subtle);
-        padding-block-start: 1rem;
       }
 
-      .guide-body ol {
+      .guide-body ol,
+      .guide-body ul {
         margin: 0;
         padding-inline-start: 1.25rem;
         display: grid;
         gap: 0.5rem;
+        max-inline-size: 68ch;
       }
 
       .guide-body code {
         font-family: var(--font-mono);
         font-size: 0.84em;
-        padding: 0.12rem 0.4rem;
+        padding: 0.1rem 0.38rem;
         border-radius: var(--radius-sm);
         background: var(--bg-input);
         border: 1px solid var(--border-subtle);
         color: var(--accent-amber);
+        overflow-wrap: anywhere;
+      }
+
+      .tech-dl {
+        margin: 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+        gap: 0.85rem 1.25rem;
+      }
+
+      .tech-dl dt {
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--accent-amber);
+        margin-block-end: 0.2rem;
+      }
+
+      .tech-dl dd {
+        margin: 0;
+        font-size: 0.88rem;
+        color: var(--text-secondary);
       }
 
       .release-notes {
         font-family: var(--font-mono);
-        font-size: 0.84rem;
+        font-size: 0.83rem;
         color: var(--text-secondary);
         white-space: pre-wrap;
-        word-break: break-word;
+        overflow-wrap: break-word;
+        max-inline-size: 76ch;
       }
 
       /* Footer */
       .site-footer {
         border-block-start: 1px solid var(--border-subtle);
         background: var(--bg-panel);
-        padding-block: 1.75rem;
+        padding-block: 1.6rem;
         font-family: var(--font-mono);
         font-size: 0.78rem;
         color: var(--text-muted);
@@ -700,14 +962,14 @@
         flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: 1rem;
+        gap: 0.85rem 1rem;
       }
 
       .footer-links {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 1.1rem;
+        gap: 0.85rem 1rem;
       }
 
       .footer-links a {
@@ -730,9 +992,6 @@
       .btn {
         transition: none;
       }
-      .pulse-ring {
-        animation: none;
-      }
     }
 
     @media (forced-colors: active) {
@@ -743,7 +1002,10 @@
       .btn-primary,
       .btn-secondary,
       .copy-btn,
+      .menu-button,
+      .site-menu,
       .card,
+      .shot-card,
       .fighter-card,
       details.guide {
         border: 1px solid ButtonText;
@@ -758,15 +1020,42 @@
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <header class="site-header">
-    <div class="container header-inner">
+  <header class="site-header" id="site-header">
+    <div class="container header-inner" id="header-inner">
       <div class="brand-group">
         <a href="/" class="tykoe-link">TYKOE</a>
         <span class="crumb-sep" aria-hidden="true">//</span>
-        <span class="crumb-current">EDGECASE</span>
+        <span class="crumb-current">
+          <svg class="brand-emblem" viewBox="0 0 256 256" aria-hidden="true">
+            <rect x="8" y="8" width="240" height="240" rx="44" fill="#0D0F12" stroke="#2D333E" stroke-width="10"/>
+            <polygon points="128,34 212,78 194,186 128,224 62,186 44,78" fill="#171B22" stroke="#F97316" stroke-width="10" stroke-linejoin="round"/>
+            <polygon points="128,58 184,88 128,128 72,88" fill="#F97316"/>
+            <polygon points="72,110 128,150 184,110 172,172 128,198 84,172" fill="#F59E0B"/>
+            <polygon points="128,136 160,156 128,176 96,156" fill="#0D0F12"/>
+          </svg>
+          EDGECASE
+        </span>
       </div>
-      <nav class="header-nav" aria-label="Primary">
-        <ul>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          id="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="#showcase">Arenas</a></li>
           <li><a href="#roster">Roster</a></li>
           <li><a href="#quickstart">Quick Start</a></li>
           <li><a href="https://github.com/xtkoeller/edgecase" target="_blank" rel="noopener noreferrer">GitHub</a></li>
@@ -785,14 +1074,14 @@
               <span class="status-dot" aria-hidden="true"></span>
               Online Lobby Live
             </span>
-            <span class="pill pill-version" id="version-badge">v0.4.0</span>
+            <span class="pill pill-version" id="version-badge">v0.5.0</span>
             <span class="pill">Windows &amp; Linux</span>
           </div>
 
           <h1>EDGECASE</h1>
 
           <p class="hero-lead">
-            A deterministic 2–6 player PC platform fighter built from scratch in C++20. Fixed-point 60&nbsp;Hz physics, UDP rollback netcode, sloped hazard stages, signature specials, and native 2&nbsp;MB builds with built-in auto-updates.
+            Fast 2–6 player arena brawls built for online lobbies and couch nights. Pick from six stylized fighters, battle across eight dynamic stages with optional hazards and arena pickups, and jump straight in with a controller or keyboard.
           </p>
 
           <div class="cta-row">
@@ -816,13 +1105,13 @@
           </div>
 
           <div class="cta-links">
-            <a id="release-page-link" href="https://github.com/xtkoeller/edgecase/releases/latest" target="_blank" rel="noopener noreferrer">All releases &amp; SHA-256 checksums</a>
+            <a id="release-page-link" href="https://github.com/xtkoeller/edgecase/releases/latest" target="_blank" rel="noopener noreferrer">All releases &amp; changelog</a>
             <span aria-hidden="true">&middot;</span>
-            <a href="https://github.com/xtkoeller/edgecase" target="_blank" rel="noopener noreferrer">Source code on GitHub</a>
+            <a href="https://github.com/xtkoeller/edgecase/issues/new" target="_blank" rel="noopener noreferrer">Report a bug or idea</a>
           </div>
 
           <div class="server-bar">
-            <span class="server-label">Default Server</span>
+            <span class="server-label">Lobby Server</span>
             <code class="server-host" id="server-host">play.tykoe.com:7777</code>
             <button type="button" class="copy-btn" id="copy-server-btn">Copy</button>
             <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
@@ -830,104 +1119,118 @@
         </div>
 
         <div class="hero-visual">
-          <svg class="arena-svg" viewBox="0 0 560 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stylized geometric arena silhouette with floating platforms and two opposing fighters">
-            <defs>
-              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#141821"/>
-                <stop offset="100%" stop-color="#0A0C10"/>
-              </linearGradient>
-              <linearGradient id="stageTop" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#FA7A1E"/>
-                <stop offset="50%" stop-color="#FACC15"/>
-                <stop offset="100%" stop-color="#22D3EE"/>
-              </linearGradient>
-              <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
-                <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#1E2430" stroke-width="1"/>
-              </pattern>
-            </defs>
-
-            <rect width="560" height="340" fill="url(#sky)"/>
-            <rect width="560" height="340" fill="url(#grid)" opacity="0.7"/>
-
-            <!-- Distant geometric rings -->
-            <polygon points="280,26 420,104 420,236 280,314 140,236 140,104" fill="none" stroke="#272B33" stroke-width="1.5"/>
-            <polygon points="280,58 386,118 386,222 280,282 174,222 174,118" fill="none" stroke="#FA7A1E" stroke-opacity="0.22" stroke-width="1.2"/>
-
-            <!-- Floating platforms -->
-            <rect x="112" y="168" width="96" height="7" rx="2" fill="#2A3140" stroke="#22D3EE" stroke-width="1.2"/>
-            <rect x="352" y="168" width="96" height="7" rx="2" fill="#2A3140" stroke="#FA7A1E" stroke-width="1.2"/>
-            <rect x="228" y="114" width="104" height="7" rx="2" fill="#2A3140" stroke="#FACC15" stroke-width="1.2"/>
-
-            <!-- Main sloped stage hull -->
-            <polygon points="84,234 150,224 410,224 476,234 446,274 114,274" fill="#181C24" stroke="#3A404C" stroke-width="1.6"/>
-            <polyline points="84,234 150,224 410,224 476,234" fill="none" stroke="url(#stageTop)" stroke-width="3.5" stroke-linecap="round"/>
-
-            <!-- Clash energy burst -->
-            <circle cx="280" cy="184" r="36" fill="#FA7A1E" fill-opacity="0.14"/>
-            <circle cx="280" cy="184" r="18" fill="none" stroke="#FACC15" stroke-width="2" stroke-dasharray="6 5"/>
-            <line x1="252" y1="168" x2="308" y2="200" stroke="#FACC15" stroke-width="2.2" stroke-linecap="round"/>
-            <line x1="260" y1="202" x2="302" y2="164" stroke="#22D3EE" stroke-width="2" stroke-linecap="round"/>
-
-            <!-- Left fighter silhouette (orange/gold) -->
-            <g transform="translate(206 168)">
-              <polygon points="0,-18 10,-8 0,2 -10,-8" fill="#FACC15"/>
-              <polygon points="-12,4 14,4 18,32 -14,32" fill="#FA7A1E"/>
-              <line x1="12" y1="12" x2="46" y2="8" stroke="#FACC15" stroke-width="6" stroke-linecap="round"/>
-              <line x1="-8" y1="32" x2="-16" y2="54" stroke="#FA7A1E" stroke-width="6" stroke-linecap="round"/>
-              <line x1="8" y1="32" x2="18" y2="54" stroke="#FA7A1E" stroke-width="6" stroke-linecap="round"/>
-            </g>
-
-            <!-- Right fighter silhouette (cyan) -->
-            <g transform="translate(352 168)">
-              <polygon points="0,-18 10,-8 0,2 -10,-8" fill="#E0F2FE"/>
-              <polygon points="-14,4 12,4 14,32 -18,32" fill="#22D3EE"/>
-              <line x1="-12" y1="12" x2="-46" y2="16" stroke="#22D3EE" stroke-width="6" stroke-linecap="round"/>
-              <line x1="-8" y1="32" x2="-18" y2="54" stroke="#22D3EE" stroke-width="6" stroke-linecap="round"/>
-              <line x1="8" y1="32" x2="16" y2="54" stroke="#22D3EE" stroke-width="6" stroke-linecap="round"/>
-            </g>
-          </svg>
+          <figure class="hero-shot-figure">
+            <img
+              class="hero-shot"
+              src="hero-starship.jpg"
+              alt="Two stylized cyber fighters clashing along the tall sloped dorsal fin of the Starship Cruiser arena"
+              width="1280"
+              height="720"
+              fetchpriority="high"
+            >
+            <figcaption class="hero-shot-cap">
+              <strong>Starship Cruiser</strong>
+              <span>In-engine capture</span>
+            </figcaption>
+          </figure>
 
           <div class="spec-strip">
             <div class="spec-cell">
               <span class="spec-val">2–6P</span>
-              <span class="spec-key">Rollback Online</span>
+              <span class="spec-key">Online &amp; Local</span>
             </div>
             <div class="spec-cell">
-              <span class="spec-val">12 Slots</span>
-              <span class="spec-key">Roster + Custom</span>
+              <span class="spec-val">6 Fighters</span>
+              <span class="spec-key">+6 Custom Slots</span>
             </div>
             <div class="spec-cell">
               <span class="spec-val">8 Stages</span>
-              <span class="spec-key">Slopes &amp; Hazards</span>
+              <span class="spec-key">Optional Hazards</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-val">8 Items</span>
+              <span class="spec-key">Arena Pickups</span>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Features -->
+      <!-- Player-First Highlights -->
       <section aria-labelledby="features-heading">
         <div class="section-head">
-          <h2 id="features-heading">Built for Low-Latency Chaos</h2>
-          <span class="section-tag">C++20 // OpenGL 3.3 // UDP</span>
+          <h2 id="features-heading">Made for Playtests &amp; Couch Nights</h2>
+          <span class="section-tag">Jump In &amp; Fight</span>
         </div>
 
         <div class="card-grid">
           <article class="card">
-            <h3>Deterministic 60&nbsp;Hz Core</h3>
-            <p>Zero-dependency fixed-point (Q16.16) physics and combat simulation engineered for bit-identical replay and clean multi-frame rollback.</p>
+            <h3>Online Lobbies Without Hassle</h3>
+            <p>Create a handle, host or join a 2–6 player room, chat between matches, and track your wins on the leaderboard — no port forwarding or router tweaks required.</p>
           </article>
           <article class="card">
-            <h3>Online Lobbies &amp; ELO</h3>
-            <p>Single-port UDP relay means zero router setup for players. Persistent accounts, pairwise 2–6P ELO, leaderboard, and lobby chat included.</p>
+            <h3>Stages, Hazards &amp; Pickups</h3>
+            <p>Battle across sloped ships, molten caverns, and hover-traffic highways. Toggle stage hazards and 8 wild arena items on for party chaos or off for pure stock duels.</p>
           </article>
           <article class="card">
-            <h3>Sloped Stages &amp; Hazards</h3>
-            <p>8 multi-tone arenas featuring angled terrain with foot-slope alignment plus toggleable stage hazards when you want pure tournament stock or party mayhem.</p>
+            <h3>Controller &amp; Ultrawide Ready</h3>
+            <p>Plug in an Xbox or PlayStation controller to drive every menu and match with tuned hit rumble. Plays crisp at 16:9 on standard and ultrawide monitors alike.</p>
           </article>
           <article class="card">
-            <h3>Tiny Self-Updating Client</h3>
-            <p>No launcher, no 40&nbsp;GB install, no Wine on Linux. Unzip once and click <strong>Update &amp; Restart</strong> inside the Online menu whenever a patch drops.</p>
+            <h3>Tiny Download, Auto-Updates</h3>
+            <p>No bloated launcher or multi-gigabyte install. Unzip once, launch directly into fullscreen, and hit <strong>Update &amp; Restart</strong> inside the game whenever a new patch drops.</p>
           </article>
+        </div>
+      </section>
+
+      <!-- In-Engine Showcase -->
+      <section id="showcase" aria-labelledby="showcase-heading">
+        <div class="section-head">
+          <h2 id="showcase-heading">Arenas &amp; Pickups</h2>
+          <span class="section-tag">Captured Live In-Game</span>
+        </div>
+
+        <div class="showcase-grid">
+          <figure class="shot-card">
+            <img
+              src="shot-caldera.jpg"
+              alt="Caldera Forge arena with sloped volcanic ledges and a glowing lava geyser erupting between two fighters"
+              width="960"
+              height="540"
+              loading="lazy"
+            >
+            <figcaption>
+              <span class="shot-title">Caldera Forge</span>
+              <span class="shot-desc">Sloped obsidian cliffs flanking a molten rift that erupts mid-match when hazards are enabled.</span>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card">
+            <img
+              src="shot-neon.jpg"
+              alt="Neon Overpass arena with glowing magenta highway trim and a speeding hover-car passing beneath hovering platforms"
+              width="960"
+              height="540"
+              loading="lazy"
+            >
+            <figcaption>
+              <span class="shot-title">Neon Overpass</span>
+              <span class="shot-desc">Elevated cyber-highway where speeding hover traffic forces scrambles onto the upper deck platforms.</span>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card">
+            <img
+              src="shot-items.jpg"
+              alt="Three fighters wielding an energy blade, a laser blaster, and a prism crate around a glowing violet vortex orb"
+              width="960"
+              height="540"
+              loading="lazy"
+            >
+            <figcaption>
+              <span class="shot-title">8 Arena Pickups</span>
+              <span class="shot-desc">Grab energy swords, blasters, proximity mines, vortex orbs, healing cells, speed boosts, and breakable crates.</span>
+            </figcaption>
+          </figure>
         </div>
       </section>
 
@@ -942,41 +1245,41 @@
           <li class="fighter-card" style="--fighter-accent: #FA7A1E;">
             <span class="fighter-name">Vanguard</span>
             <span class="fighter-role">All-Rounder</span>
-            <p class="fighter-kit">Balanced air/ground kit with crisp fireballs and reliable rising recovery.</p>
+            <p class="fighter-kit">Balanced fighter with crisp energy bolts, a soaring Rising Slash recovery, and a Meteor Slam.</p>
           </li>
           <li class="fighter-card" style="--fighter-accent: #F25050;">
             <span class="fighter-name">Striker</span>
             <span class="fighter-role">Rushdown</span>
-            <p class="fighter-kit">Explosive horizontal speed, sharp combos, and high-momentum dive pressure.</p>
+            <p class="fighter-kit">Blistering speed, lunging Dash Kick combos, a Rising Uppercut, and diving Spike pressure.</p>
           </li>
           <li class="fighter-card" style="--fighter-accent: #22D3EE;">
             <span class="fighter-name">Blitz</span>
             <span class="fighter-role">Technical</span>
-            <p class="fighter-kit">Rapid blaster pressure paired with a jump-cancelable projectile Reflector.</p>
+            <p class="fighter-kit">Rapid blaster shots paired with a jump-cancelable Reflector shield and directional Thruster Dash.</p>
           </li>
           <li class="fighter-card" style="--fighter-accent: #F472B6;">
             <span class="fighter-name">Zephyr</span>
             <span class="fighter-role">Multi-Jump</span>
-            <p class="fighter-kit">Floaty multi-jump control with Inhale Copy to steal rival specials &amp; headgear.</p>
+            <p class="fighter-kit">Floaty multi-jump control with Inhale Copy to steal rival specials &amp; headgear, plus a plunging Stone Slam.</p>
           </li>
           <li class="fighter-card" style="--fighter-accent: #FACC15;">
             <span class="fighter-name">Titan</span>
             <span class="fighter-role">Heavy Bruiser</span>
-            <p class="fighter-kit">Bankable Charge Punch with heavy armor at high charge for devastating KOs.</p>
+            <p class="fighter-kit">Bankable Charge Punch with heavy armor, Spinning Lariat lift, and a devastating Ground Pound.</p>
           </li>
           <li class="fighter-card" style="--fighter-accent: #A78BFA;">
             <span class="fighter-name">Quake</span>
             <span class="fighter-role">Siege Heavy</span>
-            <p class="fighter-kit">Armored brawler firing terrain-hugging Seismic Waves across slopes and ledges.</p>
+            <p class="fighter-kit">Armored juggernaut firing terrain-hugging Seismic Waves across slopes alongside Tectonic Vault and Crater Slam.</p>
           </li>
         </ul>
       </section>
 
-      <!-- Quick Start & Release Notes -->
+      <!-- Quick Start, Release Notes & Tucked-Away Tech Details -->
       <section id="quickstart" aria-labelledby="quickstart-heading">
         <div class="section-head">
-          <h2 id="quickstart-heading">Quick Start</h2>
-          <span class="section-tag">Plug-and-Play Gamepad or Keyboard</span>
+          <h2 id="quickstart-heading">Quick Start &amp; Details</h2>
+          <span class="section-tag">Ready in Under a Minute</span>
         </div>
 
         <div class="guide-stack">
@@ -984,9 +1287,10 @@
             <summary>Windows Install &amp; First Launch</summary>
             <div class="guide-body">
               <ol>
-                <li>Download <code>Edgecase-*-windows-x64.zip</code> above and extract it into a writable folder (e.g. <code>Desktop\Edgecase</code>).</li>
-                <li>Double-click <code>edgecase_app.exe</code>. Because indie builds are unsigned, Windows SmartScreen may appear once — click <strong>More info</strong> &rarr; <strong>Run anyway</strong>.</li>
-                <li>Click <strong>Play Online</strong> (pre-configured for <code>play.tykoe.com:7777</code>), register a username, join or create a lobby, Ready Up, and fight!</li>
+                <li>Download <code>Edgecase-*-windows-x64.zip</code> above and unzip it into a normal folder (for example, <code>Desktop\Edgecase</code>).</li>
+                <li>Double-click <code>edgecase_app.exe</code>. Because indie playtest builds are unsigned, Windows SmartScreen may ask once — choose <strong>More info</strong> &rarr; <strong>Run anyway</strong>.</li>
+                <li>The game opens in borderless fullscreen (press <code>Alt+Enter</code> or open <strong>Settings</strong> to switch window modes). Plug in a controller to navigate menus directly, or use keyboard/mouse.</li>
+                <li>Click <strong>Play Online</strong> (already aimed at <code>play.tykoe.com:7777</code>), pick a username, join or host a lobby, Ready Up, and fight! Press <code>Esc</code> or <code>Start</code> during an online match anytime for controls, audio, or bug reports.</li>
               </ol>
             </div>
           </details>
@@ -996,16 +1300,46 @@
             <div class="guide-body">
               <ol>
                 <li>Download <code>Edgecase-*-linux-x64.AppImage</code> into a writable folder such as <code>~/Games/</code>.</li>
-                <li>Make it executable once: <code>chmod +x Edgecase-*-linux-x64.AppImage</code></li>
-                <li>Run <code>./Edgecase-*-linux-x64.AppImage</code> natively (Ubuntu 22.04+, Fedora, Arch, Mint, SteamOS — no Wine or Proton required).</li>
+                <li>Mark it executable once: <code>chmod +x Edgecase-*-linux-x64.AppImage</code></li>
+                <li>Launch <code>./Edgecase-*-linux-x64.AppImage</code> directly on Ubuntu 22.04+, Fedora, Arch, Mint, or SteamOS — no Wine or Proton needed.</li>
               </ol>
             </div>
           </details>
 
           <details class="guide">
-            <summary>Latest Release Notes</summary>
+            <summary>What's New in <span id="notes-version">v0.5.0</span></summary>
+            <div class="guide-body" id="release-notes">
+              <ul>
+                <li><strong>Redesigned Fighters:</strong> Sharper low-poly silhouettes across all 6 fighters with clearer colors and stronger stage contrast.</li>
+                <li><strong>Complete Special Movesets:</strong> Bespoke Neutral, Up, and Down specials for Vanguard, Striker, Blitz, Zephyr, Titan, and Quake.</li>
+                <li><strong>8 Arena Pickups:</strong> Energy swords, blasters, proximity mines, vortex orbs, healing cells, speed boosts, shields, and breakable crates (toggleable in match settings).</li>
+                <li><strong>Polished Stages:</strong> Upgraded visuals across all 8 arenas, including Starship Cruiser's tall dorsal fin climb, Caldera Forge lava vents, and Neon Overpass traffic.</li>
+                <li><strong>Display &amp; Controller Polish:</strong> Borderless fullscreen by default, clean 16:9 framing on ultrawide monitors, full gamepad menu navigation, tuned hit rumble, and an in-match <code>Esc</code> / <code>Start</code> menu.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="guide">
+            <summary>Under the Hood &amp; Tech Specs</summary>
             <div class="guide-body">
-              <p class="release-notes" id="release-notes">Edgecase v0.4.0: 12-slot roster, signature specials, 8 sloped/hazard stages, stylized UI, VFX/rumble, and play.tykoe.com online lobby.</p>
+              <dl class="tech-dl">
+                <div>
+                  <dt>Engine &amp; Simulation</dt>
+                  <dd>Custom C++20 codebase with a zero-dependency 60&nbsp;Hz fixed-point (Q16.16) physics and combat core for bit-identical replays and rollback.</dd>
+                </div>
+                <div>
+                  <dt>Online Architecture</dt>
+                  <dd>UDP rollback netcode (protocol v5) through a single-port dedicated lobby relay (<code>play.tykoe.com:7777</code>) with persistent accounts and pairwise 2–6P ELO.</dd>
+                </div>
+                <div>
+                  <dt>Visuals &amp; Audio</dt>
+                  <dd>OpenGL 3.3 Core renderer with HDR bloom, 16:9 viewport framing, procedural 3D character/stage meshes, and a built-in synth music &amp; announcer engine.</dd>
+                </div>
+                <div>
+                  <dt>Updates &amp; Diagnostics</dt>
+                  <dd>SHA-256 verified in-game self-updater backed by GitHub Releases plus local crash logs (<code>edgecase_crash.log</code>) accessible right from Settings.</dd>
+                </div>
+              </dl>
             </div>
           </details>
         </div>
@@ -1021,6 +1355,8 @@
         <a href="https://github.com/xtkoeller/edgecase" target="_blank" rel="noopener noreferrer">GITHUB</a>
         <span aria-hidden="true">//</span>
         <a href="https://github.com/xtkoeller/edgecase/releases/latest" target="_blank" rel="noopener noreferrer">RELEASES</a>
+        <span aria-hidden="true">//</span>
+        <a href="https://github.com/xtkoeller/edgecase/issues" target="_blank" rel="noopener noreferrer">FEEDBACK</a>
       </div>
       <div>&copy; <span id="year">2026</span> TYKOE</div>
     </div>
@@ -1031,6 +1367,108 @@
       const yearEl = document.getElementById('year');
       if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
+      /* Responsive Popover Navbar (fits inline when space allows, collapses cleanly before overflow) */
+      const header = document.getElementById('site-header');
+      const headerInner = document.getElementById('header-inner');
+      const menuBtn = document.getElementById('menu-button');
+      const siteMenu = document.getElementById('site-menu');
+      const hasNativePopover = Object.hasOwn(HTMLElement.prototype, 'popover');
+
+      if (header && headerInner && menuBtn && siteMenu) {
+        let lastCollapsedWidth = 0;
+
+        const isMenuOpen = () => {
+          if (hasNativePopover) {
+            try { return siteMenu.matches(':popover-open'); } catch { return false; }
+          }
+          return siteMenu.classList.contains(':popover-open');
+        };
+
+        const openMenu = () => {
+          if (hasNativePopover && siteMenu.hasAttribute('popover')) {
+            try { siteMenu.showPopover(); } catch { /* ignore */ }
+          } else {
+            siteMenu.classList.add(':popover-open');
+          }
+        };
+
+        const closeMenu = () => {
+          if (hasNativePopover && siteMenu.hasAttribute('popover')) {
+            if (isMenuOpen()) {
+              try { siteMenu.hidePopover(); } catch { /* ignore */ }
+            }
+          } else {
+            siteMenu.classList.remove(':popover-open');
+          }
+        };
+
+        if (!hasNativePopover) {
+          menuBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (isMenuOpen()) closeMenu(); else openMenu();
+          });
+          document.addEventListener('click', (e) => {
+            if (isMenuOpen() && !siteMenu.contains(e.target) && e.target !== menuBtn) closeMenu();
+          });
+          document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && isMenuOpen()) {
+              closeMenu();
+              menuBtn.focus();
+            }
+          });
+        }
+
+        const updateNavLayout = (forceMeasure) => {
+          const isCurrentlyWide = header.classList.contains('is-wide');
+          const curWidth = headerInner.clientWidth;
+          if (!forceMeasure && !isCurrentlyWide && curWidth <= lastCollapsedWidth) {
+            return;
+          }
+
+          const wasOpen = !isCurrentlyWide && isMenuOpen();
+          header.classList.add('is-measuring');
+          header.classList.add('is-wide');
+          siteMenu.removeAttribute('popover');
+          siteMenu.classList.remove(':popover-open');
+
+          const fitsInline = headerInner.scrollWidth <= headerInner.clientWidth + 1;
+
+          if (!fitsInline) {
+            header.classList.remove('is-wide');
+            siteMenu.setAttribute('popover', 'auto');
+            lastCollapsedWidth = curWidth;
+            if (wasOpen) openMenu();
+          } else {
+            lastCollapsedWidth = 0;
+          }
+
+          window.requestAnimationFrame(() => {
+            header.classList.remove('is-measuring');
+          });
+        };
+
+        siteMenu.addEventListener('click', (e) => {
+          if (e.target.closest('a') && !header.classList.contains('is-wide')) {
+            closeMenu();
+          }
+        });
+
+        updateNavLayout(true);
+
+        if ('ResizeObserver' in window) {
+          const ro = new ResizeObserver(() => updateNavLayout(false));
+          ro.observe(headerInner);
+          ro.observe(siteMenu);
+        } else {
+          window.addEventListener('resize', () => updateNavLayout(true));
+        }
+
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(() => updateNavLayout(true));
+        }
+      }
+
+      /* Copy lobby address */
       const copyBtn = document.getElementById('copy-server-btn');
       const serverHost = document.getElementById('server-host');
       const copyFeedback = document.getElementById('copy-feedback');
@@ -1052,6 +1490,7 @@
         });
       }
 
+      /* Live GitHub Releases download & version sync */
       const formatMb = (bytes) => {
         if (!Number.isFinite(bytes) || bytes <= 0) return '';
         return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
@@ -1106,9 +1545,17 @@
             }
           }
 
+          const notesVer = document.getElementById('notes-version');
+          if (notesVer && typeof rel.tag_name === 'string' && rel.tag_name.length > 0 && rel.tag_name.length <= 24) {
+            notesVer.textContent = rel.tag_name;
+          }
+
           const notesEl = document.getElementById('release-notes');
-          if (notesEl && typeof rel.body === 'string' && rel.body.trim().length > 0) {
-            notesEl.textContent = rel.body.trim();
+          if (notesEl && rel.tag_name !== 'v0.5.0' && typeof rel.body === 'string' && rel.body.trim().length > 0) {
+            const p = document.createElement('p');
+            p.className = 'release-notes';
+            p.textContent = rel.body.trim();
+            notesEl.replaceChildren(p);
           }
         })
         .catch(() => {
