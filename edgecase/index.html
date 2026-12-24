@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>EDGECASE | 2–6 Player Platform Fighter — tykoe.com</title>
-  <meta name="description" content="Edgecase is a fast 2–6 player PC platform fighter for Windows and Linux with online lobbies, six stylized fighters, eight dynamic stages, arena items, and full controller support.">
+  <meta name="description" content="Edgecase Open Beta is a fast 2–6 player PC platform fighter for Windows and Linux with online lobbies, smart CPU bots, six stylized fighters, eight dynamic stages, arena items, and full controller support.">
   <meta name="theme-color" content="#FA7A1E">
   <link rel="canonical" href="https://tykoe.com/edgecase/">
 
@@ -780,27 +780,51 @@
       /* Roster grid */
       .roster-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr));
-        gap: 0.85rem;
-        list-style: none;
-        margin: 0;
-        padding: 0;
+        grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+        gap: 1.05rem;
       }
 
       .fighter-card {
-        padding: 1.05rem;
+        grid-row: span 3;
+        display: grid;
+        grid-template-rows: auto auto 1fr;
+        grid-template-rows: subgrid;
+        row-gap: 0;
         border-radius: var(--radius-md);
         background: var(--bg-panel);
         border: 1px solid var(--border-subtle);
         border-block-start: 3px solid var(--fighter-accent, var(--accent-orange));
+        overflow: clip;
+        transition: border-color 160ms ease, transform 160ms ease;
+      }
+
+      .fighter-card:hover {
+        border-color: color-mix(in oklab, var(--fighter-accent, var(--accent-orange)) 55%, var(--border-strong));
+        border-block-start-color: var(--fighter-accent, var(--accent-orange));
+        transform: translateY(-2px);
+      }
+
+      .fighter-card > img {
+        inline-size: 100%;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+        background:
+          radial-gradient(circle at 50% 35%, color-mix(in oklab, var(--fighter-accent, var(--accent-orange)) 14%, var(--bg-input)), var(--bg-input) 72%);
+        border-block-end: 1px solid var(--border-subtle);
+      }
+
+      .fighter-card > hgroup {
+        padding: 0.95rem 1.05rem 0.25rem;
         display: flex;
-        flex-direction: column;
-        gap: 0.35rem;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.5rem;
+        flex-wrap: wrap;
       }
 
       .fighter-name {
         font-family: var(--font-display);
-        font-size: 1.12rem;
+        font-size: 1.18rem;
         font-weight: 700;
         letter-spacing: 0.06em;
         text-transform: uppercase;
@@ -816,9 +840,10 @@
       }
 
       .fighter-kit {
-        font-size: 0.86rem;
+        padding: 0.25rem 1.05rem 1.1rem;
+        font-size: 0.88rem;
         color: var(--text-secondary);
-        margin-block-start: 0.2rem;
+        align-self: start;
       }
 
       /* Non-exclusive Disclosures */
@@ -996,8 +1021,12 @@
       html {
         scroll-behavior: auto;
       }
-      .btn {
+      .btn,
+      .fighter-card {
         transition: none;
+      }
+      .fighter-card:hover {
+        transform: none;
       }
     }
 
@@ -1081,14 +1110,14 @@
               <span class="status-dot" aria-hidden="true"></span>
               Online Lobby Live
             </span>
-            <span class="pill pill-version" id="version-badge">v0.5.0</span>
+            <span class="pill pill-version">Open Beta &middot; <span id="version-badge">v0.6.0</span></span>
             <span class="pill">Windows &amp; Linux</span>
           </div>
 
           <h1>EDGECASE</h1>
 
           <p class="hero-lead">
-            Fast 2–6 player arena brawls built for online lobbies and couch nights. Pick from six stylized fighters, battle across eight dynamic stages with optional hazards and arena pickups, and jump straight in with a controller or keyboard.
+            Fast 2–6 player arena brawls built for online chaos and couch nights. Pick from six stylized fighters, battle smart CPU bots or live lobbies across eight dynamic stages with optional hazards and arena pickups, and jump straight in with a controller or keyboard.
           </p>
 
           <div class="cta-row">
@@ -1143,7 +1172,7 @@
           <div class="spec-strip">
             <div class="spec-cell">
               <span class="spec-val">2–6P</span>
-              <span class="spec-key">Online &amp; Local</span>
+              <span class="spec-key">Online, Local &amp; Bots</span>
             </div>
             <div class="spec-cell">
               <span class="spec-val">6 Fighters</span>
@@ -1164,14 +1193,14 @@
       <!-- Player-First Highlights -->
       <section aria-labelledby="features-heading">
         <div class="section-head">
-          <h2 id="features-heading">Made for Playtests &amp; Couch Nights</h2>
-          <span class="section-tag">Jump In &amp; Fight</span>
+          <h2 id="features-heading">Built for Low-Latency Chaos</h2>
+          <span class="section-tag">Open Beta // Jump In &amp; Fight</span>
         </div>
 
         <div class="card-grid">
           <article class="card">
-            <h3>Online Lobbies Without Hassle</h3>
-            <p>Create a handle, host or join a 2–6 player room, chat between matches, and track your wins on the leaderboard — no port forwarding or router tweaks required.</p>
+            <h3>Online Lobbies &amp; Smart Bots</h3>
+            <p>Create a handle, host or join a 2–6 player room, chat between matches, or fill empty seats with Lv 1–9 CPU bots — no port forwarding or router tweaks required.</p>
           </article>
           <article class="card">
             <h3>Stages, Hazards &amp; Pickups</h3>
@@ -1247,38 +1276,97 @@
           <span class="section-tag">6 Built-In + 6 Custom Slots</span>
         </div>
 
-        <ul class="roster-grid" role="list">
-          <li class="fighter-card" style="--fighter-accent: #FA7A1E;">
-            <span class="fighter-name">Vanguard</span>
-            <span class="fighter-role">All-Rounder</span>
-            <p class="fighter-kit">Balanced fighter with crisp energy bolts, a soaring Rising Slash recovery, and a Meteor Slam.</p>
-          </li>
-          <li class="fighter-card" style="--fighter-accent: #F25050;">
-            <span class="fighter-name">Striker</span>
-            <span class="fighter-role">Rushdown</span>
-            <p class="fighter-kit">Blistering speed, lunging Dash Kick combos, a Rising Uppercut, and diving Spike pressure.</p>
-          </li>
-          <li class="fighter-card" style="--fighter-accent: #22D3EE;">
-            <span class="fighter-name">Blitz</span>
-            <span class="fighter-role">Technical</span>
-            <p class="fighter-kit">Rapid blaster shots paired with a jump-cancelable Reflector shield and directional Thruster Dash.</p>
-          </li>
-          <li class="fighter-card" style="--fighter-accent: #F472B6;">
-            <span class="fighter-name">Zephyr</span>
-            <span class="fighter-role">Multi-Jump</span>
-            <p class="fighter-kit">Floaty multi-jump control with Inhale Copy to steal rival specials &amp; headgear, plus a plunging Stone Slam.</p>
-          </li>
-          <li class="fighter-card" style="--fighter-accent: #FACC15;">
-            <span class="fighter-name">Titan</span>
-            <span class="fighter-role">Heavy Bruiser</span>
-            <p class="fighter-kit">Bankable Charge Punch with heavy armor, Spinning Lariat lift, and a devastating Ground Pound.</p>
-          </li>
-          <li class="fighter-card" style="--fighter-accent: #A78BFA;">
-            <span class="fighter-name">Quake</span>
-            <span class="fighter-role">Siege Heavy</span>
-            <p class="fighter-kit">Armored juggernaut firing terrain-hugging Seismic Waves across slopes alongside Tectonic Vault and Crater Slam.</p>
-          </li>
-        </ul>
+        <div class="roster-grid">
+          <article class="fighter-card" style="--fighter-accent: #FA7A1E;">
+            <img
+              src="fighter-vanguard.webp"
+              alt="In-engine 3D render of Vanguard, an amber-and-charcoal faceted robotic fighter with a crested helm and glowing gold visor"
+              width="640"
+              height="640"
+              loading="lazy"
+            >
+            <hgroup>
+              <h3 class="fighter-name">Vanguard</h3>
+              <p class="fighter-role">All-Rounder</p>
+            </hgroup>
+            <p class="fighter-kit">Balanced frontline fighter armed with crisp energy bolts, a multi-hit Aegis Spiral rising uppercut, and a timed Counter Riposte.</p>
+          </article>
+
+          <article class="fighter-card" style="--fighter-accent: #F25050;">
+            <img
+              src="fighter-striker.webp"
+              alt="In-engine 3D render of Striker, a sleek coral-and-charcoal robotic rushdown fighter with a swept blade fin and spiked shoulder collar"
+              width="640"
+              height="640"
+              loading="lazy"
+            >
+            <hgroup>
+              <h3 class="fighter-name">Striker</h3>
+              <p class="fighter-role">Rushdown</p>
+            </hgroup>
+            <p class="fighter-kit">Blistering fastfaller packing a lethal Power Punch, surging Dash Rush combos, a rising Crimson Grapple grab, and diving meteor pressure.</p>
+          </article>
+
+          <article class="fighter-card" style="--fighter-accent: #22D3EE;">
+            <img
+              src="fighter-blitz.webp"
+              alt="In-engine 3D render of Blitz, an agile cyan-and-obsidian robotic fighter with glowing twin ear fins and a sharp visor mask"
+              width="640"
+              height="640"
+              loading="lazy"
+            >
+            <hgroup>
+              <h3 class="fighter-name">Blitz</h3>
+              <p class="fighter-role">Technical</p>
+            </hgroup>
+            <p class="fighter-kit">Rapid-fire blaster specialist with a frame-2 projectile Reflector shield, Flash Dash bursts, and a 360&deg; aimed Thruster Dash.</p>
+          </article>
+
+          <article class="fighter-card" style="--fighter-accent: #F472B6;">
+            <img
+              src="fighter-zephyr.webp"
+              alt="In-engine 3D render of Zephyr, a faceted magenta geodesic orb fighter with glowing eyes and detached floating gauntlet hands"
+              width="640"
+              height="640"
+              loading="lazy"
+            >
+            <hgroup>
+              <h3 class="fighter-name">Zephyr</h3>
+              <p class="fighter-role">Multi-Jump</p>
+            </hgroup>
+            <p class="fighter-kit">Floaty 5-jump acrobat with holdable Vortex Inhale to carry, copy, or spit rivals as a bouncing star, plus an armored Monolith Drop.</p>
+          </article>
+
+          <article class="fighter-card" style="--fighter-accent: #FACC15;">
+            <img
+              src="fighter-titan.webp"
+              alt="In-engine 3D render of Titan, a towering gold-and-slate horned juggernaut fighter with heavy armored gauntlets"
+              width="640"
+              height="640"
+              loading="lazy"
+            >
+            <hgroup>
+              <h3 class="fighter-name">Titan</h3>
+              <p class="fighter-role">Heavy Bruiser</p>
+            </hgroup>
+            <p class="fighter-kit">Towering powerhouse wielding a storable Megaton Charge Punch with armor, steerable Cyclone Lariat spin, and a Tremor Slap slam.</p>
+          </article>
+
+          <article class="fighter-card" style="--fighter-accent: #A78BFA;">
+            <img
+              src="fighter-quake.webp"
+              alt="In-engine 3D render of Quake, a stocky violet-and-charcoal siege sentinel fighter with a plated crown and oversized gauntlets"
+              width="640"
+              height="640"
+              loading="lazy"
+            >
+            <hgroup>
+              <h3 class="fighter-name">Quake</h3>
+              <p class="fighter-role">Siege Heavy</p>
+            </hgroup>
+            <p class="fighter-kit">Armored sentinel firing terrain-hugging Seismic Waves across slopes, Bastion Launch rocket lifts, and shield-cracking Citadel Anchor slams.</p>
+          </article>
+        </div>
       </section>
 
       <!-- Quick Start, Release Notes & Tucked-Away Tech Details -->
@@ -1294,7 +1382,7 @@
             <div class="guide-body">
               <ol>
                 <li>Download <code>Edgecase-*-windows-x64.zip</code> above and unzip it into a normal folder (for example, <code>Desktop\Edgecase</code>).</li>
-                <li>Double-click <code>edgecase_app.exe</code>. Because indie playtest builds are unsigned, Windows SmartScreen may ask once — choose <strong>More info</strong> &rarr; <strong>Run anyway</strong>.</li>
+                <li>Double-click <code>edgecase_app.exe</code>. Because indie beta builds are unsigned, Windows SmartScreen may ask once — choose <strong>More info</strong> &rarr; <strong>Run anyway</strong>.</li>
                 <li>The game opens in borderless fullscreen (press <code>Alt+Enter</code> or open <strong>Settings</strong> to switch window modes). Plug in a controller to navigate menus directly, or use keyboard/mouse.</li>
                 <li>Click <strong>Play Online</strong> (already aimed at <code>play.tykoe.com:7777</code>), pick a username, join or host a lobby, Ready Up, and fight! Press <code>Esc</code> or <code>Start</code> during an online match anytime for controls, audio, or bug reports.</li>
               </ol>
@@ -1313,14 +1401,13 @@
           </details>
 
           <details class="guide">
-            <summary>What's New in <span id="notes-version">v0.5.0</span></summary>
+            <summary>What's New in <span id="notes-version">v0.6.0</span></summary>
             <div class="guide-body" id="release-notes">
               <ul>
-                <li><strong>Redesigned Fighters:</strong> Sharper low-poly silhouettes across all 6 fighters with clearer colors and stronger stage contrast.</li>
-                <li><strong>Complete Special Movesets:</strong> Bespoke Neutral, Up, and Down specials for Vanguard, Striker, Blitz, Zephyr, Titan, and Quake.</li>
-                <li><strong>8 Arena Pickups:</strong> Energy swords, blasters, proximity mines, vortex orbs, healing cells, speed boosts, shields, and breakable crates (toggleable in match settings).</li>
-                <li><strong>Polished Stages:</strong> Upgraded visuals across all 8 arenas, including Starship Cruiser's tall dorsal fin climb, Caldera Forge lava vents, and Neon Overpass traffic.</li>
-                <li><strong>Display &amp; Controller Polish:</strong> Borderless fullscreen by default, clean 16:9 framing on ultrawide monitors, full gamepad menu navigation, tuned hit rumble, and an in-match <code>Esc</code> / <code>Start</code> menu.</li>
+                <li><strong>Zephyr Inhale Overhaul &amp; Floating Hands:</strong> Holdable Vortex Inhale now pulls rivals in to carry, swallow-copy their special &amp; headgear, or spit them out as a bowling star projectile — paired with detached floating gauntlet hands.</li>
+                <li><strong>Smart CPU Bots (Lv 1–9):</strong> Solo Local Versus, multi-bot brawls, and bot-filled online lobbies with progressive recovery, spacing, edgeguarding, and item awareness.</li>
+                <li><strong>Cleaner UI &amp; Controller Navigation:</strong> Realigned top bar, proper interior panel padding across lobby and match setup screens, full gamepad menu navigation, and tuned hit rumble.</li>
+                <li><strong>6 Redesigned Fighters, 8 Stages &amp; 8 Pickups:</strong> Complete bespoke special kits for every fighter, Starship Cruiser's tall dorsal fin climb, toggleable hazards, and borderless fullscreen with 16:9 ultrawide framing.</li>
               </ul>
             </div>
           </details>
@@ -1335,7 +1422,7 @@
                 </div>
                 <div>
                   <dt>Online Architecture</dt>
-                  <dd>UDP rollback netcode (protocol v5) through a single-port dedicated lobby relay (<code>play.tykoe.com:7777</code>) with persistent accounts and pairwise 2–6P ELO.</dd>
+                  <dd>UDP rollback netcode (protocol v6) through a single-port dedicated lobby relay (<code>play.tykoe.com:7777</code>) with persistent accounts, CPU bot seats, and pairwise 2–6P ELO.</dd>
                 </div>
                 <div>
                   <dt>Visuals &amp; Audio</dt>
@@ -1557,7 +1644,7 @@
           }
 
           const notesEl = document.getElementById('release-notes');
-          if (notesEl && rel.tag_name !== 'v0.5.0' && typeof rel.body === 'string' && rel.body.trim().length > 0) {
+          if (notesEl && rel.tag_name !== 'v0.6.0' && typeof rel.body === 'string' && rel.body.trim().length > 0) {
             const p = document.createElement('p');
             p.className = 'release-notes';
             p.textContent = rel.body.trim();
