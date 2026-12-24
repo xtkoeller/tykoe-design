@@ -1110,7 +1110,7 @@
               <span class="status-dot" aria-hidden="true"></span>
               Online Lobby Live
             </span>
-            <span class="pill pill-version">Open Beta &middot; <span id="version-badge">v0.6.0</span></span>
+            <span class="pill pill-version">Open Beta &middot; <span id="version-badge">v0.6.1</span></span>
             <span class="pill">Windows &amp; Linux</span>
           </div>
 
@@ -1279,7 +1279,7 @@
         <div class="roster-grid">
           <article class="fighter-card" style="--fighter-accent: #FA7A1E;">
             <img
-              src="fighter-vanguard.webp"
+              src="fighter-vanguard.webp?v=2"
               alt="In-engine 3D render of Vanguard, an amber-and-charcoal faceted robotic fighter with a crested helm and glowing gold visor"
               width="640"
               height="640"
@@ -1294,7 +1294,7 @@
 
           <article class="fighter-card" style="--fighter-accent: #F25050;">
             <img
-              src="fighter-striker.webp"
+              src="fighter-striker.webp?v=2"
               alt="In-engine 3D render of Striker, a sleek coral-and-charcoal robotic rushdown fighter with a swept blade fin and spiked shoulder collar"
               width="640"
               height="640"
@@ -1309,7 +1309,7 @@
 
           <article class="fighter-card" style="--fighter-accent: #22D3EE;">
             <img
-              src="fighter-blitz.webp"
+              src="fighter-blitz.webp?v=2"
               alt="In-engine 3D render of Blitz, an agile cyan-and-obsidian robotic fighter with glowing twin ear fins and a sharp visor mask"
               width="640"
               height="640"
@@ -1324,8 +1324,8 @@
 
           <article class="fighter-card" style="--fighter-accent: #F472B6;">
             <img
-              src="fighter-zephyr.webp"
-              alt="In-engine 3D render of Zephyr, a faceted magenta geodesic orb fighter with glowing eyes and detached floating gauntlet hands"
+              src="fighter-zephyr.webp?v=2"
+              alt="In-engine 3D render of Zephyr, a clean faceted magenta geodesic orb fighter with flush glowing eyes, detached floating gauntlet hands, and low-cut hover boots"
               width="640"
               height="640"
               loading="lazy"
@@ -1339,7 +1339,7 @@
 
           <article class="fighter-card" style="--fighter-accent: #FACC15;">
             <img
-              src="fighter-titan.webp"
+              src="fighter-titan.webp?v=2"
               alt="In-engine 3D render of Titan, a towering gold-and-slate horned juggernaut fighter with heavy armored gauntlets"
               width="640"
               height="640"
@@ -1354,7 +1354,7 @@
 
           <article class="fighter-card" style="--fighter-accent: #A78BFA;">
             <img
-              src="fighter-quake.webp"
+              src="fighter-quake.webp?v=2"
               alt="In-engine 3D render of Quake, a stocky violet-and-charcoal siege sentinel fighter with a plated crown and oversized gauntlets"
               width="640"
               height="640"
@@ -1401,13 +1401,14 @@
           </details>
 
           <details class="guide">
-            <summary>What's New in <span id="notes-version">v0.6.0</span></summary>
+            <summary>What's New in <span id="notes-version">v0.6.1</span></summary>
             <div class="guide-body" id="release-notes">
               <ul>
-                <li><strong>Zephyr Inhale Overhaul &amp; Floating Hands:</strong> Holdable Vortex Inhale now pulls rivals in to carry, swallow-copy their special &amp; headgear, or spit them out as a bowling star projectile — paired with detached floating gauntlet hands.</li>
-                <li><strong>Smart CPU Bots (Lv 1–9):</strong> Solo Local Versus, multi-bot brawls, and bot-filled online lobbies with progressive recovery, spacing, edgeguarding, and item awareness.</li>
-                <li><strong>Cleaner UI &amp; Controller Navigation:</strong> Realigned top bar, proper interior panel padding across lobby and match setup screens, full gamepad menu navigation, and tuned hit rumble.</li>
-                <li><strong>6 Redesigned Fighters, 8 Stages &amp; 8 Pickups:</strong> Complete bespoke special kits for every fighter, Starship Cruiser's tall dorsal fin climb, toggleable hazards, and borderless fullscreen with 16:9 ultrawide framing.</li>
+                <li><strong>Calmer Recovery Feel:</strong> Tuned gravity and fall speeds across all 6 fighters for smoother offstage drift and recovery while keeping exact jump heights and snappy ground speed.</li>
+                <li><strong>Obsidian Citadel Overhaul:</strong> Wider lower stone terraces and open-air side stepping platforms let every fighter climb seamlessly from the cavern up to the battlements.</li>
+                <li><strong>Classic Ledge-Hogging &amp; Grip Alignment:</strong> Ledge occupancy now holds cleanly through climbs, rolls, and ledge attacks, and every fighter grips the ledge lip directly by their hands.</li>
+                <li><strong>Fighter Polish:</strong> Sleeker Zephyr geodesic orb with flush wrapped eyes, plus seamless ankle transitions and bolder combat boots across the entire roster.</li>
+                <li><strong>Smart CPU Bots &amp; Zephyr Inhale Carry:</strong> Lv 1–9 CPU bots across local and online lobbies plus holdable Vortex Inhale carry, copy, and bouncing star spit.</li>
               </ul>
             </div>
           </details>
@@ -1422,7 +1423,7 @@
                 </div>
                 <div>
                   <dt>Online Architecture</dt>
-                  <dd>UDP rollback netcode (protocol v6) through a single-port dedicated lobby relay (<code>play.tykoe.com:7777</code>) with persistent accounts, CPU bot seats, and pairwise 2–6P ELO.</dd>
+                  <dd>UDP rollback netcode (protocol v7) through a single-port dedicated lobby relay (<code>play.tykoe.com:7777</code>) with persistent accounts, CPU bot seats, and pairwise 2–6P ELO.</dd>
                 </div>
                 <div>
                   <dt>Visuals &amp; Audio</dt>
@@ -1644,7 +1645,7 @@
           }
 
           const notesEl = document.getElementById('release-notes');
-          if (notesEl && rel.tag_name !== 'v0.6.0' && typeof rel.body === 'string' && rel.body.trim().length > 0) {
+          if (notesEl && rel.tag_name !== 'v0.6.1' && typeof rel.body === 'string' && rel.body.trim().length > 0) {
             const p = document.createElement('p');
             p.className = 'release-notes';
             p.textContent = rel.body.trim();
