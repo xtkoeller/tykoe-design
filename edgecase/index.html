@@ -1110,7 +1110,7 @@
               <span class="status-dot" aria-hidden="true"></span>
               Online Lobby Live
             </span>
-            <span class="pill pill-version">Open Beta &middot; <span id="version-badge">v0.7.0</span></span>
+            <span class="pill pill-version">Open Beta &middot; <span id="version-badge">v0.7.1</span></span>
             <span class="pill">Windows &amp; Linux</span>
           </div>
 
@@ -1207,8 +1207,8 @@
             <p>Fill your Overdrive gauge through aggressive play to unleash 7 signature Ultimates, charge up heavy Strong attacks, holster built-in blasters for close-quarters swaps, and flow through light strikes without dead stops.</p>
           </article>
           <article class="card">
-            <h3>Controller-First &amp; Hot-Swap Ready</h3>
-            <p>Browse visual fighter and stage cards with zero dropdowns, open a live non-pausing Move List mid-match, and swap or claim a new controller on the fly without restarting.</p>
+            <h3>Couch TV &amp; Slow-Mo Highlights</h3>
+            <p>Pass around wired or wireless controllers for simultaneous 2–6 player couch picks, navigate every screen with zero mouse clicks, open a zero-scroll 2-column Move List mid-fight, and relive every match's biggest knockout in 0.35&times; slow-motion Play of the Game.</p>
           </article>
           <article class="card">
             <h3>Tiny Download, Auto-Updates</h3>
@@ -1416,14 +1416,14 @@
           </details>
 
           <details class="guide">
-            <summary>What's New in <span id="notes-version">v0.7.0</span></summary>
+            <summary>What's New in <span id="notes-version">v0.7.1</span></summary>
             <div class="guide-body" id="release-notes">
               <ul>
-                <li><strong>Fighter 07 — Esper:</strong> Cyber-capped psychic prodigy with a floating 8-node Psi-Halo, steerable Psi Flash, trapping Psi Burn pillars, self-launched Psi Rocket recovery, energy-absorbing Psi Magnet, and full CPU AI.</li>
-                <li><strong>Overdrive Ultimates:</strong> Build your 0–100% Overdrive gauge through aggressive play and press Attack + Special to trigger a dramatic Super-Flash and 7 bespoke dodgeable Ultimates (toggleable in Match Rules, off in Ranked).</li>
-                <li><strong>Fluid Combat, Chargeable Strongs &amp; Holsterable Blasters:</strong> Move smoothly during light attacks and grabs without slipping off ledges, charge heavy Strongs up to 1.4&times; power, enjoy distinct directional aerials for all 7 fighters, and charge or holster Vanguard &amp; Blitz's blasters (Shield + Special) for close-quarters melee swaps.</li>
-                <li><strong>Zero-Dropdown Controller UX &amp; Live Move List:</strong> Visual GPU-rendered fighter portraits and stage cards replace every dropdown, a non-pausing per-player Start Menu displays live rebound Move Lists mid-match, and the Controller tab lets you hot-swap or claim a new gamepad without restarting.</li>
-                <li><strong>Match Flow, Smooth Camera, Synth Callouts &amp; Endgame Breakdown:</strong> 3-2-1-FIGHT! countdown, calmer respawn pacing with full 120f exit invulnerability, wider recovery blast zones, cleaner Obsidian Citadel outer ledges, smooth asymmetric camera zoom, 2nd-channel synth fighter callouts, and full post-match KOs/Falls/SDs/Damage/KO Feed &amp; Match Callout medals.</li>
+                <li><strong>Slow-Motion Play of the Game (POTG):</strong> Automatic end-of-match broadcast splash and live 3D in-engine replay with silky 0.35&times; slow-motion, zoomed star-fighter camera, slow-mo particles &amp; SFX, instant skip, and a <strong>Replay POTG</strong> button on both Local and Online Results.</li>
+                <li><strong>Simultaneous Multi-Controller Couch Lobby:</strong> Plug in mixed wired &amp; wireless controllers on Windows or Linux — every player picks their own fighter, color, Move List, and soft <strong>READY!</strong> lock at the same time while extra controllers press <code>A</code>/<code>Start</code> to auto-join up to 6P.</li>
+                <li><strong>100% Controller-Only TV Navigation:</strong> Full gamepad focus with high-contrast neon focus rings across the Title Screen, fighter portraits, stage thumbnails, color swatches, Settings, Start Menu, and Results — plus zero accidental window-switcher popups and instant <code>REMATCH</code> / <code>CHANGE FIGHTERS</code> couch flow.</li>
+                <li><strong>Compact Zero-Scroll 2-Column Move List:</strong> Redesigned side-by-side Move List showing Specials &amp; Overdrive Ultimate on the left and Normals, Chargeable Strongs &amp; all 5 Directional Aerials on the right, fitting cleanly at 1280&times;720+ with zero scrolling and <code>LB</code>/<code>RB</code> tab switching.</li>
+                <li><strong>Striker Ultimate Fix &amp; Protocol v10:</strong> Fixed Striker's <em>Crimson Overdrive</em> flurry hitlag loop so the final skyward blast launches cleanly every time, verified across all 7 fighters' Ultimates.</li>
               </ul>
             </div>
           </details>
@@ -1438,7 +1438,7 @@
                 </div>
                 <div>
                   <dt>Online Architecture</dt>
-                  <dd>UDP rollback netcode (protocol v9) through a single-port dedicated lobby relay (<code>play.tykoe.com:7777</code>) with persistent accounts, lossless slot migration, CPU bot seats, and pairwise 2–6P ELO.</dd>
+                  <dd>UDP rollback netcode (protocol v10) through a single-port dedicated lobby relay (<code>play.tykoe.com:7777</code>) with persistent accounts, lossless slot migration, CPU bot seats, and pairwise 2–6P ELO.</dd>
                 </div>
                 <div>
                   <dt>Visuals &amp; Audio</dt>
@@ -1660,7 +1660,7 @@
           }
 
           const notesEl = document.getElementById('release-notes');
-          if (notesEl && rel.tag_name !== 'v0.7.0' && typeof rel.body === 'string' && rel.body.trim().length > 0) {
+          if (notesEl && rel.tag_name !== 'v0.7.1' && typeof rel.body === 'string' && rel.body.trim().length > 0) {
             const p = document.createElement('p');
             p.className = 'release-notes';
             p.textContent = rel.body.trim();
