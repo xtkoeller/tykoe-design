@@ -1110,7 +1110,7 @@
               <span class="status-dot" aria-hidden="true"></span>
               Online Lobby Live
             </span>
-            <span class="pill pill-version">Open Beta &middot; <span id="version-badge">v0.7.1</span></span>
+            <span class="pill pill-version">Open Beta &middot; <span id="version-badge">v0.7.2</span></span>
             <span class="pill">Windows &amp; Linux</span>
           </div>
 
@@ -1416,14 +1416,14 @@
           </details>
 
           <details class="guide">
-            <summary>What's New in <span id="notes-version">v0.7.1</span></summary>
+            <summary>What's New in <span id="notes-version">v0.7.2</span></summary>
             <div class="guide-body" id="release-notes">
               <ul>
+                <li><strong>Source-Faithful Esper Psi Flash:</strong> Esper's steerable Psi Flash orb now passes cleanly through soft platforms and dissipates harmlessly upon hitting solid walls, slopes, floors, or ceilings (fixing the upward snap on Starship Cruiser's dorsal fin and cavern ceilings).</li>
                 <li><strong>Slow-Motion Play of the Game (POTG):</strong> Automatic end-of-match broadcast splash and live 3D in-engine replay with silky 0.35&times; slow-motion, zoomed star-fighter camera, slow-mo particles &amp; SFX, instant skip, and a <strong>Replay POTG</strong> button on both Local and Online Results.</li>
                 <li><strong>Simultaneous Multi-Controller Couch Lobby:</strong> Plug in mixed wired &amp; wireless controllers on Windows or Linux — every player picks their own fighter, color, Move List, and soft <strong>READY!</strong> lock at the same time while extra controllers press <code>A</code>/<code>Start</code> to auto-join up to 6P.</li>
-                <li><strong>100% Controller-Only TV Navigation:</strong> Full gamepad focus with high-contrast neon focus rings across the Title Screen, fighter portraits, stage thumbnails, color swatches, Settings, Start Menu, and Results — plus zero accidental window-switcher popups and instant <code>REMATCH</code> / <code>CHANGE FIGHTERS</code> couch flow.</li>
-                <li><strong>Compact Zero-Scroll 2-Column Move List:</strong> Redesigned side-by-side Move List showing Specials &amp; Overdrive Ultimate on the left and Normals, Chargeable Strongs &amp; all 5 Directional Aerials on the right, fitting cleanly at 1280&times;720+ with zero scrolling and <code>LB</code>/<code>RB</code> tab switching.</li>
-                <li><strong>Striker Ultimate Fix &amp; Protocol v10:</strong> Fixed Striker's <em>Crimson Overdrive</em> flurry hitlag loop so the final skyward blast launches cleanly every time, verified across all 7 fighters' Ultimates.</li>
+                <li><strong>100% Controller-Only TV Navigation &amp; Zero-Scroll 2-Column Move List:</strong> High-contrast focus rings on every screen, zero accidental window-switcher popups, instant <code>REMATCH</code> / <code>CHANGE FIGHTERS</code> couch flow, and a compact side-by-side Move List at 1280&times;720+ with <code>LB</code>/<code>RB</code> tab switching.</li>
+                <li><strong>Striker Ultimate Fix &amp; Protocol v11:</strong> Fixed Striker's <em>Crimson Overdrive</em> flurry hitlag loop so the final skyward blast launches cleanly every time.</li>
               </ul>
             </div>
           </details>
@@ -1438,7 +1438,7 @@
                 </div>
                 <div>
                   <dt>Online Architecture</dt>
-                  <dd>UDP rollback netcode (protocol v10) through a single-port dedicated lobby relay (<code>play.tykoe.com:7777</code>) with persistent accounts, lossless slot migration, CPU bot seats, and pairwise 2–6P ELO.</dd>
+                  <dd>UDP rollback netcode (protocol v11) through a single-port dedicated lobby relay (<code>play.tykoe.com:7777</code>) with persistent accounts, lossless slot migration, CPU bot seats, and pairwise 2–6P ELO.</dd>
                 </div>
                 <div>
                   <dt>Visuals &amp; Audio</dt>
@@ -1660,7 +1660,7 @@
           }
 
           const notesEl = document.getElementById('release-notes');
-          if (notesEl && rel.tag_name !== 'v0.7.1' && typeof rel.body === 'string' && rel.body.trim().length > 0) {
+          if (notesEl && rel.tag_name !== 'v0.7.2' && typeof rel.body === 'string' && rel.body.trim().length > 0) {
             const p = document.createElement('p');
             p.className = 'release-notes';
             p.textContent = rel.body.trim();
