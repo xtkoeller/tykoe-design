@@ -487,15 +487,15 @@
 
     /* Compact Spotlight Card Mode (?compact=1) */
     body.is-compact .app {
-      padding: 8px;
-      gap: 7px;
+      padding: 7px;
+      gap: 6px;
     }
     body.is-compact .topbar {
-      padding: 5px 9px;
+      padding: 4px 8px;
     }
     body.is-compact .grid {
       grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.98fr);
-      grid-template-rows: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      grid-template-rows: minmax(0, 0.96fr) minmax(0, 1.04fr);
       gap: 6px;
     }
     body.is-compact .controls,
@@ -503,45 +503,53 @@
       display: none;
     }
     body.is-compact .card {
-      padding: 8px 9px;
+      padding: 6px 8px;
     }
     body.is-compact .card-head {
-      padding-bottom: 4px;
+      padding-bottom: 3px;
       margin-bottom: 4px;
+      font-size: 9px;
+    }
+    body.is-compact .stat-label {
+      font-size: 7.5px;
+      letter-spacing: 0.06em;
     }
     body.is-compact .stat-val {
-      font-size: 11.5px;
+      font-size: 10.5px;
     }
     body.is-compact .stat-box {
-      padding: 4px 6px;
+      padding: 3px 5px;
     }
     body.is-compact .ladder {
-      font-size: 9.5px;
+      font-size: 9px;
       gap: 2px;
     }
     body.is-compact .book-row {
-      padding: 2px 5px;
+      padding: 1.5px 5px;
     }
     body.is-compact .feed {
-      font-size: 8.8px;
-      gap: 3px;
+      font-size: 8.5px;
+      gap: 2.5px;
+      overflow: hidden;
     }
     body.is-compact .feed-row {
-      padding: 3px 5px;
+      padding: 2.5px 5px;
+      line-height: 1.28;
     }
     body.is-compact .burst {
       font-size: 11px;
       padding: 4px 10px;
     }
     body.is-compact .rung {
-      padding: 4px 5px;
+      padding: 3px 4px;
+      font-size: 8px;
     }
     body.is-compact .rung-px {
-      font-size: 9.5px;
+      font-size: 9px;
     }
     body.is-compact .pos-stats {
-      margin-bottom: 5px;
-      gap: 5px;
+      margin-bottom: 4px;
+      gap: 4px;
     }
 
     @media (max-width: 480px) {

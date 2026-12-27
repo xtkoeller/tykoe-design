@@ -39,11 +39,15 @@
           </div>
         </div>
         <figure class="hero-showcase">
-          <button type="button" class="hero-frame-btn" data-lightbox-src="../site-assets/miami-nexus-display.webp" data-lightbox-title="Miami University NEXUS — 3D Visualization &amp; Environmental Collateral" data-lightbox-alt="3D rendering of the Miami University NEXUS interactive kiosk">
-            <img src="../site-assets/miami-nexus-display.webp" alt="3D rendering of the Miami University NEXUS interactive kiosk" fetchpriority="high" />
-            <span class="zoom-hint" aria-hidden="true">Expand +</span>
-          </button>
-          <figcaption class="hero-caption"><span><strong>Miami University NEXUS — 3D Visualization &amp; Environmental Collateral</strong></span><span class="mono">Senior Graphic &amp; Multimedia Designer</span></figcaption>
+          <button type="button" class="hero-frame-btn" data-lightbox-src="../site-assets/miami-nexus-display.webp" data-lightbox-title="Miami University NEXUS — 3D Visualization &amp; Environmental Collateral" data-lightbox-alt="3D rendering of the Miami University NEXUS interactive kiosk"><img src="../site-assets/miami-nexus-display.webp" alt="3D rendering of the Miami University NEXUS interactive kiosk" fetchpriority="high" /><span class="zoom-hint" aria-hidden="true">Expand +</span></button>
+          <figcaption class="hero-caption">
+            <div class="hero-caption-main">
+              <span><strong>Miami University NEXUS — 3D Visualization &amp; Environmental Collateral</strong></span>
+              
+              
+            </div>
+            <span class="mono">Senior Graphic &amp; Multimedia Designer</span>
+          </figcaption>
         </figure>
       </div>
     </section>
@@ -100,8 +104,8 @@
           </div>
           <div class="media-grid media-grid-3">
             <figure class="media-card media-card-dark">
-              <button type="button" class="media-trigger contain ratio-16-9" data-lightbox-src="../site-assets/staind-logo-poster.jpg" data-lightbox-title="Staind — Animated Logo Reveal" data-lightbox-caption="Brush-stroke logo animation created for Staind (full video playable on tykoe.com)." data-lightbox-alt="Staind animated logo frame">
-                <img src="../site-assets/staind-logo-poster.jpg" alt="Staind animated logo frame" loading="lazy" />
+              <button type="button" class="media-trigger contain ratio-16-9" data-lightbox-type="video" data-lightbox-src="../site-assets/staind-logo.mp4" data-lightbox-poster="../site-assets/staind-logo-poster.jpg" data-lightbox-title="Staind — Animated Logo Reveal" data-lightbox-caption="Animated brush-stroke band logo reveal created for Staind." data-lightbox-alt="Staind animated logo reveal">
+                <video src="../site-assets/staind-logo.mp4" poster="../site-assets/staind-logo-poster.jpg" autoplay loop muted playsinline preload="metadata" aria-label="Staind animated logo reveal"></video>
                 <span class="zoom-hint" aria-hidden="true">Expand +</span>
               </button>
               <figcaption class="media-caption"><span><strong>Staind Logo Reveal</strong> &mdash; Broadcast/stage motion</span><span class="media-caption-tag">Logo Motion</span></figcaption>
@@ -186,8 +190,15 @@
   <dialog id="lightbox" class="lightbox" closedby="any" aria-labelledby="lightbox-title">
     <div class="lightbox-shell">
       <div class="lightbox-bar"><h2 id="lightbox-title" class="lightbox-title">Selected Work</h2><button type="button" id="lightbox-close" class="lightbox-close">Close &times;</button></div>
-      <div class="lightbox-stage"><img id="lightbox-img" src="" alt="" fetchpriority="low" /></div>
-      <p id="lightbox-caption" class="lightbox-caption"></p>
+      <div class="lightbox-stage">
+        <img id="lightbox-img" src="" alt="" fetchpriority="low" />
+        <video id="lightbox-video" controls loop muted playsinline hidden></video>
+        <iframe id="lightbox-iframe" title="Interactive preview" hidden></iframe>
+      </div>
+      <div id="lightbox-footer" class="lightbox-footer">
+        <p id="lightbox-caption" class="lightbox-caption"></p>
+        <a id="lightbox-link" class="lightbox-link" href="" target="_blank" rel="noopener" hidden></a>
+      </div>
     </div>
   </dialog>
   <script src="pitch.js" defer></script>

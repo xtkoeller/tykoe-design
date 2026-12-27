@@ -1207,26 +1207,205 @@ dialog.lightbox::backdrop {
   }
 }
 
-/* Orientation-safe hero showcase overrides for generated pitch pages */
+/* Orientation-safe hero showcase, video, iframe & rich caption overrides */
+[hidden] {
+  display: none !important;
+}
 .hero-grid {
   grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
 }
 .hero-frame-btn {
   background: transparent;
 }
-.hero-frame-btn img {
+.hero-frame-btn img,
+.hero-frame-btn video {
+  display: block;
   aspect-ratio: auto;
   width: 100%;
   height: auto;
   max-height: 480px;
   object-fit: contain;
   object-position: center;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hero-frame-btn:hover video {
+  transform: scale(1.025);
+}
+.hero-frame-btn iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10.5;
+  height: auto;
+  border: 0;
+  pointer-events: none;
+  background: #06090f;
+}
+.media-trigger.ratio-16-10 {
+  aspect-ratio: 16 / 10;
+}
+.media-grid-2 .media-trigger {
+  flex-grow: 0;
+}
+.media-grid-2 .media-caption {
+  flex-grow: 1;
+}
+.media-trigger video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.media-trigger.contain video {
+  object-fit: contain;
+}
+.media-trigger:hover video {
+  transform: scale(1.03);
+}
+.media-trigger.contain:hover video {
+  transform: scale(1.02);
+}
+.media-trigger iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  pointer-events: none;
+  background: #06090f;
 }
 .hero-caption {
   align-items: flex-start;
 }
+.hero-caption-main {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+.hero-caption-detail {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--muted);
+}
 .hero-caption .mono {
   text-align: right;
-  max-width: 45%;
+  max-width: 40%;
   font-size: 11px;
+  flex-shrink: 0;
+}
+.media-caption.media-caption-rich {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+.media-caption-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  width: 100%;
+}
+.media-desc {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.media-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 2px;
+  margin-top: auto;
+}
+.media-ext-link,
+.hero-ext-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  width: fit-content;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--accent);
+  padding: 0;
+  border-bottom: 1px solid rgba(200, 70, 35, 0.35);
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.media-ext-link:hover,
+.hero-ext-link:hover {
+  color: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+.media-card-dark .media-caption {
+  color: #b8b4aa;
+  border-top-color: #2e2d29;
+}
+.media-card-dark .media-caption strong {
+  color: #f4f1ea;
+}
+.media-card-dark .media-caption-tag {
+  color: #9e9a90;
+}
+.media-card-dark .media-desc {
+  color: #c9c5bc;
+}
+.media-card-dark .media-ext-link {
+  color: #ff8560;
+  border-color: rgba(255, 133, 96, 0.45);
+}
+.media-card-dark .media-ext-link:hover {
+  color: #ffa588;
+  border-color: #ffa588;
+}
+.lightbox-stage video {
+  max-width: 100%;
+  max-height: 70vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 4px;
+  background: #000;
+}
+.lightbox-stage iframe {
+  width: min(960px, 100%);
+  aspect-ratio: 16 / 10;
+  height: auto;
+  max-height: 72vh;
+  border: 0;
+  border-radius: 6px;
+  background: #06090f;
+}
+.lightbox-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 12px 20px 16px;
+  border-top: 1px solid #2b2a26;
+}
+.lightbox-footer .lightbox-caption {
+  flex: 1 1 280px;
+  padding: 0;
+  border-top: 0;
+}
+.lightbox-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+}
+.lightbox-link:hover {
+  background: var(--accent-hover);
 }
