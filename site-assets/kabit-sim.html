@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kabit — Paper Trade Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #06090f;
+      --panel: #0c1320;
+      --panel-2: #10192b;
+      --border: #1e293b;
+      --border-hi: #334155;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --dim: #64748b;
+      --emerald: #22c55e;
+      --amber: #f59e0b;
+      --cyan: #38bdf8;
+      --rose: #f43f5e;
+      --violet: #a78bfa;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono {
+      font-family: "IBM Plex Mono", "Consolas", monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .app {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      padding: 12px;
+      gap: 10px;
+      background:
+        radial-gradient(circle at 18% 0%, rgba(56, 189, 248, 0.08), transparent 44%),
+        radial-gradient(circle at 86% 100%, rgba(34, 197, 94, 0.07), transparent 46%),
+        var(--bg);
+    }
+
+    /* Header Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: rgba(12, 19, 32, 0.92);
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .logo {
+      font-family: "IBM Plex Mono", monospace;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      color: #f8fafc;
+    }
+
+    .paper-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      background: rgba(245, 158, 11, 0.12);
+      color: #fcd34d;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .sim-btn {
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-hi);
+      background: var(--panel-2);
+      color: var(--text);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .sim-btn:hover {
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+
+    .sim-btn.primary {
+      border-color: rgba(34, 197, 94, 0.45);
+      background: rgba(34, 197, 94, 0.14);
+      color: #86efac;
+    }
+
+    /* Main Workspace Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      grid-template-rows: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 10px;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: rgba(12, 19, 32, 0.92);
+      padding: 10px 12px;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 6px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      flex-shrink: 0;
+    }
+
+    .card-title {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .phase-badge {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--cyan);
+      white-space: nowrap;
+    }
+
+    .phase-badge.shield {
+      background: rgba(34, 197, 94, 0.14);
+      border-color: rgba(34, 197, 94, 0.45);
+      color: #86efac;
+    }
+
+    .phase-badge.amber {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fcd34d;
+    }
+
+    /* Exit Profile SVG Stage */
+    .chart-wrap {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+    }
+
+    .chart-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Orderbook Ladder */
+    .ladder {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1 1 auto;
+      min-height: 0;
+      gap: 3px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 10.5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .book-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 3px 7px;
+      border-radius: 4px;
+      overflow: hidden;
+      background: rgba(15, 23, 42, 0.65);
+    }
+
+    .book-fill {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: 0;
+      opacity: 0.24;
+      transition: width 260ms ease;
+    }
+
+    .book-row.ask .book-fill { background: var(--rose); }
+    .book-row.bid .book-fill { background: var(--emerald); }
+    .book-row.bid .book-fill { right: auto; left: 0; }
+
+    .book-row.spread {
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px dashed rgba(245, 158, 11, 0.35);
+      color: #fcd34d;
+      font-size: 9.5px;
+      justify-content: center;
+      letter-spacing: 0.06em;
+    }
+
+    .book-row.is-hit {
+      outline: 1px solid rgba(255, 255, 255, 0.45);
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    .book-price {
+      position: relative;
+      z-index: 1;
+      font-weight: 600;
+    }
+
+    .book-row.ask .book-price { color: #fda4af; }
+    .book-row.bid .book-price { color: #86efac; }
+
+    .book-size {
+      position: relative;
+      z-index: 1;
+      color: var(--muted);
+      font-size: 9.5px;
+    }
+
+    /* Position Panel */
+    .pos-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+      margin-bottom: 8px;
+    }
+
+    .stat-box {
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 6px;
+      background: rgba(6, 9, 15, 0.65);
+      padding: 6px 8px;
+    }
+
+    .stat-label {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 8.5px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin-bottom: 2px;
+    }
+
+    .stat-val {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 13.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #f8fafc;
+    }
+
+    .stat-val.up { color: var(--emerald); }
+    .stat-val.amber { color: var(--amber); }
+
+    .rung-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: auto;
+    }
+
+    .rung {
+      padding: 6px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.55);
+      font-family: "IBM Plex Mono", monospace;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .rung-lbl {
+      font-size: 8.5px;
+      color: var(--dim);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .rung-px {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 1px;
+    }
+
+    .rung.is-done {
+      border-color: rgba(34, 197, 94, 0.55);
+      background: rgba(34, 197, 94, 0.12);
+    }
+
+    .rung.is-done .rung-lbl { color: #86efac; }
+    .rung.is-active {
+      border-color: rgba(56, 189, 248, 0.55);
+      background: rgba(56, 189, 248, 0.12);
+    }
+    .rung.is-active .rung-lbl { color: var(--cyan); }
+
+    /* Co-Pilot Feed Dock */
+    .feed {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      overflow-y: auto;
+      flex: 1 1 auto;
+      min-height: 0;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 10px;
+    }
+
+    .feed-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      padding: 5px 7px;
+      border-radius: 5px;
+      border-left: 2px solid var(--cyan);
+      background: rgba(15, 23, 42, 0.65);
+      line-height: 1.35;
+      animation: kabitSoftIn 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .feed-row.win {
+      border-left-color: var(--emerald);
+      background: rgba(34, 197, 94, 0.09);
+    }
+
+    .feed-row.shield {
+      border-left-color: var(--amber);
+      background: rgba(245, 158, 11, 0.09);
+    }
+
+    .feed-time {
+      color: var(--dim);
+      font-size: 9px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .feed-msg {
+      color: #dbeafe;
+    }
+
+    .feed-row.win .feed-msg { color: #bbf7d0; }
+    .feed-row.shield .feed-msg { color: #fef3c7; }
+
+    /* WoW-style Floating Win Burst (zero layout shift) */
+    .burst-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 30;
+    }
+
+    .burst {
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      transform: translateX(-50%);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+      animation: kabitWowBurst 1650ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .burst.win {
+      background: rgba(20, 83, 45, 0.92);
+      border: 1px solid rgba(74, 222, 128, 0.8);
+      color: #86efac;
+    }
+
+    .burst.shield {
+      background: rgba(120, 53, 15, 0.92);
+      border: 1px solid rgba(251, 191, 36, 0.8);
+      color: #fde68a;
+    }
+
+    .burst.fill {
+      background: rgba(12, 74, 110, 0.92);
+      border: 1px solid rgba(56, 189, 248, 0.8);
+      color: #bae6fd;
+    }
+
+    @keyframes kabitSoftIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes kabitWowBurst {
+      0% { opacity: 0; transform: translate(-50%, 14px) scale(0.84); }
+      16% { opacity: 1; transform: translate(-50%, -4px) scale(1.06); }
+      78% { opacity: 0.96; transform: translate(-50%, -32px) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -52px) scale(0.95); }
+    }
+
+    .disclaimer {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 9px;
+      color: var(--dim);
+      text-align: center;
+      letter-spacing: 0.05em;
+      flex-shrink: 0;
+    }
+
+    /* Compact Spotlight Card Mode (?compact=1) */
+    body.is-compact .app {
+      padding: 8px;
+      gap: 7px;
+    }
+    body.is-compact .topbar {
+      padding: 5px 9px;
+    }
+    body.is-compact .grid {
+      grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.98fr);
+      grid-template-rows: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      gap: 6px;
+    }
+    body.is-compact .controls,
+    body.is-compact .disclaimer {
+      display: none;
+    }
+    body.is-compact .card {
+      padding: 8px 9px;
+    }
+    body.is-compact .card-head {
+      padding-bottom: 4px;
+      margin-bottom: 4px;
+    }
+    body.is-compact .stat-val {
+      font-size: 11.5px;
+    }
+    body.is-compact .stat-box {
+      padding: 4px 6px;
+    }
+    body.is-compact .ladder {
+      font-size: 9.5px;
+      gap: 2px;
+    }
+    body.is-compact .book-row {
+      padding: 2px 5px;
+    }
+    body.is-compact .feed {
+      font-size: 8.8px;
+      gap: 3px;
+    }
+    body.is-compact .feed-row {
+      padding: 3px 5px;
+    }
+    body.is-compact .burst {
+      font-size: 11px;
+      padding: 4px 10px;
+    }
+    body.is-compact .rung {
+      padding: 4px 5px;
+    }
+    body.is-compact .rung-px {
+      font-size: 9.5px;
+    }
+    body.is-compact .pos-stats {
+      margin-bottom: 5px;
+      gap: 5px;
+    }
+
+    @media (max-width: 480px) {
+      .grid {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: 1.2fr 0.9fr 0.95fr 0.85fr;
+      }
+      .controls { gap: 4px; }
+      .sim-btn { padding: 4px 7px; font-size: 9px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">KABIT</span>
+        <span class="paper-pill"><span class="live-dot" aria-hidden="true"></span>Paper Sim • Demo Data</span>
+      </div>
+      <div class="controls">
+        <button type="button" id="pause-btn" class="sim-btn">Pause</button>
+        <button type="button" id="replay-btn" class="sim-btn primary">Replay Trade</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- Exit Profile / Trajectory Chart -->
+      <section class="card" aria-label="Simulated price and exit trajectory">
+        <div class="card-head">
+          <span class="card-title">Demo-Yes • Exit Profile Curve</span>
+          <span id="phase-badge" class="phase-badge">Scanning</span>
+        </div>
+        <div class="chart-wrap">
+          <svg id="chart-svg" viewBox="0 0 480 175" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="areaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.32" />
+                <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.01" />
+              </linearGradient>
+            </defs>
+            <!-- Grid lines -->
+            <g stroke="#334155" stroke-opacity="0.45" stroke-dasharray="3 5" stroke-width="1">
+              <line x1="0" y1="30" x2="480" y2="30" />
+              <line x1="0" y1="70" x2="480" y2="70" />
+              <line x1="0" y1="115" x2="480" y2="115" />
+              <line x1="0" y1="150" x2="480" y2="150" />
+            </g>
+            <!-- Target lines -->
+            <line x1="0" y1="62" x2="480" y2="62" stroke="#f59e0b" stroke-opacity="0.55" stroke-dasharray="5 4" stroke-width="1.2" />
+            <text x="6" y="57" fill="#fcd34d" font-family="IBM Plex Mono, monospace" font-size="9">RUNG 1: 74¢ FREEROLL</text>
+            <line x1="0" y1="26" x2="480" y2="26" stroke="#22c55e" stroke-opacity="0.55" stroke-dasharray="5 4" stroke-width="1.2" />
+            <text x="6" y="21" fill="#86efac" font-family="IBM Plex Mono, monospace" font-size="9">TARGET: 91¢ EXIT</text>
+            <line x1="0" y1="118" x2="480" y2="118" stroke="#38bdf8" stroke-opacity="0.45" stroke-dasharray="3 3" stroke-width="1" />
+            <text x="6" y="131" fill="#7dd3fc" font-family="IBM Plex Mono, monospace" font-size="9">ENTRY: 48¢</text>
+
+            <path id="price-area" d="" fill="url(#areaGrad)" />
+            <path id="price-line" d="" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+            <circle id="entry-dot" cx="0" cy="0" r="4" fill="#38bdf8" stroke="#06090f" stroke-width="1.5" opacity="0" />
+            <circle id="r1-dot" cx="0" cy="0" r="4.5" fill="#f59e0b" stroke="#06090f" stroke-width="1.5" opacity="0" />
+            <circle id="exit-dot" cx="0" cy="0" r="5" fill="#22c55e" stroke="#06090f" stroke-width="1.5" opacity="0" />
+            <circle id="live-dot" cx="0" cy="0" r="4.5" fill="#f8fafc" stroke="#38bdf8" stroke-width="2" opacity="0" />
+          </svg>
+        </div>
+      </section>
+
+      <!-- Live Orderbook Ladder -->
+      <section class="card" aria-label="Synthetic orderbook ladder">
+        <div class="card-head">
+          <span class="card-title">Orderbook Ladder</span>
+          <span id="mark-px" class="mono" style="font-size:10px;color:#38bdf8;font-weight:700;">47¢</span>
+        </div>
+        <div id="ladder" class="ladder"></div>
+      </section>
+
+      <!-- Active Position & Barbell Rungs -->
+      <section class="card" aria-label="Simulated position state">
+        <div class="card-head">
+          <span class="card-title">Simulated Position (Paper)</span>
+          <span id="shield-pill" class="phase-badge amber" style="opacity:0.4;">Risk Open</span>
+        </div>
+        <div class="pos-stats">
+          <div class="stat-box">
+            <div class="stat-label">Contracts</div>
+            <div id="stat-qty" class="stat-val">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Avg Entry</div>
+            <div id="stat-entry" class="stat-val">&mdash;</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Paper P&amp;L</div>
+            <div id="stat-pnl" class="stat-val">$0.00</div>
+          </div>
+        </div>
+        <div class="rung-strip">
+          <div id="rung-entry" class="rung">
+            <div class="rung-lbl">Entry</div>
+            <div class="rung-px">48¢ &times; 20</div>
+          </div>
+          <div id="rung-1" class="rung">
+            <div class="rung-lbl">Freeroll</div>
+            <div class="rung-px">74¢ &times; 10</div>
+          </div>
+          <div id="rung-2" class="rung">
+            <div class="rung-lbl">Target</div>
+            <div class="rung-px">91¢ &times; 10</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Top-Right style Co-Pilot Feed Dock -->
+      <section class="card" aria-label="Co-Pilot simulated event feed">
+        <div class="card-head">
+          <span class="card-title">Co-Pilot Feed</span>
+          <span class="mono" style="font-size:9px;color:#64748b;">AUTO-LOG</span>
+        </div>
+        <div id="feed" class="feed"></div>
+      </section>
+    </div>
+
+    <div class="disclaimer">ILLUSTRATIVE PAPER-MODE SIMULATION &mdash; SYNTHETIC PRICES &amp; DEMO SIZING ONLY</div>
+
+    <div id="burst-layer" class="burst-layer" aria-hidden="true"></div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('compact') === '1') {
+      document.body.classList.add('is-compact');
+    }
+
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // 26 ticks (~0.45s each = ~12s cycle) walking through a full synthetic barbell trade
+    const SERIES = [
+      44, 45, 47, 46, 48, 51, 50, 54, 58, 56, 61, 66, 69,
+      74, 72, 76, 80, 78, 83, 86, 89, 91, 93, 92, 94, 94
+    ];
+
+    const EVENTS = {
+      0: { phase: 'Scanning', cls: '', feed: { kind: '', msg: 'Watching demo orderbook spread (44¢ / 46¢).' } },
+      4: {
+        phase: 'Entry Filled', cls: '', qty: '20 YES', entry: '48¢',
+        rungEntry: 'done', rung1: 'active',
+        burst: { kind: 'fill', text: 'FILLED 20 @ 48¢' },
+        feed: { kind: '', msg: 'Paper BUY 20 @ 48¢ ($9.60 risk). Barbell exit armed.' }
+      },
+      10: {
+        phase: 'Momentum', cls: '',
+        feed: { kind: '', msg: 'Bid pressure lifting through 61¢. Holding for Rung 1.' }
+      },
+      13: {
+        phase: 'Freerolled', cls: 'shield', qty: '10 YES', shield: true,
+        rung1: 'done', rung2: 'active',
+        burst: { kind: 'shield', text: 'SHIELD ON • +$2.60 LOCKED' },
+        feed: { kind: 'shield', msg: 'Rung 1 HIT: Sold 10 @ 74¢. Initial risk recovered!' }
+      },
+      18: {
+        phase: 'Trailing Stop', cls: 'shield',
+        feed: { kind: 'shield', msg: 'House-money runner trailing cleanly toward 91¢ target.' }
+      },
+      21: {
+        phase: 'Target Hit', cls: 'shield', qty: '0 (FLAT)', shield: true,
+        rung2: 'done',
+        burst: { kind: 'win', text: '+$6.90 PAPER WIN!' },
+        feed: { kind: 'win', msg: 'Target HIT: Sold final 10 @ 91¢. Round-trip closed (+71.9%).' }
+      },
+      24: {
+        phase: 'Resetting', cls: 'amber',
+        feed: { kind: 'win', msg: 'Trade logged to shadow telemetry. Replaying cycle...' }
+      }
+    };
+
+    const el = {
+      phase: document.getElementById('phase-badge'),
+      markPx: document.getElementById('mark-px'),
+      ladder: document.getElementById('ladder'),
+      qty: document.getElementById('stat-qty'),
+      entry: document.getElementById('stat-entry'),
+      pnl: document.getElementById('stat-pnl'),
+      shield: document.getElementById('shield-pill'),
+      rEntry: document.getElementById('rung-entry'),
+      r1: document.getElementById('rung-1'),
+      r2: document.getElementById('rung-2'),
+      feed: document.getElementById('feed'),
+      burstLayer: document.getElementById('burst-layer'),
+      line: document.getElementById('price-line'),
+      area: document.getElementById('price-area'),
+      liveDot: document.getElementById('live-dot'),
+      entryDot: document.getElementById('entry-dot'),
+      r1Dot: document.getElementById('r1-dot'),
+      exitDot: document.getElementById('exit-dot'),
+      pauseBtn: document.getElementById('pause-btn'),
+      replayBtn: document.getElementById('replay-btn'),
+    };
+
+    let idx = 0;
+    let paused = prefersReducedMotion;
+    let timer = null;
+
+    function yForPrice(p) {
+      // Maps 38¢..98¢ into SVG y=156..16
+      const clamped = Math.max(38, Math.min(98, p));
+      return 156 - ((clamped - 38) / 60) * 140;
+    }
+
+    function xForIndex(i) {
+      return (i / (SERIES.length - 1)) * 468 + 6;
+    }
+
+    function renderChart(upTo) {
+      const pts = [];
+      for (let i = 0; i <= upTo; i++) {
+        pts.push(`${xForIndex(i).toFixed(1)},${yForPrice(SERIES[i]).toFixed(1)}`);
+      }
+      const lineD = 'M ' + pts.join(' L ');
+      const lastX = xForIndex(upTo).toFixed(1);
+      const lastY = yForPrice(SERIES[upTo]).toFixed(1);
+      el.line.setAttribute('d', lineD);
+      el.area.setAttribute('d', `${lineD} L ${lastX},166 L 6,166 Z`);
+      el.liveDot.setAttribute('cx', lastX);
+      el.liveDot.setAttribute('cy', lastY);
+      el.liveDot.setAttribute('opacity', '1');
+
+      if (upTo >= 4) {
+        el.entryDot.setAttribute('cx', xForIndex(4).toFixed(1));
+        el.entryDot.setAttribute('cy', yForPrice(SERIES[4]).toFixed(1));
+        el.entryDot.setAttribute('opacity', '1');
+      } else {
+        el.entryDot.setAttribute('opacity', '0');
+      }
+
+      if (upTo >= 13) {
+        el.r1Dot.setAttribute('cx', xForIndex(13).toFixed(1));
+        el.r1Dot.setAttribute('cy', yForPrice(SERIES[13]).toFixed(1));
+        el.r1Dot.setAttribute('opacity', '1');
+      } else {
+        el.r1Dot.setAttribute('opacity', '0');
+      }
+
+      if (upTo >= 21) {
+        el.exitDot.setAttribute('cx', xForIndex(21).toFixed(1));
+        el.exitDot.setAttribute('cy', yForPrice(SERIES[21]).toFixed(1));
+        el.exitDot.setAttribute('opacity', '1');
+      } else {
+        el.exitDot.setAttribute('opacity', '0');
+      }
+    }
+
+    function renderLadder(mark) {
+      const asks = [mark + 4, mark + 2, mark + 1];
+      const bids = [mark - 1, mark - 2, mark - 4];
+      const sizes = [120, 84, 52];
+      let html = '';
+      asks.forEach((px, i) => {
+        const w = Math.min(92, 28 + i * 24 + ((mark * 7 + i * 13) % 24));
+        const hit = (mark === 74 && i === 2) || (mark === 91 && i === 2) ? ' is-hit' : '';
+        html += `<div class="book-row ask${hit}"><div class="book-fill" style="width:${w}%"></div><span class="book-price">${Math.min(99, px)}¢</span><span class="book-size">${sizes[2 - i]} ask</span></div>`;
+      });
+      html += `<div class="book-row spread">SPREAD 2¢ &bull; MARK ${mark}¢</div>`;
+      bids.forEach((px, i) => {
+        const w = Math.min(92, 34 + i * 22 + ((mark * 5 + i * 17) % 20));
+        html += `<div class="book-row bid"><div class="book-fill" style="width:${w}%"></div><span class="book-price">${Math.max(1, px)}¢</span><span class="book-size">${sizes[i]} bid</span></div>`;
+      });
+      el.ladder.innerHTML = html;
+    }
+
+    function computePnl(step, mark) {
+      if (step < 4) return 0;
+      if (step < 13) return (mark - 48) * 0.20; // 20 contracts @ 48¢
+      if (step < 21) return (74 - 48) * 0.10 + (mark - 48) * 0.10; // 10 realized + 10 open
+      return (74 - 48) * 0.10 + (91 - 48) * 0.10; // +$2.60 + $4.30 = +$6.90
+    }
+
+    function spawnBurst(kind, text) {
+      const node = document.createElement('div');
+      node.className = `burst ${kind}`;
+      node.textContent = text;
+      el.burstLayer.appendChild(node);
+      setTimeout(() => node.remove(), 1750);
+    }
+
+    function pushFeed(kind, msg) {
+      const row = document.createElement('div');
+      row.className = `feed-row ${kind}`.trim();
+      const ts = `00:${String(idx).padStart(2, '0')}`;
+      row.innerHTML = `<span class="feed-time">${ts}</span><span class="feed-msg">${msg}</span>`;
+      el.feed.prepend(row);
+      while (el.feed.children.length > 5) el.feed.lastChild.remove();
+    }
+
+    function applyStep(step, silent = false) {
+      const mark = SERIES[step];
+      el.markPx.textContent = `${mark}¢`;
+      renderChart(step);
+      renderLadder(mark);
+
+      const pnl = computePnl(step, mark);
+      el.pnl.textContent = `${pnl >= 0 ? '+' : '-'}$${Math.abs(pnl).toFixed(2)}`;
+      el.pnl.className = 'stat-val' + (pnl > 0 ? ' up' : '');
+
+      const ev = EVENTS[step];
+      if (step === 0) {
+        el.qty.textContent = '0';
+        el.entry.innerHTML = '&mdash;';
+        el.shield.textContent = 'Risk Open';
+        el.shield.className = 'phase-badge amber';
+        el.shield.style.opacity = '0.45';
+        el.rEntry.className = 'rung';
+        el.r1.className = 'rung';
+        el.r2.className = 'rung';
+        el.feed.innerHTML = '';
+      }
+
+      if (ev) {
+        el.phase.textContent = ev.phase;
+        el.phase.className = `phase-badge ${ev.cls}`.trim();
+        if (ev.qty) el.qty.textContent = ev.qty;
+        if (ev.entry) el.entry.textContent = ev.entry;
+        if (ev.shield) {
+          el.shield.textContent = 'Shield Protected';
+          el.shield.className = 'phase-badge shield';
+          el.shield.style.opacity = '1';
+        }
+        if (ev.rungEntry === 'done') el.rEntry.className = 'rung is-done';
+        if (ev.rung1) el.r1.className = `rung is-${ev.rung1}`;
+        if (ev.rung2) el.r2.className = `rung is-${ev.rung2}`;
+        if (ev.feed) pushFeed(ev.feed.kind, ev.feed.msg);
+        if (ev.burst && !silent) spawnBurst(ev.burst.kind, ev.burst.text);
+      }
+    }
+
+    function tick() {
+      if (paused) return;
+      idx = (idx + 1) % SERIES.length;
+      applyStep(idx);
+    }
+
+    function startLoop() {
+      if (timer) clearInterval(timer);
+      timer = setInterval(tick, 520);
+    }
+
+    if (el.pauseBtn) {
+      el.pauseBtn.addEventListener('click', () => {
+        paused = !paused;
+        el.pauseBtn.textContent = paused ? 'Resume' : 'Pause';
+      });
+    }
+
+    if (el.replayBtn) {
+      el.replayBtn.addEventListener('click', () => {
+        paused = false;
+        if (el.pauseBtn) el.pauseBtn.textContent = 'Pause';
+        idx = 0;
+        applyStep(0);
+      });
+    }
+
+    // Boot state
+    if (prefersReducedMotion) {
+      if (el.pauseBtn) el.pauseBtn.textContent = 'Resume';
+      // Show informative mid-trade freerolled snapshot cleanly
+      for (let s = 0; s <= 13; s++) {
+        idx = s;
+        applyStep(s, true);
+      }
+    } else {
+      applyStep(0);
+      startLoop();
+    }
+  </script>
+</body>
+</html>

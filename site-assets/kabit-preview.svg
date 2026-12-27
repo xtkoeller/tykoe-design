@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" role="img" aria-label="Kabit stylized quantitative terminal and AI co-pilot interface preview">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#120708"/>
+      <stop offset="55%" stop-color="#0b080d"/>
+      <stop offset="100%" stop-color="#07080d"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FF6B00"/>
+      <stop offset="100%" stop-color="#FFB300"/>
+    </linearGradient>
+    <linearGradient id="chartFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8C9EFF" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#8C9EFF" stop-opacity="0.01"/>
+    </linearGradient>
+    <linearGradient id="cardGlow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1d161b"/>
+      <stop offset="100%" stop-color="#120e13"/>
+    </linearGradient>
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1280" height="800" fill="url(#bg)"/>
+
+  <!-- Subtle Grid Backdrop -->
+  <g stroke="#8C9EFF" stroke-opacity="0.05" stroke-width="1">
+    <path d="M0 100 H1280 M0 200 H1280 M0 300 H1280 M0 400 H1280 M0 500 H1280 M0 600 H1280 M0 700 H1280"/>
+    <path d="M160 0 V800 M320 0 V800 M480 0 V800 M640 0 V800 M800 0 V800 M960 0 V800 M1120 0 V800"/>
+  </g>
+
+  <!-- Outer Window Frame -->
+  <rect x="34" y="34" width="1212" height="732" rx="14" fill="#0d0b0e" fill-opacity="0.92" stroke="#FFB300" stroke-opacity="0.28" stroke-width="1.5"/>
+
+  <!-- Top Bar -->
+  <rect x="34" y="34" width="1212" height="58" rx="14" fill="#170c0f"/>
+  <rect x="34" y="78" width="1212" height="14" fill="#170c0f"/>
+  <line x1="34" y1="92" x2="1246" y2="92" stroke="#FFB300" stroke-opacity="0.22" stroke-width="1"/>
+
+  <!-- Window Controls + Title -->
+  <circle cx="64" cy="63" r="6" fill="#FF5F57" fill-opacity="0.85"/>
+  <circle cx="84" cy="63" r="6" fill="#FEBC2E" fill-opacity="0.85"/>
+  <circle cx="104" cy="63" r="6" fill="#28C840" fill-opacity="0.85"/>
+  <text x="132" y="69" font-family="Space Mono, Consolas, monospace" font-size="16" font-weight="700" letter-spacing="3" fill="url(#goldGrad)">KABIT</text>
+  <text x="206" y="68" font-family="Space Mono, Consolas, monospace" font-size="11" letter-spacing="1.5" fill="#8C9EFF">// TERMINAL &amp; AI CO-PILOT</text>
+
+  <!-- Status Pills -->
+  <rect x="862" y="48" width="142" height="30" rx="15" fill="#12231a" stroke="#22C55E" stroke-opacity="0.45"/>
+  <circle cx="881" cy="63" r="4" fill="#22C55E" filter="url(#softGlow)"/>
+  <text x="894" y="67" font-family="Space Mono, Consolas, monospace" font-size="10.5" letter-spacing="1" fill="#86EFAC">FEED NOMINAL</text>
+
+  <rect x="1016" y="48" width="204" height="30" rx="15" fill="#1c1624" stroke="#8C9EFF" stroke-opacity="0.4"/>
+  <text x="1034" y="67" font-family="Space Mono, Consolas, monospace" font-size="10.5" letter-spacing="1" fill="#C7D2FE">SIMULATED UI PREVIEW</text>
+
+  <!-- KPI Row -->
+  <g font-family="Space Mono, Consolas, monospace">
+    <!-- Card 1 -->
+    <rect x="58" y="114" width="280" height="84" rx="10" fill="url(#cardGlow)" stroke="#2e242a"/>
+    <text x="78" y="140" font-size="10" letter-spacing="1.6" fill="#9ca3af">ACTIVE STREAMS</text>
+    <text x="78" y="176" font-size="26" font-weight="700" fill="#f8fafc">04</text>
+    <text x="128" y="174" font-size="11" fill="#8C9EFF">WS + TAPE</text>
+
+    <!-- Card 2 -->
+    <rect x="354" y="114" width="280" height="84" rx="10" fill="url(#cardGlow)" stroke="#2e242a"/>
+    <text x="374" y="140" font-size="10" letter-spacing="1.6" fill="#9ca3af">MEDIAN LATENCY</text>
+    <text x="374" y="176" font-size="26" font-weight="700" fill="#FFB300">18 ms</text>
+    <text x="480" y="174" font-size="11" fill="#94a3b8">REAL-TIME</text>
+
+    <!-- Card 3 -->
+    <rect x="650" y="114" width="280" height="84" rx="10" fill="url(#cardGlow)" stroke="#2e242a"/>
+    <text x="670" y="140" font-size="10" letter-spacing="1.6" fill="#9ca3af">SHADOW ARENAS</text>
+    <text x="670" y="176" font-size="26" font-weight="700" fill="#22C55E">LIVE</text>
+    <text x="748" y="174" font-size="11" fill="#94a3b8">MULTI-MODEL</text>
+
+    <!-- Card 4 -->
+    <rect x="946" y="114" width="276" height="84" rx="10" fill="url(#cardGlow)" stroke="#2e242a"/>
+    <text x="966" y="140" font-size="10" letter-spacing="1.6" fill="#9ca3af">RESEARCH ENGINE</text>
+    <text x="966" y="176" font-size="26" font-weight="700" fill="#C7D2FE">AUTO</text>
+    <text x="1050" y="174" font-size="11" fill="#94a3b8">AUDIT LOG</text>
+  </g>
+
+  <!-- Main Telemetry Chart Panel -->
+  <rect x="58" y="218" width="762" height="330" rx="10" fill="url(#cardGlow)" stroke="#2e242a"/>
+  <text x="80" y="248" font-family="Space Mono, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1.6" fill="#f3f4f6">MARKET TELEMETRY</text>
+  <text x="242" y="248" font-family="Space Mono, Consolas, monospace" font-size="10.5" fill="#8C9EFF">// SYNTHETIC SERIES</text>
+  <text x="716" y="248" font-family="Space Mono, Consolas, monospace" font-size="10.5" fill="#FFB300">T+00:15:00</text>
+  <line x1="80" y1="264" x2="798" y2="264" stroke="#ffffff" stroke-opacity="0.06"/>
+
+  <!-- Chart Horizontal Guide Lines -->
+  <g stroke="#ffffff" stroke-opacity="0.06" stroke-dasharray="4 6">
+    <line x1="80" y1="312" x2="798" y2="312"/>
+    <line x1="80" y1="376" x2="798" y2="376"/>
+    <line x1="80" y1="440" x2="798" y2="440"/>
+    <line x1="80" y1="504" x2="798" y2="504"/>
+  </g>
+
+  <!-- Chart Area & Lines (Synthetic shapes) -->
+  <path d="M80 448 L128 430 L176 442 L224 398 L272 412 L320 374 L368 386 L416 346 L464 358 L512 318 L560 340 L608 308 L656 322 L704 294 L752 308 L798 286 L798 518 L80 518 Z" fill="url(#chartFill)"/>
+  <path d="M80 448 L128 430 L176 442 L224 398 L272 412 L320 374 L368 386 L416 346 L464 358 L512 318 L560 340 L608 308 L656 322 L704 294 L752 308 L798 286" fill="none" stroke="#8C9EFF" stroke-width="2.5" stroke-linejoin="round" filter="url(#softGlow)"/>
+  <path d="M80 472 L128 468 L176 456 L224 446 L272 432 L320 426 L368 416 L416 402 L464 392 L512 384 L560 376 L608 364 L656 356 L704 344 L752 338 L798 330" fill="none" stroke="#FFB300" stroke-width="2" stroke-dasharray="6 5" opacity="0.88"/>
+  <circle cx="798" cy="286" r="5" fill="#8C9EFF" filter="url(#softGlow)"/>
+  <circle cx="798" cy="330" r="4" fill="#FFB300"/>
+
+  <!-- Legend -->
+  <g font-family="Space Mono, Consolas, monospace" font-size="10">
+    <circle cx="88" cy="534" r="3.5" fill="#8C9EFF"/>
+    <text x="100" y="538" fill="#cbd5e1">MIDPOINT SIGNAL</text>
+    <circle cx="242" cy="534" r="3.5" fill="#FFB300"/>
+    <text x="254" y="538" fill="#cbd5e1">MODEL BASELINE</text>
+  </g>
+
+  <!-- Right Column: Live Orderbook Depth -->
+  <rect x="840" y="218" width="382" height="330" rx="10" fill="url(#cardGlow)" stroke="#2e242a"/>
+  <text x="862" y="248" font-family="Space Mono, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1.6" fill="#f3f4f6">LIVE ORDERBOOK</text>
+  <line x1="862" y1="264" x2="1200" y2="264" stroke="#ffffff" stroke-opacity="0.06"/>
+
+  <!-- Orderbook Bars (Illustrative) -->
+  <g font-family="Space Mono, Consolas, monospace" font-size="11">
+    <!-- Asks -->
+    <rect x="1004" y="280" width="196" height="24" rx="4" fill="#FF003C" fill-opacity="0.16"/>
+    <text x="868" y="296" fill="#fca5a5">LEVEL 04</text><text x="1186" y="296" text-anchor="end" fill="#fecaca">ASKS</text>
+    <rect x="1044" y="310" width="156" height="24" rx="4" fill="#FF003C" fill-opacity="0.22"/>
+    <text x="868" y="326" fill="#fca5a5">LEVEL 03</text><text x="1186" y="326" text-anchor="end" fill="#fecaca">DEPTH</text>
+    <rect x="1086" y="340" width="114" height="24" rx="4" fill="#FF003C" fill-opacity="0.28"/>
+    <text x="868" y="356" fill="#fca5a5">LEVEL 02</text><text x="1186" y="356" text-anchor="end" fill="#fecaca">QUEUE</text>
+    <rect x="1126" y="370" width="74" height="24" rx="4" fill="#FF003C" fill-opacity="0.34"/>
+    <text x="868" y="386" fill="#fca5a5">LEVEL 01</text><text x="1186" y="386" text-anchor="end" fill="#fecaca">TOP</text>
+
+    <!-- Spread Divider -->
+    <line x1="862" y1="406" x2="1200" y2="406" stroke="#FFB300" stroke-opacity="0.45" stroke-dasharray="3 3"/>
+    <text x="1031" y="422" text-anchor="middle" font-size="10" fill="#FFB300">SPREAD BAND — NOMINAL</text>
+
+    <!-- Bids -->
+    <rect x="862" y="432" width="120" height="24" rx="4" fill="#22C55E" fill-opacity="0.32"/>
+    <text x="872" y="448" fill="#bbf7d0">BID 01</text><text x="1186" y="448" text-anchor="end" fill="#86efac">MAKER</text>
+    <rect x="862" y="462" width="174" height="24" rx="4" fill="#22C55E" fill-opacity="0.24"/>
+    <text x="872" y="478" fill="#bbf7d0">BID 02</text><text x="1186" y="478" text-anchor="end" fill="#86efac">MAKER</text>
+    <rect x="862" y="492" width="236" height="24" rx="4" fill="#22C55E" fill-opacity="0.18"/>
+    <text x="872" y="508" fill="#bbf7d0">BID 03</text><text x="1186" y="508" text-anchor="end" fill="#86efac">DEPTH</text>
+  </g>
+
+  <!-- Bottom Row: Shadow Arena + Co-Pilot Feed -->
+  <rect x="58" y="568" width="576" height="174" rx="10" fill="url(#cardGlow)" stroke="#2e242a"/>
+  <text x="80" y="598" font-family="Space Mono, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1.6" fill="#f3f4f6">SHADOW ARENA</text>
+  <line x1="80" y1="612" x2="612" y2="612" stroke="#ffffff" stroke-opacity="0.06"/>
+  <g font-family="Space Mono, Consolas, monospace" font-size="11">
+    <rect x="80" y="626" width="532" height="28" rx="5" fill="#17141a"/>
+    <text x="94" y="644" fill="#FFB300">ARENA_ALPHA</text>
+    <rect x="240" y="635" width="240" height="10" rx="5" fill="#2a2430"/>
+    <rect x="240" y="635" width="178" height="10" rx="5" fill="#8C9EFF"/>
+    <text x="596" y="644" text-anchor="end" fill="#cbd5e1">ACTIVE</text>
+
+    <rect x="80" y="662" width="532" height="28" rx="5" fill="#17141a"/>
+    <text x="94" y="680" fill="#FFB300">ARENA_BETA</text>
+    <rect x="240" y="671" width="240" height="10" rx="5" fill="#2a2430"/>
+    <rect x="240" y="671" width="136" height="10" rx="5" fill="#22C55E"/>
+    <text x="596" y="680" text-anchor="end" fill="#cbd5e1">TRACKING</text>
+
+    <rect x="80" y="698" width="532" height="28" rx="5" fill="#17141a"/>
+    <text x="94" y="716" fill="#FFB300">ARENA_GAMMA</text>
+    <rect x="240" y="707" width="240" height="10" rx="5" fill="#2a2430"/>
+    <rect x="240" y="707" width="208" height="10" rx="5" fill="#FFB300"/>
+    <text x="596" y="716" text-anchor="end" fill="#cbd5e1">REPLAY</text>
+  </g>
+
+  <rect x="654" y="568" width="568" height="174" rx="10" fill="url(#cardGlow)" stroke="#2e242a"/>
+  <text x="676" y="598" font-family="Space Mono, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1.6" fill="#f3f4f6">CO-PILOT FEED</text>
+  <line x1="676" y1="612" x2="1200" y2="612" stroke="#ffffff" stroke-opacity="0.06"/>
+  <g font-family="Space Mono, Consolas, monospace" font-size="10.8">
+    <text x="676" y="638" fill="#8C9EFF">[AUDIT]</text>
+    <text x="742" y="638" fill="#d1d5db">Walk-forward hygiene check passed cleanly.</text>
+    <text x="676" y="666" fill="#22C55E">[TELEM]</text>
+    <text x="742" y="666" fill="#d1d5db">Orderbook &amp; print-tape replay synced.</text>
+    <text x="676" y="694" fill="#FFB300">[AGENT]</text>
+    <text x="742" y="694" fill="#d1d5db">Summary brief archived for review round.</text>
+    <text x="676" y="722" fill="#9ca3af">[STACK]</text>
+    <text x="742" y="722" fill="#94a3b8">Python / FastAPI &#8226; React / TS &#8226; Multi-LLM</text>
+  </g>
+</svg>

@@ -4,370 +4,291 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Tykoe.com - Visual Archives</title>
+    <title>TYKOE — Visual Design, 3D, Motion &amp; AI Builds</title>
 
     <!-- Social Sharing / Link Previews -->
-    <meta name="description" content="Digital Craftsman & Visual Artist. Exploring motion, illustration, and design.">
+    <meta name="description" content="Visual Designer, 3D &amp; Motion Artist, and Creative Technologist. Exploring brand systems, spatial visualization, animation, illustration, and AI-engineered software.">
 
-    <!-- Open Graph (Facebook, iMessage, LinkedIn) -->
+    <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://tykoe.com/" />
-    <meta property="og:title" content="TYKOE - Visual Archives" />
-    <meta property="og:description"
-        content="Digital Craftsman & Visual Artist. Exploring motion, illustration, and design." />
-    <meta property="og:image"
-        content="https://res.cloudinary.com/dydqxus0f/image/upload/v1765490580/meta-image_001_wmuuf9.jpg" />
+    <meta property="og:title" content="TYKOE — Visual Archives" />
+    <meta property="og:description" content="Visual Designer, 3D &amp; Motion Artist, and Creative Technologist." />
+    <meta property="og:image" content="https://res.cloudinary.com/dydqxus0f/image/upload/v1765490580/meta-image_001_wmuuf9.jpg" />
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://tykoe.com/" />
-    <meta name="twitter:title" content="TYKOE - Visual Archives" />
-    <meta name="twitter:description"
-        content="Digital Craftsman & Visual Artist. Exploring motion, illustration, and design." />
-    <meta name="twitter:image"
-        content="https://res.cloudinary.com/dydqxus0f/image/upload/v1765490580/meta-image_001_wmuuf9.jpg" />
+    <meta name="twitter:title" content="TYKOE — Visual Archives" />
+    <meta name="twitter:description" content="Visual Designer, 3D &amp; Motion Artist, and Creative Technologist." />
+    <meta name="twitter:image" content="https://res.cloudinary.com/dydqxus0f/image/upload/v1765490580/meta-image_001_wmuuf9.jpg" />
 
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Added Science Gothic (Variable Font) -->
-    <link
-        href="https://fonts.googleapis.com/css2?family=Science+Gothic:wght@100..900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap"
-        rel="stylesheet">
-    <!-- Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Science+Gothic:wght@100..900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=3">
+
     <link rel="icon" type="image/svg+xml"
         href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23140303'/><text x='50%' y='68%' font-family='sans-serif' font-weight='bold' font-size='60' fill='%23FFB300' text-anchor='middle'>TK</text></svg>">
     <script src="https://unpkg.com/lucide@latest"></script>
-
-    <!-- Analytics (Cloudflare Web Analytics: 100% Free, Privacy-First, No Cookies) -->
-    <script defer src='https://static.cloudflareinsights.com/beacon.min.js'
-        data-cf-beacon='{"token": "d36c6651ad79e81be40b46619016f490"}'></script>
 
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        consolas: ['Consolas', 'Monaco', 'Courier New', 'monospace'],
-                        mono: ['Space Mono', 'monospace'],
-                        serif: ['Playfair Display', 'serif'],
-                        garamond: ['"EB Garamond"', 'serif'],
-                        science: ['"Science Gothic"', 'sans-serif'], // Specific Science Gothic font
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                        mono: ['"Space Mono"', 'Consolas', 'monospace'],
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        science: ['"Science Gothic"', 'sans-serif'],
                     },
                     colors: {
                         'nebula-dark': '#080101',
                         'nebula-maroon': '#140303',
                         'nebula-red': '#2d0a0a',
                         'tykoe-gold': '#FFB300',
-                        'tykoe-gold-dim': '#996D00',
-                        'tykoe-gold-pale': '#FFE8B3',
                         'tykoe-orange': '#FF8800',
                         'tykoe-periwinkle': '#8C9EFF',
-                        'tykoe-periwinkle-dim': '#5A6ABF',
-                        'tykoe-cyan': '#00F0FF',
                         'tykoe-crimson': '#FF003C',
-                    },
-                    backgroundImage: {
-                        'maroon-gradient': 'radial-gradient(circle at 50% 0%, #220404 0%, #050101 70%)',
-                    },
-                    animation: {
-                        'pulse-fast': 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-                        'fade-in-up': 'fadeInUp 1s ease-out forwards',
-                        'glow-pulse': 'glowPulse 3s ease-in-out infinite',
-                    },
-                    keyframes: {
-                        fadeInUp: {
-                            '0%': { opacity: '0', transform: 'translateY(30px)' },
-                            '100%': { opacity: '1', transform: 'translateY(0)' },
-                        },
-                        glowPulse: {
-                            '0%, 100%': { filter: 'drop-shadow(0 0 15px rgba(255,179,0,0.4))' },
-                            '50%': { filter: 'drop-shadow(0 0 30px rgba(255,179,0,0.8))' },
-                        },
-                        dashFlow: {
-                            '0%': { strokeDashoffset: '400' },
-                            '100%': { strokeDashoffset: '0' }
-                        }
                     }
                 }
             }
         }
     </script>
-    <script type="importmap">
-{
-  "imports": {
-    "@google/genai": "https://esm.sh/@google/genai@^1.33.0",
-    "react": "https://esm.sh/react@^19.2.3",
-    "lucide-react": "https://esm.sh/lucide-react@^0.560.0",
-    "react-router-dom": "https://esm.sh/react-router-dom@^7.10.1",
-    "react/": "https://esm.sh/react@^19.2.3/"
-  }
-}
-</script>
 </head>
 
-<body
-    class="bg-nebula-dark text-white antialiased selection:bg-tykoe-periwinkle selection:text-nebula-dark bg-maroon-gradient min-h-screen flex flex-col">
+<body class="text-white antialiased selection:bg-tykoe-periwinkle selection:text-nebula-dark min-h-screen flex flex-col">
+    <a href="#main-content" class="skip-link">Skip to content</a>
 
-    <!-- Navigation -->
-    <nav
-        class="fixed top-0 w-full z-[120] font-mono py-3 border-b border-tykoe-gold bg-gradient-to-br from-[#250808] to-[#401212]"
-        style="z-index: 9999;">
-        <div
-            class="container mx-auto w-full md:max-w-[80%] px-6 flex justify-between items-center relative min-h-[40px]">
-
+    <!-- Fixed Navigation -->
+    <nav class="site-nav font-mono py-3" aria-label="Primary navigation">
+        <div class="container mx-auto w-full md:max-w-[84%] px-5 md:px-6 flex justify-between items-center relative min-h-[42px]">
             <!-- Mobile Menu Button -->
-            <button id="mobile-menu-btn"
-                class="md:hidden z-20 text-tykoe-periwinkle hover:text-white transition-colors ml-auto">
-                <i data-lucide="more-vertical" width="28" height="28"></i>
+            <button id="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"
+                class="md:hidden z-20 text-tykoe-periwinkle hover:text-tykoe-gold transition-colors ml-auto p-1">
+                <i data-lucide="more-vertical" width="26" height="26"></i>
             </button>
 
             <!-- Logo -->
-            <div
-                class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 md:static md:translate-x-0 md:translate-y-0">
+            <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 md:static md:translate-x-0 md:translate-y-0">
                 <div class="relative flex justify-center md:justify-start items-center">
-                    <!-- Wave Decoration - SVG Animated to undulate seamlessly -->
                     <svg class="absolute top-1/2 -translate-y-1/2 -z-10 pointer-events-none text-tykoe-periwinkle left-1/2 -translate-x-1/2 w-[160%] md:left-0 md:translate-x-[-15%] md:w-[150%]"
-                        viewBox="0 0 520 60" fill="none" preserveAspectRatio="xMidYMid meet"
+                        viewBox="0 0 520 60" fill="none" preserveAspectRatio="xMidYMid meet" aria-hidden="true"
                         style="mask-image: linear-gradient(90deg, transparent, black 15%, black 85%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, black 15%, black 85%, transparent);">
                         <path
                             d="M -80 30 Q -70 10, -60 30 T -40 30 T -20 30 T 0 30 T 20 30 T 40 30 T 60 30 T 80 30 T 100 30 T 120 30 T 140 30 T 160 30 T 180 30 T 200 30 T 220 30 T 240 30 T 260 30 T 280 30 T 300 30 T 320 30 T 340 30 T 360 30 T 380 30 T 400 30 T 420 30 T 440 30 T 460 30 T 480 30 T 500 30 T 520 30 T 540 30 T 560 30 T 580 30 T 600 30"
                             stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-                            <animateTransform attributeName="transform" type="translate" from="0 0" to="-40 0"
-                                dur="2.25s" repeatCount="indefinite" />
+                            <animateTransform attributeName="transform" type="translate" from="0 0" to="-40 0" dur="2.4s" repeatCount="indefinite" />
                         </path>
                     </svg>
-
-                    <!-- Updated Logo: Science Gothic SemiBold (600), Orange Gradient -->
                     <a href="/"
-                        class="text-3xl md:text-5xl font-science font-semibold tracking-[0.2em] text-transparent bg-clip-text bg-gradient-to-r from-[#FF4500] via-[#FF8800] to-[#FFB300] hover:text-white transition-all drop-shadow-[0_0_12px_rgba(255,69,0,0.4)] relative z-10">
+                        class="text-3xl md:text-4xl font-science font-semibold tracking-[0.2em] text-transparent bg-clip-text bg-gradient-to-r from-[#FF4500] via-[#FF8800] to-[#FFB300] hover:text-white transition-all drop-shadow-[0_0_12px_rgba(255,69,0,0.4)] relative z-10">
                         TYKOE
                     </a>
                 </div>
             </div>
 
-            <!-- Desktop Nav (Clean URLs) -->
-            <div class="hidden md:flex space-x-12">
-                <a href="/" class="relative text-sm font-bold uppercase tracking-widest text-tykoe-gold py-2 group">
+            <!-- Desktop Links -->
+            <div class="hidden md:flex space-x-10">
+                <a href="/" class="relative text-sm font-bold uppercase tracking-widest text-tykoe-gold py-2">
                     Work
-                    <span class="absolute bottom-0 left-0 w-full h-[2px] bg-tykoe-gold scale-100"></span>
+                    <span class="absolute bottom-0 left-0 w-full h-[2px] bg-tykoe-gold"></span>
                 </a>
-                <a href="about"
-                    class="relative text-sm font-bold uppercase tracking-widest text-tykoe-periwinkle hover:text-tykoe-gold transition-colors py-2 group">
+                <a href="about" class="relative text-sm font-bold uppercase tracking-widest text-tykoe-periwinkle hover:text-tykoe-gold transition-colors py-2 group">
                     About
-                    <span
-                        class="absolute bottom-0 left-0 w-full h-[2px] bg-tykoe-gold scale-0 group-hover:scale-100 transition-transform duration-300 origin-left"></span>
+                    <span class="absolute bottom-0 left-0 w-full h-[2px] bg-tykoe-gold scale-0 group-hover:scale-100 transition-transform duration-300 origin-left"></span>
                 </a>
-                <a href="contact"
-                    class="relative text-sm font-bold uppercase tracking-widest text-tykoe-periwinkle hover:text-tykoe-gold transition-colors py-2 group">
+                <a href="contact" class="relative text-sm font-bold uppercase tracking-widest text-tykoe-periwinkle hover:text-tykoe-gold transition-colors py-2 group">
                     Contact
-                    <span
-                        class="absolute bottom-0 left-0 w-full h-[2px] bg-tykoe-gold scale-0 group-hover:scale-100 transition-transform duration-300 origin-left"></span>
+                    <span class="absolute bottom-0 left-0 w-full h-[2px] bg-tykoe-gold scale-0 group-hover:scale-100 transition-transform duration-300 origin-left"></span>
                 </a>
             </div>
         </div>
     </nav>
 
-    <!-- Mobile Nav Overlay -->
-    <div id="mobile-menu"
-        class="fixed inset-0 z-[130] bg-nebula-maroon/95 backdrop-blur-xl flex flex-col justify-center transition-transform duration-500 ease-in-out translate-x-full md:hidden">
-        <button id="close-menu-btn"
-            class="absolute top-6 right-6 w-12 h-12 flex items-center justify-center text-tykoe-crimson hover:text-tykoe-gold transition-colors">
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" role="dialog" aria-modal="true" aria-label="Navigation menu"
+        class="fixed inset-0 z-[950] bg-nebula-maroon/95 backdrop-blur-xl flex flex-col justify-center transition-transform duration-300 ease-out translate-x-full md:hidden">
+        <button id="close-menu-btn" type="button" aria-label="Close menu"
+            class="absolute top-5 right-5 w-12 h-12 flex items-center justify-center text-tykoe-crimson hover:text-tykoe-gold transition-colors">
             <i data-lucide="x" width="32" height="32"></i>
         </button>
-        <div class="flex flex-col items-start space-y-12 pl-12 w-full max-w-md mx-auto">
-            <a href="/"
-                class="text-5xl font-consolas font-bold text-tykoe-crimson hover:text-tykoe-gold transition-colors tracking-tighter mobile-link">Work</a>
-            <a href="about"
-                class="text-5xl font-consolas font-bold text-tykoe-crimson hover:text-tykoe-gold transition-colors tracking-tighter mobile-link">About</a>
-            <a href="contact"
-                class="text-5xl font-consolas font-bold text-tykoe-crimson hover:text-tykoe-gold transition-colors tracking-tighter mobile-link">Contact</a>
+        <div class="flex flex-col items-start space-y-10 pl-10 w-full max-w-md mx-auto">
+            <a href="/" class="text-5xl font-sans font-extrabold text-tykoe-gold tracking-tight">Work</a>
+            <a href="about" class="text-5xl font-sans font-extrabold text-tykoe-crimson hover:text-tykoe-gold transition-colors tracking-tight">About</a>
+            <a href="contact" class="text-5xl font-sans font-extrabold text-tykoe-crimson hover:text-tykoe-gold transition-colors tracking-tight">Contact</a>
         </div>
-        <div
-            class="absolute bottom-12 w-full text-center text-tykoe-gold font-mono text-xs uppercase tracking-[0.2em] animate-pulse">
-            [ SYSTEM ONLINE ]
+        <div class="absolute bottom-10 w-full text-center font-mono text-xs text-tykoe-periwinkle/80 uppercase tracking-[0.18em]">
+            xtkoeller@gmail.com
         </div>
     </div>
 
     <!-- Main Content -->
-    <!-- Removed px-6 from main on mobile to allow full width (px-0), added px-6 to header/filters to compensate -->
-    <main
-        class="flex-grow pt-32 pb-12 px-0 md:px-6 container mx-auto w-full md:max-w-[80%] z-10 animate-[fadeInUp_1s_ease-out_forwards]">
-
+    <main id="main-content" class="flex-grow pt-24 md:pt-24 pb-16 px-5 md:px-6 container mx-auto w-full md:max-w-[84%]">
         <!-- Hero Header -->
-        <div
-            class="flex flex-col items-start gap-4 mb-8 px-6 md:px-0 opacity-0 animate-[fadeInUp_1s_ease-out_0.2s_forwards]">
-            <!-- Scaled down Text -->
-            <h1
-                class="text-5xl md:text-7xl font-consolas font-bold tracking-tighter leading-[0.9] text-white shadow-black drop-shadow-lg text-left group">
+        <header class="flex flex-col items-start gap-2.5 mb-5">
+            <h1 class="text-4xl md:text-6xl font-sans font-extrabold tracking-tight leading-[0.95] text-white drop-shadow-lg">
                 VISUAL <br class="md:hidden" />
-                <span
-                    class="text-transparent bg-clip-text bg-gradient-to-r from-tykoe-gold to-tykoe-orange animate-glow-pulse inline-block">
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-tykoe-gold to-tykoe-orange">
                     ARCHIVES.
                 </span>
             </h1>
-            <p
-                class="text-base md:text-xl font-serif italic text-gray-300 border-l-2 border-tykoe-periwinkle/50 pl-4 max-w-2xl">
-                Digital Craftsman & Visual Artist
+            <p class="text-sm md:text-lg font-serif italic text-gray-200 border-l-2 border-tykoe-periwinkle/60 pl-3.5 max-w-2xl">
+                Visual Designer &bull; 3D &amp; Motion Artist &bull; Creative Technologist
             </p>
-        </div>
+        </header>
 
-        <!-- Hero Video -->
-        <!-- Added px-6 on mobile only for this specific container if we want it to align with text, or keep it full width. 
-              Keeping full width as requested for content, but adding mx-6 for hero video usually looks better if text has padding.
-              Let's add mx-6 on mobile to match header, but leave grid full width. -->
-        <!-- Hero Video -->
-        <div
-            class="w-auto mx-6 md:mx-0 aspect-video bg-black border border-tykoe-periwinkle/20 relative overflow-hidden mb-8 shadow-[0_0_50px_rgba(0,0,0,0.5)] hover:shadow-[0_0_80px_rgba(255,179,0,0.2)] hover:border-tykoe-gold/50 transition-all duration-700 group rounded-sm opacity-0 animate-[fadeInUp_1s_ease-out_0.4s_forwards] hero-parallax">
-            <!-- Overlay Elements -->
-            <iframe width="100%" height="100%"
-                src="https://www.youtube.com/embed/kerkGqqFMq4?si=p5wKkB0Dt1135mI8&autoplay=1&mute=1&loop=1&playlist=kerkGqqFMq4&controls=0&playsinline=1&rel=0&cc_load_policy=0&iv_load_policy=3"
-                title="Motion Design Reel" frameBorder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                class="absolute inset-0 w-full h-full object-cover z-10 opacity-90 group-hover:opacity-100 transition-opacity duration-700 mix-blend-screen md:mix-blend-normal"></iframe>
-
-            <div class="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-tykoe-gold z-20"></div>
-            <div class="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-tykoe-gold z-20"></div>
-        </div>
-
-        <!-- Animated Mid-Wave Divider (Matching Header) -->
-        <div
-            class="w-full flex justify-center mb-8 px-6 md:px-0 opacity-0 animate-[fadeInUp_1s_ease-out_0.5s_forwards]">
-            <div class="relative w-[180px] md:w-[220px] h-[60px] flex items-center justify-center overflow-hidden"
-                style="mask-image: linear-gradient(90deg, transparent, black 15%, black 85%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, black 15%, black 85%, transparent);">
-                <svg class="absolute pointer-events-none text-tykoe-periwinkle min-w-[520px]" viewBox="0 0 520 60"
-                    fill="none" preserveAspectRatio="xMidYMid meet">
-                    <path
-                        d="M -80 30 Q -70 10, -60 30 T -40 30 T -20 30 T 0 30 T 20 30 T 40 30 T 60 30 T 80 30 T 100 30 T 120 30 T 140 30 T 160 30 T 180 30 T 200 30 T 220 30 T 240 30 T 260 30 T 280 30 T 300 30 T 320 30 T 340 30 T 360 30 T 380 30 T 400 30 T 420 30 T 440 30 T 460 30 T 480 30 T 500 30 T 520 30 T 540 30 T 560 30 T 580 30 T 600 30"
-                        stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-                        <animateTransform attributeName="transform" type="translate" from="0 0" to="-40 0" dur="2.25s"
-                            repeatCount="indefinite" />
-                    </path>
-                </svg>
+        <!-- Hero Demo Reel with Real Play/Pause & Mute Controls -->
+        <section aria-label="Motion design reel" class="mb-12">
+            <div class="reel-shell">
+                <div class="reel-stage">
+                    <iframe
+                        id="hero-reel-iframe"
+                        src="https://www.youtube.com/embed/kerkGqqFMq4?autoplay=1&mute=1&loop=1&playlist=kerkGqqFMq4&controls=1&playsinline=1&rel=0&cc_load_policy=0&iv_load_policy=3"
+                        title="Tyler Koeller Motion Design Reel"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen
+                    ></iframe>
+                </div>
+                <div class="reel-controls">
+                    <div class="reel-btn-group">
+                        <button type="button" id="reel-play-btn" class="reel-btn" aria-pressed="true">❚❚ Pause Reel</button>
+                        <button type="button" id="reel-mute-btn" class="reel-btn" aria-pressed="false">🔇 Sound Off</button>
+                    </div>
+                    <div class="reel-meta">
+                        <span id="reel-status"><span class="reel-status-dot" aria-hidden="true"></span>Playing &bull; Muted</span>
+                        <a href="https://www.youtube.com/watch?v=kerkGqqFMq4" target="_blank" rel="noopener" class="reel-yt-link">Watch on YouTube &nearr;</a>
+                    </div>
+                </div>
             </div>
-        </div>
+        </section>
 
-        <!-- Filter Buttons -->
-        <div id="category-filters"
-            class="mb-12 px-6 md:px-0 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs uppercase tracking-widest text-gray-500 opacity-0 animate-[fadeInUp_1s_ease-out_0.6s_forwards]">
-            <button
-                class="filter-btn text-tykoe-gold font-bold border-b border-tykoe-gold scale-105 transition-all text-shadow-glow"
-                data-category="ALL">ALL</button>
-            <span class="text-tykoe-periwinkle/30">•</span>
-            <button class="filter-btn hover:text-tykoe-periwinkle transition-all" data-category="MOTION">MOTION</button>
-            <span class="text-tykoe-periwinkle/30">•</span>
-            <button class="filter-btn hover:text-tykoe-periwinkle transition-all"
-                data-category="ILLUSTRATION">ILLUSTRATION</button>
-            <span class="text-tykoe-periwinkle/30">•</span>
-            <button class="filter-btn hover:text-tykoe-periwinkle transition-all" data-category="DESIGN">DESIGN</button>
-            <span class="text-tykoe-periwinkle/30">•</span>
-            <button class="filter-btn hover:text-tykoe-periwinkle transition-all"
-                data-category="BRANDING">BRANDING</button>
-            <span class="text-tykoe-periwinkle/30">•</span>
-            <button class="filter-btn hover:text-tykoe-periwinkle transition-all" data-category="ART">ART</button>
-        </div>
+        <!-- Featured AI & Interactive Builds -->
+        <section aria-labelledby="ai-builds-heading" class="mb-14">
+            <div class="flex flex-wrap items-baseline justify-between gap-3 mb-5 pb-3 border-b border-tykoe-periwinkle/20">
+                <div>
+                    <p class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-tykoe-gold mb-1">Recently Shipped</p>
+                    <h2 id="ai-builds-heading" class="text-2xl md:text-3xl font-sans font-extrabold tracking-tight text-white">AI &amp; Interactive Builds</h2>
+                </div>
+                <p class="font-mono text-[11px] uppercase tracking-wider text-tykoe-periwinkle/80">Design + Multi-Agent Engineering</p>
+            </div>
 
-        <!-- Project Grid (Populated via script.js) -->
-        <!-- Group hover applied to grid to trigger dimming effect on children -->
-        <div id="project-grid" class="columns-2 md:columns-4 gap-4 min-h-[50vh] group/grid">
-            <!-- Content injected by JS -->
-            <div class="animate-pulse text-tykoe-periwinkle/50 font-mono text-xs px-6">LOADING_ASSETS...</div>
-        </div>
+            <div class="spotlight-grid">
+                <div class="spotlight-card">
+                    <div class="spotlight-media">
+                        <button type="button" class="spotlight-media-btn" data-open-slug="edgecase-platform-fighter" aria-label="Open Edgecase gameplay and 3D render gallery">
+                            <video id="spotlight-edgecase-vid" src="site-assets/edgecase-gameplay.mp4" poster="site-assets/edgecase-gameplay-poster.jpg" autoplay loop muted playsinline width="960" height="540" aria-label="Edgecase gameplay montage"></video>
+                            <span class="spotlight-badge">Live Game • 5 Slides</span>
+                        </button>
+                        <button type="button" id="spotlight-edgecase-toggle" class="spotlight-toggle-btn" aria-pressed="true" aria-label="Pause Edgecase gameplay preview">❚❚ Pause</button>
+                    </div>
+                    <div class="spotlight-body">
+                        <div class="spotlight-head">
+                            <button type="button" class="spotlight-title" style="background:none;border:0;padding:0;cursor:pointer;" data-open-slug="edgecase-platform-fighter">Edgecase</button>
+                            <a href="/edgecase/" class="spotlight-cta hover:text-tykoe-gold">Play / Info &nearr;</a>
+                        </div>
+                        <p class="spotlight-desc">Solo-directed 2–6 player PC platform fighter with online lobbies, 9 stylized 3D fighters, smart bots, and native Windows &amp; Linux builds.</p>
+                        <div class="spotlight-tags">Blender &bull; 3D &bull; AI-Assisted Engineering</div>
+                    </div>
+                </div>
+
+                <button type="button" class="spotlight-card" data-open-slug="kabit-trading-terminal-ai-co-pilot">
+                    <div class="spotlight-media">
+                        <iframe src="site-assets/kabit-sim.html?compact=1" title="Kabit simulated paper trade preview" loading="eager" tabindex="-1"></iframe>
+                        <span class="spotlight-badge">Live Paper Sim</span>
+                    </div>
+                    <div class="spotlight-body">
+                        <div class="spotlight-head">
+                            <h3 class="spotlight-title">Kabit</h3>
+                            <span class="spotlight-cta">Launch Sim &plus;</span>
+                        </div>
+                        <p class="spotlight-desc">Real-time prediction-market cockpit and multi-agent research workbench—click to step through an interactive paper-mode entry and exit simulation.</p>
+                        <div class="spotlight-tags">Python / FastAPI &bull; React / TS &bull; Multi-LLM</div>
+                    </div>
+                </button>
+            </div>
+        </section>
+
+        <!-- Category Filters -->
+        <section aria-label="Portfolio archive">
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+                <div id="category-filters" class="filter-bar" role="group" aria-label="Filter projects by discipline"></div>
+            </div>
+
+            <!-- Deterministic Zero-CLS Masonry Grid -->
+            <div id="project-grid" class="masonry-grid">
+                <p class="font-mono text-xs text-tykoe-periwinkle/60">Loading archive...</p>
+            </div>
+        </section>
     </main>
 
     <!-- Footer -->
-    <footer
-        class="border-t border-red-900/20 bg-nebula-dark py-12 px-6 font-mono text-xs uppercase tracking-widest relative z-20">
-        <div
-            class="container mx-auto w-full md:max-w-[80%] flex flex-col md:flex-row justify-between items-center text-gray-600">
-            <div class="flex items-center gap-4 mb-4 md:mb-0">
-                <a href="index.html" class="hover:text-tykoe-gold transition-colors">TYKOE.COM</a>
-                <span class="text-tykoe-periwinkle/30">//</span>
-                <a href="https://instagram.com/tykoe.exe" target="_blank"
-                    class="flex items-center gap-2 hover:text-white transition-colors">
+    <footer class="border-t border-red-900/30 bg-nebula-dark/90 py-10 px-5 md:px-6 font-mono text-xs uppercase tracking-widest mt-8">
+        <div class="container mx-auto w-full md:max-w-[84%] flex flex-col md:flex-row justify-between items-center gap-4 text-gray-400">
+            <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+                <a href="/" class="hover:text-tykoe-gold transition-colors text-white">TYKOE.COM</a>
+                <a href="https://instagram.com/tykoe.exe" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 hover:text-tykoe-gold transition-colors">
                     <i data-lucide="instagram" width="14" height="14" class="text-tykoe-gold"></i>
                     <span>@TYKOE.EXE</span>
                 </a>
+                <a href="https://github.com/xtkoeller" target="_blank" rel="noopener" class="hover:text-tykoe-gold transition-colors">GitHub</a>
+                <a href="https://www.linkedin.com/in/tykoe/" target="_blank" rel="noopener" class="hover:text-tykoe-gold transition-colors">LinkedIn</a>
+                <a href="/edgecase/" class="hover:text-tykoe-gold transition-colors">Edgecase</a>
             </div>
-            <div>© <span id="year">2024</span></div>
+            <div class="text-gray-500">&copy; <span id="year">2026</span> Tyler Koeller</div>
         </div>
     </footer>
 
-    <!-- Project Modal (Hidden by default) -->
-    <!-- Removed 'hidden' and handled opacity/pointer-events instead for smooth entry -->
-    <div id="modal-backdrop"
-        class="fixed inset-0 z-[100] flex items-center justify-center pt-20 px-0 pb-0 md:px-12 md:pb-4 md:pt-24 opacity-0 pointer-events-none transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]">
-        <div class="absolute inset-0 bg-nebula-dark/95 backdrop-blur-xl fixed"></div>
-
-        <!-- Fixed Close Button Top Right -->
-        <button id="close-modal"
-            class="fixed top-24 right-4 md:top-6 md:right-6 z-[140] text-tykoe-crimson hover:text-white transition-colors p-4 drop-shadow-md opacity-0 translate-y-4 transition-all duration-700 delay-300">
-            <i data-lucide="x" width="32" height="32"></i>
-        </button>
-
-        <!-- Modal Content Box -->
-        <!-- Changed typical zoom-in to scale logic toggled by parent class for snappier spring integration -->
-        <div id="modal-content-box"
-            class="relative z-10 w-full md:w-auto md:max-w-[95vw] h-full md:h-[85vh] bg-[#050505] border border-tykoe-periwinkle/30 shadow-[0_0_100px_rgba(108,133,255,0.15)] flex flex-col md:flex-row overflow-y-auto md:overflow-hidden scale-95 opacity-0 translate-y-8 transition-all duration-700 ease-[cubic-bezier(0.34,1.56,0.64,1)]">
-
-            <!-- Image Side -->
-            <!-- Added id="modal-img-container" for Zoom logic -->
-            <div id="modal-img-container"
-                class="relative w-full h-auto md:h-full md:w-auto bg-transparent border-b md:border-b-0 md:border-r border-tykoe-periwinkle/20 shrink-0 flex items-center justify-center overflow-hidden custom-scrollbar group">
-                <!-- 
-                   Image: Initial state is FIT (max-w-full, max-h-full)
-                -->
-                <img id="modal-img" src=""
-                    class="max-w-full max-h-full object-contain opacity-90 group-hover:opacity-100 transition-opacity duration-500 cursor-zoom-in">
-                <video id="modal-video" src=""
-                    class="w-full md:w-auto md:h-full object-contain md:max-w-none hidden opacity-90 group-hover:opacity-100 transition-opacity duration-500"
-                    loop muted playsinline autoplay controls></video>
-
-                <div
-                    class="absolute bottom-4 left-4 text-tykoe-gold font-mono text-[10px] tracking-widest hidden md:block bg-black/50 px-2 py-1 pointer-events-none">
-                    IMG_SRC: RAW_DATA
+    <!-- Native Lightbox Dialog -->
+    <dialog id="project-dialog" closedby="any" aria-labelledby="dialog-title">
+        <div class="dialog-shell">
+            <div class="dialog-topbar">
+                <div class="dialog-topbar-left">
+                    <span id="dialog-counter" class="dialog-counter">01 / 01</span>
+                    <span id="dialog-cat" class="dialog-cat-pill">Category</span>
+                </div>
+                <div class="dialog-topbar-actions">
+                    <button type="button" id="dialog-prev" class="dialog-icon-btn" aria-label="Previous project">&lsaquo; Prev</button>
+                    <button type="button" id="dialog-next" class="dialog-icon-btn" aria-label="Next project">Next &rsaquo;</button>
+                    <button type="button" id="dialog-close" class="dialog-icon-btn dialog-close-btn" aria-label="Close preview">Close &times;</button>
                 </div>
             </div>
 
-            <!-- Content Side -->
-            <div
-                class="w-full h-auto md:h-full md:w-[28rem] flex flex-col md:overflow-y-auto custom-scrollbar bg-[#050101] shrink-0">
-                <div class="p-6 md:p-10 border-b border-white/5 pb-6 relative shrink-0">
-                    <div
-                        class="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-tykoe-gold to-tykoe-periwinkle opacity-50">
+            <div class="dialog-body">
+                <div class="dialog-media-col">
+                    <div id="dialog-stage" class="dialog-stage custom-scrollbar">
+                        <img id="dialog-img" src="" alt="" fetchpriority="low" hidden />
+                        <video id="dialog-video" src="" loop controls playsinline preload="metadata" hidden></video>
+                        <iframe id="dialog-iframe" src="" title="Interactive preview" hidden></iframe>
                     </div>
-                    <div
-                        class="flex items-center gap-2 text-tykoe-periwinkle mb-2 text-xs font-mono uppercase tracking-widest">
-                        <i data-lucide="hash" width="12"></i> <span>Project_ID: <span id="modal-id">000</span></span>
+                    <div id="dialog-gallery-bar" class="dialog-gallery-bar no-scrollbar" role="tablist" aria-label="Project gallery slides" hidden></div>
+                </div>
+
+                <aside class="dialog-info custom-scrollbar">
+                    <h2 id="dialog-title" class="dialog-title"></h2>
+                    <p id="dialog-medium" class="dialog-medium"></p>
+                    <p id="dialog-desc" class="dialog-desc"></p>
+                    <ul id="dialog-highlights" class="dialog-highlights" hidden></ul>
+
+                    <div class="dialog-actions">
+                        <a id="dialog-link" href="#" target="_blank" rel="noopener" class="dialog-link-btn" hidden>
+                            <span>Visit Project</span>
+                            <span aria-hidden="true">&nearr;</span>
+                        </a>
+                        <div class="dialog-hint">Arrows to browse &bull; Click image to zoom &bull; Esc to close</div>
                     </div>
-                    <h2 id="modal-title"
-                        class="text-3xl md:text-5xl font-consolas font-bold text-white mb-2 leading-none tracking-tighter">
-                    </h2>
-                    <div class="mt-4">
-                        <span id="modal-cat"
-                            class="inline-flex items-center gap-1 px-3 py-1 bg-tykoe-gold/10 border border-tykoe-gold/30 text-tykoe-gold text-[10px] md:text-xs uppercase tracking-wider font-bold shadow-sm"></span>
-                    </div>
-                </div>
-                <div
-                    class="p-6 md:p-10 flex-grow text-gray-300 font-mono text-sm md:text-base leading-relaxed space-y-6 overflow-visible">
-                    <p id="modal-desc"
-                        class="first-letter:text-3xl first-letter:text-tykoe-gold first-letter:font-serif first-letter:mr-2 first-letter:float-left first-letter:leading-none">
-                    </p>
-                </div>
-                <!-- Link Button Area -->
-                <div class="p-6 md:p-10 border-t border-white/5 bg-white/[0.02] shrink-0">
-                    <a id="modal-link-btn" href="#" target="_blank"
-                        class="flex items-center justify-between w-full group bg-tykoe-gold hover:bg-tykoe-periwinkle text-black hover:text-white px-6 py-4 font-bold font-consolas transition-all duration-300">
-                        <span>VISIT LIVE PROJECT</span>
-                        <i data-lucide="external-link" width="20"></i>
-                    </a>
-                </div>
+                </aside>
             </div>
         </div>
-    </div>
+    </dialog>
 
-    <script src="script.js?v=2"></script>
+    <script src="script.js?v=3" defer></script>
     <script>
-        lucide.createIcons();
-        document.getElementById('year').textContent = new Date().getFullYear();
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.lucide) lucide.createIcons();
+        });
     </script>
 </body>
 
