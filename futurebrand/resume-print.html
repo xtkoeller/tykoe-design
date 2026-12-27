@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tyler Koeller — Resume (FutureBrand)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    @page {
+      size: letter;
+      margin: 0.42in 0.5in 0.4in;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --ink: #151513;
+      --muted: #52504b;
+      --subtle: #706d66;
+      --rule: #dcd7cc;
+      --accent: #c84623;
+      --tint: #f5f2eb;
+    }
+
+    html, body {
+      background: #ffffff;
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      font-size: 9.2pt;
+      line-height: 1.42;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 7.5in;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      padding-bottom: 11px;
+      border-bottom: 2px solid var(--ink);
+      margin-bottom: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+    }
+
+    .name-block h1 {
+      font-size: 24pt;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    .role-title {
+      margin-top: 5px;
+      font-family: "IBM Plex Mono", "Consolas", monospace;
+      font-size: 8pt;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .contact-block {
+      text-align: right;
+      font-size: 8.1pt;
+      line-height: 1.5;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .contact-block strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .contact-block a {
+      border-bottom: 1px solid var(--rule);
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 12px;
+    }
+
+    section:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-heading {
+      font-family: "IBM Plex Mono", "Consolas", monospace;
+      font-size: 7.5pt;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      color: var(--accent);
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 8px;
+    }
+
+    .profile-copy {
+      font-size: 9.05pt;
+      line-height: 1.48;
+      color: #242320;
+    }
+
+    /* Skills grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 158px 1fr;
+      row-gap: 4.5px;
+      column-gap: 12px;
+      font-size: 8.55pt;
+      line-height: 1.4;
+    }
+
+    .skill-label {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .skill-value {
+      color: #2b2a27;
+    }
+
+    /* Experience */
+    .job {
+      margin-bottom: 10px;
+      break-inside: avoid;
+    }
+
+    .job:last-child {
+      margin-bottom: 0;
+    }
+
+    .job-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 2.5px;
+    }
+
+    .job-title {
+      font-size: 9.75pt;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .job-company {
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .job-meta {
+      font-family: "IBM Plex Mono", "Consolas", monospace;
+      font-size: 7.4pt;
+      color: var(--subtle);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    ul.bullets {
+      list-style: none;
+      margin-top: 3px;
+      padding-left: 0;
+    }
+
+    ul.bullets li {
+      position: relative;
+      padding-left: 11px;
+      margin-bottom: 2.8px;
+      font-size: 8.65pt;
+      line-height: 1.4;
+      color: #272622;
+    }
+
+    ul.bullets li:last-child {
+      margin-bottom: 0;
+    }
+
+    ul.bullets li::before {
+      content: "";
+      position: absolute;
+      left: 1px;
+      top: 6px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* Recognition + Education bottom row */
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 20px;
+      padding-top: 2px;
+    }
+
+    .edu-title {
+      font-size: 9.2pt;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .edu-detail {
+      font-size: 8.4pt;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .highlight-note {
+      background: var(--tint);
+      border-left: 2.5px solid var(--accent);
+      padding: 6px 10px;
+      font-size: 8.15pt;
+      line-height: 1.38;
+      color: #2b2a27;
+    }
+
+    .highlight-note strong {
+      color: var(--ink);
+    }
+
+    /* Screen preview padding only */
+    @media screen {
+      body {
+        background: #ece9e1;
+        padding: 28px 16px;
+      }
+      .page {
+        background: #fff;
+        padding: 0.45in 0.5in;
+        box-shadow: 0 12px 36px rgba(0, 0, 0, 0.12);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div class="name-block">
+        <h1>TYLER KOELLER</h1>
+        <div class="role-title">Graphic &amp; Brand Experience Designer</div>
+      </div>
+      <div class="contact-block">
+        <div><strong>Dayton, OH</strong> (Cincinnati Hybrid-Ready)</div>
+        <div>513-567-4245 &nbsp;&bull;&nbsp; <a href="mailto:xtkoeller@gmail.com">xtkoeller@gmail.com</a></div>
+        <div>Portfolio: <a href="https://tykoe.com/futurebrand"><strong>tykoe.com/futurebrand</strong></a></div>
+      </div>
+    </header>
+
+    <section aria-labelledby="profile-heading">
+      <h2 id="profile-heading" class="section-heading">Professional Profile</h2>
+      <p class="profile-copy">
+        Multidisciplinary Graphic Designer with 10+ years of experience translating business challenges into tangible brand experiences across visual identity systems, photorealistic 3D retail and spatial visualization, omnichannel motion graphics, and human-centered UI/UX. Skilled at collaborating with strategists, researchers, engineers, and production teams to carry concepts from early sketches and rapid prototypes through final print, physical, and digital delivery.
+      </p>
+    </section>
+
+    <section aria-labelledby="skills-heading">
+      <h2 id="skills-heading" class="section-heading">Core Capabilities &amp; Technical Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-label">Brand &amp; Experience</div>
+        <div class="skill-value">Visual Identity Systems, Concept Development &amp; Sketching, Retail &amp; Spatial Visualization, 3D&nbsp;Mock&#8209;ups, Omnichannel Campaigns, Human-Centered UI/UX Systems, Interactive Prototyping, Print &amp; Digital Production, Client Presentations.</div>
+
+        <div class="skill-label">Software &amp; 3D Pipeline</div>
+        <div class="skill-value">Adobe Creative Cloud (Photoshop, Illustrator, InDesign, After Effects, Premiere Pro), Figma, PowerPoint, Blender, Cinema 4D, 3ds Max, Redshift.</div>
+
+        <div class="skill-label">Emerging Tech &amp; Code</div>
+        <div class="skill-value">Generative AI Concept Workflows (ComfyUI, LLMs), HTML/CSS, Python.</div>
+      </div>
+    </section>
+
+    <section aria-labelledby="experience-heading">
+      <h2 id="experience-heading" class="section-heading">Experience</h2>
+
+      <article class="job">
+        <div class="job-header">
+          <div class="job-title">Freelance Graphic &amp; Brand Designer</div>
+          <div class="job-meta">Dayton, OH &nbsp;|&nbsp; Mar 2010 – Present</div>
+        </div>
+        <ul class="bullets">
+          <li>Partner with clients and cross-functional stakeholders to translate business goals into cohesive visual identities, brand guideline systems, and production-ready print and digital deliverables.</li>
+          <li>Develop creative concepts from initial sketches through high-fidelity mock-ups, responsive UI layouts, packaging and editorial graphics, and motion assets for omnichannel marketing campaigns.</li>
+          <li>Integrate 3D visualization and generative AI exploration into rapid concepting workflows to accelerate iteration and strengthen client presentations.</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-header">
+          <div class="job-title">Graphic Designer <span class="job-company">| Ideal Image Inc.</span></div>
+          <div class="job-meta">Englewood, OH &nbsp;|&nbsp; May 2023 – Mar 2024</div>
+        </div>
+        <ul class="bullets">
+          <li>Produced photorealistic 3D renderings, spatial mock-ups, and custom fixture/large-format display visualizations for national automotive dealership environments (including Porsche and Audi) and collegiate spaces such as Miami University.</li>
+          <li>Designed print brand collateral (including care and warranty guides) and managed post-production workflows—photo retouching, asset sourcing, and visual deck polish—for high-stakes client presentations under tight deadlines.</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-header">
+          <div class="job-title">Motion Graphics Designer <span class="job-company">| SmileDirectClub</span></div>
+          <div class="job-meta">Nashville, TN &nbsp;|&nbsp; Aug 2019 – Jan 2020</div>
+        </div>
+        <ul class="bullets">
+          <li>Co-created polished omnichannel motion graphics spanning social media, broadcast television spots, retail/brand touchpoints, and digital billboards.</li>
+          <li>Partnered with creative and production teammates using After Effects and Premiere Pro to extend static brand identity systems into engaging kinetic narratives.</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-header">
+          <div class="job-title">Lead Designer <span class="job-company">| Collab (Collaborators.com)</span></div>
+          <div class="job-meta">Los Angeles, CA &nbsp;|&nbsp; Apr 2015 – Sep 2016</div>
+        </div>
+        <ul class="bullets">
+          <li>Collaborated across creative teammates and brand partners to direct and produce bespoke illustrations, animations, and scalable campaign visuals across digital and physical environments.</li>
+          <li>Led visual campaign execution for Dictionary.com’s <strong>#NewWords</strong> campaign, earning a Shorty Award for audience engagement and cultural impact.</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-header">
+          <div class="job-title">UI Designer <span class="job-company">| CBS Interactive</span></div>
+          <div class="job-meta">Los Angeles, CA &nbsp;|&nbsp; Jul 2014 – Apr 2015</div>
+        </div>
+        <ul class="bullets">
+          <li>Applied human-centered UI/UX systems thinking to design intuitive interfaces for mobile and emerging digital platforms.</li>
+          <li>Built and iterated on interactive prototypes to validate design concepts prior to engineering handoff.</li>
+          <li>Partnered closely with engineering teams to deliver accurate, production-ready UI implementations.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section aria-labelledby="edu-heading">
+      <div class="footer-grid">
+        <div>
+          <h2 id="edu-heading" class="section-heading">Education</h2>
+          <div class="edu-title">Full Sail University</div>
+          <div class="edu-detail">B.S. Digital Arts &amp; Design (2011) &nbsp;&bull;&nbsp; A.S. Graphic Design (2010)</div>
+        </div>
+        <div>
+          <h2 class="section-heading">Selected Recognition &amp; Archive</h2>
+          <div class="highlight-note">
+            <strong>Shorty Award Winner</strong> — Dictionary.com #NewWords.<br />
+            Curated case studies: <a href="https://tykoe.com/futurebrand"><strong>tykoe.com/futurebrand</strong></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
