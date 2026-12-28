@@ -282,13 +282,13 @@ const PROJECTS = [
   // --- BRAND & DESIGN ---
   {
     id: 'cbs-mycbs',
-    title: 'CBS Interactive — My CBS Mobile UI',
+    title: 'CBS All Access — Mobile Personalization UI',
     category: 'BRAND',
     localPath: 'site-assets/cbs-mycbs.webp',
     w: 640, h: 1136,
     lightBg: true,
-    medium: 'Mobile UI Design • CBS Interactive',
-    desc: 'iOS onboarding and drag-to-rank show personalization interface designed for CBS Interactive\'s mobile streaming app.',
+    medium: 'UI & Motion Prototyping • CBS Interactive',
+    desc: 'Single iOS drag-to-rank show personalization screen ("My CBS") from broader CBS All Access UI design across iOS, Android, web, and set-top devices (PlayStation, Roku), centered on motion-forward interactive prototypes.',
   },
   {
     id: 'danger-matches',
