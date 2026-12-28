@@ -1211,13 +1211,15 @@ dialog.lightbox::backdrop {
 [hidden] {
   display: none !important;
 }
+figure,
+.media-card,
+.hero-showcase {
+  margin: 0;
+}
 @media (min-width: 1041px) {
   .hero-grid {
     grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
   }
-}
-.hero-showcase {
-  margin: 0;
 }
 .hero-frame-btn {
   background: transparent;
