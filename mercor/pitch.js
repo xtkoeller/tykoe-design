@@ -111,4 +111,45 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   dialog.addEventListener('close', resetMedia);
+
+  // Force YouTube captions off via IFrame API on HTTP/HTTPS origins
+  const reelIframe = document.getElementById('pitch-reel-iframe');
+  if (reelIframe && (window.location.protocol === 'http:' || window.location.protocol === 'https:')) {
+    const disableCaptions = (p) => {
+      try {
+        p.unloadModule('captions');
+        p.unloadModule('cc');
+        p.setOption('captions', 'track', {});
+        p.setOption('cc', 'track', {});
+      } catch {}
+    };
+    const sep = reelIframe.src.includes('?') ? '&' : '?';
+    if (!reelIframe.src.includes('enablejsapi=1')) {
+      reelIframe.src = `${reelIframe.src}${sep}enablejsapi=1&origin=${encodeURIComponent(window.location.origin)}`;
+    }
+    const mountYt = () => {
+      try {
+        new window.YT.Player('pitch-reel-iframe', {
+          events: {
+            onReady: (e) => disableCaptions(e.target),
+            onApiChange: (e) => disableCaptions(e.target),
+            onStateChange: (e) => {
+              if (e.data === 1) disableCaptions(e.target);
+            },
+          },
+        });
+      } catch {}
+    };
+    if (window.YT && window.YT.Player) {
+      mountYt();
+    } else {
+      window.onYouTubeIframeAPIReady = mountYt;
+      if (!document.querySelector('script[src="https://www.youtube.com/iframe_api"]')) {
+        const tag = document.createElement('script');
+        tag.src = 'https://www.youtube.com/iframe_api';
+        tag.async = true;
+        document.head.appendChild(tag);
+      }
+    }
+  }
 });

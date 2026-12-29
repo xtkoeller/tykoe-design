@@ -1334,6 +1334,31 @@ figure,
   pointer-events: none;
   background: #06090f;
 }
+.reel-embed-card {
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid #2e2d29;
+  border-radius: 14px;
+  background: #0d0d0c;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.14);
+}
+.reel-embed-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+.reel-embed-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  pointer-events: auto;
+}
+.case-study-reel {
+  scroll-margin-top: 96px;
+}
 .hero-caption {
   align-items: flex-start;
 }

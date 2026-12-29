@@ -194,20 +194,23 @@
                     </div>
                 </div>
 
-                <button type="button" class="spotlight-card" data-open-slug="kabit-trading-terminal-ai-co-pilot">
+                <div class="spotlight-card">
                     <div class="spotlight-media">
-                        <iframe src="site-assets/kabit-sim.html?compact=1" title="Kabit simulated paper trade preview" loading="eager" tabindex="-1"></iframe>
-                        <span class="spotlight-badge">Live Paper Sim</span>
+                        <button type="button" class="spotlight-media-btn" data-open-slug="kabit-prediction-market-cockpit" aria-label="Open Kabit real UI captures and sandbox gallery">
+                            <video id="spotlight-kabit-vid" src="kabit/hero-loop.mp4" poster="kabit/hero-loop-poster.jpg" autoplay loop muted playsinline width="1600" height="900" aria-label="Kabit simulated paper-mode trade lifecycle"></video>
+                            <span class="spotlight-badge">Real UI &bull; 6 Slides</span>
+                        </button>
+                        <button type="button" id="spotlight-kabit-toggle" class="spotlight-toggle-btn" aria-pressed="true" aria-label="Pause Kabit preview">❚❚ Pause</button>
                     </div>
                     <div class="spotlight-body">
                         <div class="spotlight-head">
-                            <h3 class="spotlight-title">Kabit</h3>
-                            <span class="spotlight-cta">Launch Sim &plus;</span>
+                            <button type="button" class="spotlight-title" style="background:none;border:0;padding:0;cursor:pointer;" data-open-slug="kabit-prediction-market-cockpit">Kabit</button>
+                            <a href="/kabit/" class="spotlight-cta hover:text-tykoe-gold">Case Study &nearr;</a>
                         </div>
-                        <p class="spotlight-desc">Real-time prediction-market cockpit and multi-agent research workbench—click to step through an interactive paper-mode entry and exit simulation.</p>
-                        <div class="spotlight-tags">Python / FastAPI &bull; React / TS &bull; Multi-LLM</div>
+                        <p class="spotlight-desc">Private, full-stack prediction-market cockpit built for zero layout shift under sub-second market ticks. Captures run in simulated paper mode.</p>
+                        <div class="spotlight-tags">Python / FastAPI &bull; React / TS &bull; Multi-Agent Build</div>
                     </div>
-                </button>
+                </div>
             </div>
         </section>
 
@@ -284,7 +287,7 @@
         </div>
     </dialog>
 
-    <script src="script.js?v=8" defer></script>
+    <script src="script.js?v=9" defer></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             if (window.lucide) lucide.createIcons();

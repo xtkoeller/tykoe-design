@@ -853,10 +853,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  // --- Spotlight Edgecase video Play/Pause toggle ---
-  const spotVid = document.getElementById('spotlight-edgecase-vid');
-  const spotToggle = document.getElementById('spotlight-edgecase-toggle');
-  if (spotVid && spotToggle) {
+  // --- Spotlight Edgecase & Kabit video Play/Pause toggles ---
+  [
+    ['spotlight-edgecase-vid', 'spotlight-edgecase-toggle'],
+    ['spotlight-kabit-vid', 'spotlight-kabit-toggle'],
+  ].forEach(([vidId, toggleId]) => {
+    const spotVid = document.getElementById(vidId);
+    const spotToggle = document.getElementById(toggleId);
+    if (!spotVid || !spotToggle) return;
     if (prefersReducedMotion) {
       spotVid.pause();
       spotToggle.textContent = '▶ Play';
@@ -874,7 +878,7 @@ document.addEventListener('DOMContentLoaded', () => {
         spotToggle.setAttribute('aria-pressed', 'false');
       }
     });
-  }
+  });
 
   // --- Mobile Navigation Drawer ---
   const mobileMenuBtn = document.getElementById('mobile-menu-btn');
