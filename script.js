@@ -119,7 +119,7 @@ const PROJECTS = [
     highlights: [
       'Zero-CLS slot architecture keeping live clocks, ladders, and Co-Pilot dock locked',
       'Custom financial canvas with de-collided expiration markers and tabular numerals',
-      'Directed with Antigravity, Claude, and Cursor with automated visual verification',
+      'Directed with Antigravity and automated visual verification',
     ],
     gallery: [
       { type: 'video', src: 'kabit/hero-loop.mp4', poster: 'kabit/hero-loop-poster.jpg', label: 'Lifecycle', caption: '12.5-second simulated paper-mode loop showing streaming quotes, Dip-Maker staging, Barbell trim, and non-blocking Co-Pilot confirmations.' },
