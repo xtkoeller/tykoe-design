@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KABIT | Real-Time Prediction-Market Cockpit - tykoe.com</title>
+  <meta name="description" content="A private, full-stack Python/FastAPI and React/TypeScript cockpit for live Kalshi and Polymarket contracts - pairing locked-geometry dark-mode typography, real-time canvas charting, and transparent AI co-pilot state feedback. Visuals captured in simulated paper mode." />
+  <meta name="theme-color" content="#070B12" />
+  <link rel="canonical" href="https://tykoe.com/kabit/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="TYKOE" />
+  <meta property="og:url" content="https://tykoe.com/kabit/" />
+  <meta property="og:title" content="KABIT - Real-Time Prediction-Market Cockpit" />
+  <meta property="og:description" content="Designing calm under sub-second market noise. Full-stack Python/FastAPI and React/TypeScript cockpit captured in simulated paper mode." />
+  <meta property="og:image" content="https://tykoe.com/kabit/og-kabit.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="KABIT real-time dark-mode prediction-market cockpit captured in simulated paper mode" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://tykoe.com/kabit/" />
+  <meta name="twitter:title" content="KABIT - Real-Time Prediction-Market Cockpit" />
+  <meta name="twitter:description" content="Designing calm under sub-second market noise. Full-stack Python/FastAPI and React/TypeScript cockpit captured in simulated paper mode." />
+  <meta name="twitter:image" content="https://tykoe.com/kabit/og-kabit.jpg" />
+  <meta name="twitter:image:alt" content="KABIT real-time dark-mode prediction-market cockpit captured in simulated paper mode" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23070B12' stroke='%231E293B' stroke-width='6'/%3E%3Ccircle cx='78' cy='22' r='8' fill='%2310B981'/%3E%3Ctext x='47%25' y='67%25' font-family='sans-serif' font-weight='800' font-size='44' fill='%23E2E8F0' text-anchor='middle'%3EKB%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="hero-loop-poster.jpg" fetchpriority="high" />
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-115GXFRHGG"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-115GXFRHGG');
+  </script>
+
+  <style>
+    @layer base, layout, components, utilities;
+
+    :root {
+      color-scheme: dark;
+
+      --bg-void: #070B12;
+      --bg-panel: #0D1420;
+      --bg-card: #131C2B;
+      --bg-card-hover: #182336;
+      --border-subtle: #1F2D42;
+      --border-strong: #2E425F;
+
+      --text-primary: #F1F5F9;
+      --text-secondary: #B8C5D6;
+      --text-muted: #7C8FA8;
+
+      --accent-emerald: #10B981;
+      --accent-emerald-soft: rgba(16, 185, 129, 0.14);
+      --accent-cyan: #22D3EE;
+      --accent-cyan-soft: rgba(34, 211, 238, 0.12);
+      --accent-amber: #F59E0B;
+      --accent-rose: #F43F5E;
+
+      --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --max-w: 1180px;
+    }
+
+    @layer base {
+      *, *::before, *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        background-color: var(--bg-void);
+        color: var(--text-primary);
+        font-family: var(--font-sans);
+        line-height: 1.55;
+        scroll-behavior: smooth;
+        overflow-x: clip;
+      }
+
+      body {
+        margin: 0;
+        min-block-size: 100dvh;
+        display: flex;
+        flex-direction: column;
+        background:
+          radial-gradient(ellipse 80% 42% at 50% -10%, rgba(16, 185, 129, 0.12), transparent 68%),
+          radial-gradient(ellipse 52% 38% at 88% 12%, rgba(34, 211, 238, 0.08), transparent 64%),
+          var(--bg-void);
+        overflow-x: clip;
+      }
+
+      h1, h2, h3 {
+        margin: 0;
+        line-height: 1.12;
+        letter-spacing: -0.025em;
+        text-wrap: balance;
+      }
+
+      p {
+        margin: 0;
+        text-wrap: pretty;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      img, video {
+        display: block;
+        max-inline-size: 100%;
+        block-size: auto;
+      }
+
+      :where(a:any-link, button):focus-visible {
+        outline: 2px solid var(--accent-cyan);
+        outline-offset: 3px;
+      }
+    }
+
+    @layer layout {
+      .container {
+        inline-size: min(var(--max-w), calc(100% - 2.25rem));
+        margin-inline: auto;
+      }
+
+      main {
+        flex: 1 0 auto;
+        padding-block: clamp(2rem, 4.5vw, 3.75rem) 4.5rem;
+      }
+
+      section + section {
+        margin-block-start: clamp(3.25rem, 6vw, 5.25rem);
+      }
+
+      [id] {
+        scroll-margin-block-start: 5.25rem;
+      }
+    }
+
+    @layer components {
+      .skip-link:not(:focus-within, :active) {
+        position: absolute;
+        clip-path: inset(50%);
+        overflow: hidden;
+        inline-size: 1px;
+        block-size: 1px;
+      }
+
+      .skip-link:focus-within {
+        position: fixed;
+        top: 12px;
+        left: 12px;
+        z-index: 1000;
+        padding: 10px 14px;
+        background: var(--accent-emerald);
+        color: #04100B;
+        font-weight: 700;
+        border-radius: var(--radius-sm);
+      }
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: rgba(7, 11, 18, 0.82);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        min-height: 62px;
+      }
+
+      .brand-group {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--font-mono);
+        font-size: 0.82rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      .tykoe-link {
+        color: var(--text-secondary);
+        font-weight: 600;
+        transition: color 0.15s ease;
+      }
+
+      .tykoe-link:hover {
+        color: var(--accent-amber);
+      }
+
+      .crumb-sep {
+        color: var(--border-strong);
+      }
+
+      .crumb-current {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--text-primary);
+        font-weight: 700;
+      }
+
+      .brand-emblem {
+        width: 22px;
+        height: 22px;
+        flex-shrink: 0;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--text-secondary);
+      }
+
+      .nav-links a:hover {
+        color: var(--accent-emerald);
+      }
+
+      .nav-cta {
+        padding: 7px 13px;
+        border-radius: 999px;
+        border: 1px solid var(--border-strong);
+        color: var(--text-primary);
+        transition: border-color 0.15s ease, color 0.15s ease;
+      }
+
+      .nav-cta:hover {
+        border-color: var(--accent-emerald);
+        color: var(--accent-emerald);
+      }
+
+      @media (max-width: 760px) {
+        .nav-links a:not(.nav-cta) {
+          display: none;
+        }
+      }
+
+      /* Hero */
+      .hero {
+        display: grid;
+        gap: 2rem;
+      }
+
+      .hero-top {
+        max-width: 820px;
+      }
+
+      .hero-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 18px;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 5px 11px;
+        border-radius: 999px;
+        background: var(--bg-panel);
+        border: 1px solid var(--border-subtle);
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--text-secondary);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .pill-live {
+        border-color: rgba(16, 185, 129, 0.45);
+        background: var(--accent-emerald-soft);
+        color: #6EE7B7;
+      }
+
+      .status-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--accent-emerald);
+        box-shadow: 0 0 10px rgba(16, 185, 129, 0.9);
+      }
+
+      .hero h1 {
+        font-size: clamp(2.8rem, 6vw, 4.6rem);
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        line-height: 0.95;
+        color: var(--text-primary);
+      }
+
+      .hero-tagline {
+        margin-top: 10px;
+        font-size: clamp(1.2rem, 2.5vw, 1.75rem);
+        font-weight: 600;
+        color: var(--accent-emerald);
+        letter-spacing: -0.02em;
+      }
+
+      .hero-lead {
+        margin-top: 16px;
+        font-size: clamp(0.98rem, 1.3vw, 1.08rem);
+        line-height: 1.65;
+        color: var(--text-secondary);
+        max-width: 70ch;
+      }
+
+      .cta-row {
+        margin-top: 24px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 20px;
+        border-radius: 999px;
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        border: 1px solid transparent;
+        cursor: pointer;
+        transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+      }
+
+      .btn:active {
+        transform: translateY(1px);
+      }
+
+      .btn-primary {
+        background: var(--accent-emerald);
+        color: #03150E;
+      }
+
+      .btn-primary:hover {
+        background: #34D399;
+      }
+
+      .btn-secondary {
+        background: var(--bg-panel);
+        border-color: var(--border-strong);
+        color: var(--text-primary);
+      }
+
+      .btn-secondary:hover {
+        border-color: var(--accent-cyan);
+        color: var(--accent-cyan);
+      }
+
+      .btn-ghost {
+        background: transparent;
+        border-color: var(--border-subtle);
+        color: var(--text-secondary);
+      }
+
+      .btn-ghost:hover {
+        border-color: var(--border-strong);
+        color: var(--text-primary);
+      }
+
+      /* Hero Video Frame */
+      .hero-frame {
+        margin: 0;
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border-strong);
+        background: var(--bg-panel);
+        overflow: hidden;
+        box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+      }
+
+      .hero-video-wrap {
+        position: relative;
+        aspect-ratio: 16 / 9;
+        width: 100%;
+        background: #04070C;
+      }
+
+      .hero-video-wrap video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .hero-frame-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 14px 18px;
+        border-top: 1px solid var(--border-subtle);
+        background: rgba(13, 20, 32, 0.96);
+      }
+
+      .hero-cap-text {
+        font-size: 0.88rem;
+        color: var(--text-secondary);
+        flex: 1 1 320px;
+      }
+
+      .hero-cap-text strong {
+        color: var(--text-primary);
+      }
+
+      .hero-frame-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+
+      .ctrl-btn {
+        padding: 6px 12px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-strong);
+        background: var(--bg-card);
+        color: var(--text-primary);
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        cursor: pointer;
+        transition: border-color 0.15s ease, color 0.15s ease;
+      }
+
+      .ctrl-btn:hover {
+        border-color: var(--accent-emerald);
+        color: var(--accent-emerald);
+      }
+
+      /* Credit Strip */
+      .credit-strip {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1px;
+        background: var(--border-subtle);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-md);
+        overflow: hidden;
+      }
+
+      .credit-cell {
+        background: var(--bg-panel);
+        padding: 16px 18px;
+      }
+
+      .credit-label {
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        margin-bottom: 5px;
+      }
+
+      .credit-value {
+        font-size: 0.92rem;
+        color: var(--text-primary);
+        font-weight: 500;
+      }
+
+      @media (max-width: 780px) {
+        .credit-strip {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Section Headers */
+      .section-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 12px 24px;
+        margin-bottom: 24px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .section-eyebrow {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent-emerald);
+        margin-bottom: 6px;
+      }
+
+      .section-head h2 {
+        font-size: clamp(1.6rem, 3vw, 2.2rem);
+        font-weight: 800;
+      }
+
+      .section-sub {
+        color: var(--text-muted);
+        font-size: 0.92rem;
+        max-width: 46ch;
+      }
+
+      /* 2x2 Captures Grid */
+      .captures-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      @media (max-width: 820px) {
+        .captures-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .capture-card {
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border-subtle);
+        background: var(--bg-panel);
+        overflow: hidden;
+        transition: border-color 0.18s ease, transform 0.18s ease;
+      }
+
+      .capture-card:hover {
+        border-color: var(--border-strong);
+      }
+
+      .capture-trigger {
+        position: relative;
+        display: block;
+        width: 100%;
+        padding: 0;
+        border: 0;
+        background: #04070C;
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+        cursor: zoom-in;
+      }
+
+      .capture-trigger img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .capture-trigger:hover img {
+        transform: scale(1.02);
+      }
+
+      .zoom-pill {
+        position: absolute;
+        right: 12px;
+        bottom: 12px;
+        padding: 5px 10px;
+        border-radius: 999px;
+        background: rgba(7, 11, 18, 0.85);
+        border: 1px solid var(--border-strong);
+        color: var(--text-primary);
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        pointer-events: none;
+      }
+
+      .capture-caption {
+        padding: 15px 17px 17px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        flex: 1 1 auto;
+      }
+
+      .capture-top {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .capture-top strong {
+        font-size: 0.98rem;
+        color: var(--text-primary);
+      }
+
+      .capture-tag {
+        font-family: var(--font-mono);
+        font-size: 0.66rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent-cyan);
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .capture-caption p {
+        font-size: 0.87rem;
+        line-height: 1.52;
+        color: var(--text-secondary);
+      }
+
+      /* Craft Grid */
+      .craft-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      @media (max-width: 960px) {
+        .craft-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 620px) {
+        .craft-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .craft-card {
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border-subtle);
+        background: var(--bg-panel);
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .craft-num {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        color: var(--accent-emerald);
+        letter-spacing: 0.1em;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .craft-card h3 {
+        font-size: 1.03rem;
+        font-weight: 700;
+        color: var(--text-primary);
+      }
+
+      .craft-card p {
+        font-size: 0.88rem;
+        line-height: 1.56;
+        color: var(--text-secondary);
+      }
+
+      /* Sandbox Embed */
+      .sandbox-shell {
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border-strong);
+        background: var(--bg-panel);
+        overflow: hidden;
+      }
+
+      .sandbox-frame {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        background: #06090F;
+      }
+
+      .sandbox-frame iframe {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+
+      .sandbox-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 18px;
+        border-top: 1px solid var(--border-subtle);
+      }
+
+      .sandbox-bar p {
+        font-size: 0.88rem;
+        color: var(--text-secondary);
+        flex: 1 1 320px;
+      }
+
+      /* Architecture Split */
+      .arch-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      @media (max-width: 820px) {
+        .arch-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .arch-card {
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border-subtle);
+        background: var(--bg-panel);
+        padding: 24px;
+      }
+
+      .arch-card h3 {
+        font-size: 1.15rem;
+        font-weight: 700;
+        margin-bottom: 14px;
+        color: var(--text-primary);
+      }
+
+      .arch-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 12px;
+      }
+
+      .arch-list li {
+        position: relative;
+        padding-left: 16px;
+        font-size: 0.9rem;
+        line-height: 1.56;
+        color: var(--text-secondary);
+      }
+
+      .arch-list li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 9px;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--accent-emerald);
+      }
+
+      .arch-list strong {
+        color: var(--text-primary);
+      }
+
+      /* Privacy Note */
+      .note-banner {
+        margin-top: 20px;
+        padding: 14px 18px;
+        border-radius: var(--radius-md);
+        border: 1px solid rgba(34, 211, 238, 0.25);
+        background: var(--accent-cyan-soft);
+        font-size: 0.87rem;
+        line-height: 1.55;
+        color: var(--text-secondary);
+      }
+
+      .note-banner strong {
+        color: #A5F3FC;
+      }
+
+      /* Footer */
+      .site-footer {
+        border-top: 1px solid var(--border-subtle);
+        background: #05080D;
+        padding: 28px 0;
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--text-muted);
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 18px;
+      }
+
+      .footer-links a:hover {
+        color: var(--accent-emerald);
+      }
+
+      /* Native Lightbox Dialog */
+      dialog.lightbox {
+        padding: 0;
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-lg);
+        background: #060A11;
+        color: var(--text-primary);
+        width: min(1240px, calc(100vw - 24px));
+        max-height: calc(100dvh - 24px);
+        box-shadow: 0 32px 96px rgba(0, 0, 0, 0.75);
+      }
+
+      dialog.lightbox::backdrop {
+        background: rgba(3, 6, 12, 0.86);
+        backdrop-filter: blur(4px);
+      }
+
+      .lb-shell {
+        display: flex;
+        flex-direction: column;
+        max-height: calc(100dvh - 28px);
+      }
+
+      .lb-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--border-subtle);
+        background: var(--bg-panel);
+      }
+
+      .lb-title {
+        font-size: 0.96rem;
+        font-weight: 700;
+        color: var(--text-primary);
+      }
+
+      .lb-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+
+      .lb-stage {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 14px;
+        background: #03060B;
+        overflow: auto;
+        flex: 1 1 auto;
+      }
+
+      .lb-stage img,
+      .lb-stage video {
+        max-width: 100%;
+        max-height: 74dvh;
+        width: auto;
+        height: auto;
+        border-radius: 6px;
+      }
+
+      .lb-stage iframe {
+        width: min(1060px, 100%);
+        height: min(640px, 74dvh);
+        border: 0;
+        border-radius: 6px;
+        background: #06090F;
+      }
+
+      .lb-footer {
+        padding: 12px 18px 14px;
+        border-top: 1px solid var(--border-subtle);
+        background: var(--bg-panel);
+        font-size: 0.88rem;
+        color: var(--text-secondary);
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a href="/" class="tykoe-link">TYKOE</a>
+        <span class="crumb-sep" aria-hidden="true">//</span>
+        <span class="crumb-current">
+          <svg class="brand-emblem" viewBox="0 0 100 100" aria-hidden="true">
+            <rect width="100" height="100" rx="22" fill="#0D1420" stroke="#2E425F" stroke-width="6" />
+            <circle cx="78" cy="22" r="8" fill="#10B981" />
+            <text x="47%" y="67%" font-family="sans-serif" font-weight="800" font-size="42" fill="#F1F5F9" text-anchor="middle">KB</text>
+          </svg>
+          KABIT
+        </span>
+      </div>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#captures">Captures</a>
+        <a href="#craft">UI Craft</a>
+        <a href="#sandbox">Sandbox</a>
+        <a href="#architecture">Architecture</a>
+        <a href="/" class="nav-cta">tykoe.com</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <div class="container">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="hero-top">
+          <div class="hero-pills">
+            <span class="pill pill-live"><span class="status-dot" aria-hidden="true"></span>Private Full-Stack Build</span>
+            <span class="pill">Python / FastAPI + React / TS</span>
+            <span class="pill">Simulated Paper-Mode Captures</span>
+          </div>
+          <h1>KABIT</h1>
+          <p class="hero-tagline">Designing calm under sub-second market noise.</p>
+          <p class="hero-lead">
+            A private, real-time prediction-market cockpit engineered in Python/FastAPI and React/TypeScript for fast-moving Kalshi and Polymarket contracts across crypto, live sports, and weather ensembles. Built to keep dense streaming orderbooks, countdown clocks, canvas charts, and automated exit rules scannable and zero-jitter. Every capture on this page runs in isolated simulated paper mode.
+          </p>
+          <div class="cta-row">
+            <a href="#captures" class="btn btn-primary">Explore Real Captures</a>
+            <button type="button" class="btn btn-secondary" data-open-sandbox>Launch Interactive Sandbox</button>
+            <a href="/" class="btn btn-ghost">Back to tykoe.com</a>
+          </div>
+        </div>
+
+        <figure class="hero-frame">
+          <div class="hero-video-wrap">
+            <video
+              id="kabit-hero-video"
+              src="hero-loop.mp4"
+              poster="hero-loop-poster.jpg"
+              width="1600"
+              height="900"
+              autoplay
+              loop
+              muted
+              playsinline
+              preload="auto"
+              aria-label="Kabit simulated paper-mode trade lifecycle loop"
+            ></video>
+          </div>
+          <figcaption class="hero-frame-bar">
+            <p class="hero-cap-text">
+              <strong>Real-Time Paper-Mode Lifecycle (12.5s loop):</strong> Streaming quotes, resting Dip-Maker trap, automated Barbell profit trim, and non-blocking top-right Co-Pilot confirmations with zero layout shift.
+            </p>
+            <div class="hero-frame-actions">
+              <button type="button" id="hero-toggle-btn" class="ctrl-btn" aria-pressed="true">Pause</button>
+              <button type="button" class="ctrl-btn" data-lb-type="video" data-lb-src="hero-loop.mp4" data-lb-poster="hero-loop-poster.jpg" data-lb-title="Kabit - Real-Time Paper-Mode Lifecycle" data-lb-caption="12.5-second simulated paper-mode loop showing streaming quotes, resting Dip-Maker staging, Barbell profit trim, and non-blocking top-right Co-Pilot confirmations with zero layout shift.">Expand +</button>
+            </div>
+          </figcaption>
+        </figure>
+
+        <div class="credit-strip" aria-label="Project credits">
+          <div class="credit-cell">
+            <div class="credit-label">Role</div>
+            <div class="credit-value">Product Design, Creative Direction, UI/Motion Architecture &amp; Multi-Agent Direction</div>
+          </div>
+          <div class="credit-cell">
+            <div class="credit-label">Stack</div>
+            <div class="credit-value">Python, FastAPI, WebSockets, React, TypeScript, Tailwind CSS, Canvas</div>
+          </div>
+          <div class="credit-cell">
+            <div class="credit-label">Build Workflow</div>
+            <div class="credit-value">Directed with Antigravity, Claude &amp; Cursor (Private Build)</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Real Production UI Captures -->
+      <section id="captures" aria-labelledby="captures-heading">
+        <div class="section-head">
+          <div>
+            <div class="section-eyebrow">01 / Real Production Interface</div>
+            <h2 id="captures-heading">Sanitized Paper-Mode Captures</h2>
+          </div>
+          <p class="section-sub">Click any Retina frame to inspect typography, spacing, and live-state density up close.</p>
+        </div>
+
+        <div class="captures-grid">
+          <figure class="capture-card">
+            <button type="button" class="capture-trigger" data-lb-index="0" data-lb-type="image" data-lb-src="01-cockpit-main.webp" data-lb-title="Main Crypto Cockpit (Watching State)" data-lb-caption="The full 16:9 dark-mode cockpit in calm Watching mode, pairing a 4-row compressed HUD, de-collided chart deadline pills, seven visible strikes above the fold, and tabular quote typography.">
+              <img src="01-cockpit-main.webp" width="1920" height="1080" loading="lazy" alt="Kabit main crypto cockpit in calm Watching state with streaming candle chart and seven strike rows" />
+              <span class="zoom-pill" aria-hidden="true">Expand +</span>
+            </button>
+            <figcaption class="capture-caption">
+              <div class="capture-top">
+                <strong>Main Crypto Cockpit (Watching State)</strong>
+                <span class="capture-tag">16:9 Core Desk</span>
+              </div>
+              <p>A 4-row compressed HUD, de-collided chart deadline pills, seven visible strike rows above the fold, and tabular quote typography.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="capture-card">
+            <button type="button" class="capture-trigger" data-lb-index="1" data-lb-type="image" data-lb-src="02-position-exit.webp" data-lb-title="Active Barbell Exit &amp; Live Dip-Maker" data-lb-caption="Simulated paper-mode view with a risk-free green Barbell position (R1 locked, trailing runner active), a live resting Dip-Maker control strip, and plain-English Co-Pilot state tracking.">
+              <img src="02-position-exit.webp" width="1920" height="1080" loading="lazy" alt="Kabit active Barbell paper position view with locked profit, resting Dip-Maker strip, and Co-Pilot state panel" />
+              <span class="zoom-pill" aria-hidden="true">Expand +</span>
+            </button>
+            <figcaption class="capture-caption">
+              <div class="capture-top">
+                <strong>Active Barbell Exit &amp; Live Dip-Maker</strong>
+                <span class="capture-tag">Managing State</span>
+              </div>
+              <p>Risk-free green Barbell position (R1 locked, trailing runner active), live resting Dip-Maker control strip, and plain-English Co-Pilot tracking.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="capture-card">
+            <button type="button" class="capture-trigger" data-lb-index="2" data-lb-type="image" data-lb-src="03-shadow-lab.webp" data-lb-title="Multi-Market Desk &amp; Shadow Research Lab" data-lb-caption="The same dark-mode design system extended across a multi-league live sports slate, real-time probability chart, paper sandbox controls, and a 6-profile comparative Shadow Lab grid.">
+              <img src="03-shadow-lab.webp" width="1920" height="1080" loading="lazy" alt="Kabit multi-league live sports desk and 6-profile comparative Shadow Lab grid" />
+              <span class="zoom-pill" aria-hidden="true">Expand +</span>
+            </button>
+            <figcaption class="capture-caption">
+              <div class="capture-top">
+                <strong>Multi-Market Desk &amp; Shadow Research Lab</strong>
+                <span class="capture-tag">Design System</span>
+              </div>
+              <p>One token system scaling cleanly across a multi-league live sports slate, probability chart, paper sandbox controls, and a 6-profile Shadow Lab.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="capture-card">
+            <button type="button" class="capture-trigger" data-lb-index="3" data-lb-type="image" data-lb-src="04-detail-closeup.webp" data-lb-title="Micro-Craft &amp; Co-Pilot Dock Close-Up" data-lb-caption="High-DPI crop highlighting monospace tabular numerals, the fixed-height Co-Pilot Brain state panel, resting Dip-Maker controls, and the color-coded Barbell exit status bar.">
+              <img src="04-detail-closeup.webp" width="1920" height="1080" loading="lazy" alt="High-DPI close-up of Kabit tabular numerals, Co-Pilot dock, Dip-Maker strip, and Barbell exit bar" />
+              <span class="zoom-pill" aria-hidden="true">Expand +</span>
+            </button>
+            <figcaption class="capture-caption">
+              <div class="capture-top">
+                <strong>Micro-Craft &amp; Co-Pilot Dock Close-Up</strong>
+                <span class="capture-tag">HiDPI Detail</span>
+              </div>
+              <p>Monospace tabular numerals, fixed-height Co-Pilot Brain state panel, resting Dip-Maker controls, and color-coded Barbell exit status.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- UI/UX & Motion Craft -->
+      <section id="craft" aria-labelledby="craft-heading">
+        <div class="section-head">
+          <div>
+            <div class="section-eyebrow">02 / Interface &amp; Motion Discipline</div>
+            <h2 id="craft-heading">Key UI / UX Design Decisions</h2>
+          </div>
+          <p class="section-sub">Every structural decision exists to keep fast-moving controls calm, aligned, and predictable under pressure.</p>
+        </div>
+
+        <div class="craft-grid">
+          <article class="craft-card">
+            <div class="craft-num">01</div>
+            <h3>3-Phase Cockpit Compression</h3>
+            <p>Audited and condensed a sprawling 10-row (278px) control header into a disciplined 4-row (137px) cockpit with a collapsible Ops drawer, keeping seven live strike rows visible above the fold at 1600x900.</p>
+          </article>
+
+          <article class="craft-card">
+            <div class="craft-num">02</div>
+            <h3>Zero-CLS Slot Architecture</h3>
+            <p>Countdown clocks, strike ladders, fade spotlights, active positions, and the top-right status dock live inside pre-allocated, height-locked containers so fast ticks never shift a click target under the cursor.</p>
+          </article>
+
+          <article class="craft-card">
+            <div class="craft-num">03</div>
+            <h3>Transparent Co-Pilot State Dock</h3>
+            <p>Replaced interruptive centered popups and full-width banners with a plain-English top-right status strip shifting cleanly across Watching, Armed, and Managing states beside the settlement countdown.</p>
+          </article>
+
+          <article class="craft-card">
+            <div class="craft-num">04</div>
+            <h3>Protected Dip-Maker Controls</h3>
+            <p>Built a 3-state resting order strip (Stealth, Resting, Guarded) with inline -1c / +1c nudges, fixed vs. pegged pricing, and one-click staging that mounts without reflowing the chart or radar panels.</p>
+          </article>
+
+          <article class="craft-card">
+            <div class="craft-num">05</div>
+            <h3>Custom Financial Canvas</h3>
+            <p>Paired live 1-minute candles, streaming TWAP lines, and probability cones with a priority-based deadline-pill collision solver (1H &gt; 15m &gt; 5m) so expiration markers stay legible during sharp moves.</p>
+          </article>
+
+          <article class="craft-card">
+            <div class="craft-num">06</div>
+            <h3>Tabular Dark-Mode Hierarchy</h3>
+            <p>Calibrated low-glare slate surfaces, semantic emerald/amber/rose state encoding, and strict monospace tabular numerals so fast-changing cent quotes, risk totals, and timers never jitter horizontally.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Interactive Sandbox -->
+      <section id="sandbox" aria-labelledby="sandbox-heading">
+        <div class="section-head">
+          <div>
+            <div class="section-eyebrow">03 / Interactive Companion</div>
+            <h2 id="sandbox-heading">Simplified Paper-Mode Sandbox</h2>
+          </div>
+          <p class="section-sub">A lightweight browser simulation modeling the real cockpit's entry, Barbell freeroll, and Co-Pilot alert flow.</p>
+        </div>
+
+        <div class="sandbox-shell">
+          <div class="sandbox-frame">
+            <iframe src="../site-assets/kabit-sim.html?v=2" title="Kabit simplified interactive paper-mode sandbox" loading="lazy"></iframe>
+          </div>
+          <div class="sandbox-bar">
+            <p>Interactive browser widget paired with the real production UI captures above. Runs 100% synthetic local data.</p>
+            <button type="button" class="btn btn-secondary" data-open-sandbox>Open Fullscreen Sandbox</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Architecture & Workflow -->
+      <section id="architecture" aria-labelledby="arch-heading">
+        <div class="section-head">
+          <div>
+            <div class="section-eyebrow">04 / Engineering &amp; Build Process</div>
+            <h2 id="arch-heading">Architecture &amp; Multi-Agent Workflow</h2>
+          </div>
+          <p class="section-sub">Directed from product vision and layout specs through automated visual and regression verification.</p>
+        </div>
+
+        <div class="arch-grid">
+          <div class="arch-card">
+            <h3>High-Level System Design</h3>
+            <ul class="arch-list">
+              <li><strong>Dual-Process Real-Time Backend:</strong> Python/FastAPI streams normalized market, orderbook, and execution deltas over WebSockets to React/TypeScript, keeping heavier scoring and research isolated in a background worker.</li>
+              <li><strong>Isolated Paper Sandbox &amp; Shadow Lab:</strong> Every execution flow, exit ladder, and comparative research profile runs in paper-mode isolation with identical UI state transitions before live use.</li>
+              <li><strong>Multi-Desk Design System:</strong> One cohesive dark-mode token architecture scales across crypto strike ladders, multi-league live sports desks, and ensemble weather views.</li>
+            </ul>
+          </div>
+
+          <div class="arch-card">
+            <h3>Human-Directed Multi-Agent Loop</h3>
+            <ul class="arch-list">
+              <li><strong>Design &amp; Direction First:</strong> Tyler owns visual hierarchy, interaction constraints, copy restraint, and product scope across every surface.</li>
+              <li><strong>Scoped Agent Orchestration:</strong> Directs <strong>Antigravity</strong>, <strong>Claude</strong>, and <strong>Cursor</strong> on tightly scoped UI, backend, and documentation tasks.</li>
+              <li><strong>Verification Gates:</strong> Changes pass headless browser visual audits (alignment, clipping, zero-CLS), TypeScript/production bundle builds, automated regression suites, and structured peer reviews before shipping.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="note-banner">
+          <strong>Privacy &amp; Paper-Mode Note:</strong> Kabit is a private build. All screenshots, the 12.5-second hero loop, and the interactive sandbox use isolated, synthetic paper-mode feeds ($500.00 paper sandbox) with zero real account balances, live order IDs, API keys, or proprietary strategy parameters exposed.
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>Tyler Koeller &middot; Kabit Private Build</div>
+      <div class="footer-links">
+        <a href="/">tykoe.com</a>
+        <a href="/edgecase/">Edgecase</a>
+        <a href="https://www.linkedin.com/in/tykoe/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:xtkoeller@gmail.com">xtkoeller@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Native Lightbox Dialog -->
+  <dialog id="kabit-lightbox" class="lightbox" closedby="any" aria-labelledby="lb-title">
+    <div class="lb-shell">
+      <div class="lb-bar">
+        <h2 id="lb-title" class="lb-title">Kabit</h2>
+        <div class="lb-actions">
+          <button type="button" id="lb-prev" class="ctrl-btn" hidden>&lsaquo; Prev</button>
+          <button type="button" id="lb-next" class="ctrl-btn" hidden>Next &rsaquo;</button>
+          <button type="button" id="lb-close" class="ctrl-btn">Close &times;</button>
+        </div>
+      </div>
+      <div class="lb-stage">
+        <img id="lb-img" src="" alt="" fetchpriority="low" hidden />
+        <video id="lb-video" controls loop muted playsinline hidden></video>
+        <iframe id="lb-iframe" title="Kabit interactive paper-mode sandbox" hidden></iframe>
+      </div>
+      <div id="lb-caption" class="lb-footer"></div>
+    </div>
+  </dialog>
+
+  <script>
+    (() => {
+      const heroVideo = document.getElementById('kabit-hero-video');
+      const heroToggle = document.getElementById('hero-toggle-btn');
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (heroVideo && heroToggle) {
+        if (prefersReduced) {
+          heroVideo.pause();
+          heroToggle.setAttribute('aria-pressed', 'false');
+          heroToggle.textContent = 'Play';
+        }
+        heroToggle.addEventListener('click', () => {
+          if (heroVideo.paused) {
+            heroVideo.play().catch(() => {});
+            heroToggle.setAttribute('aria-pressed', 'true');
+            heroToggle.textContent = 'Pause';
+          } else {
+            heroVideo.pause();
+            heroToggle.setAttribute('aria-pressed', 'false');
+            heroToggle.textContent = 'Play';
+          }
+        });
+      }
+
+      const dialog = document.getElementById('kabit-lightbox');
+      const lbImg = document.getElementById('lb-img');
+      const lbVideo = document.getElementById('lb-video');
+      const lbIframe = document.getElementById('lb-iframe');
+      const lbTitle = document.getElementById('lb-title');
+      const lbCaption = document.getElementById('lb-caption');
+      const lbPrev = document.getElementById('lb-prev');
+      const lbNext = document.getElementById('lb-next');
+      const lbClose = document.getElementById('lb-close');
+
+      const galleryItems = Array.from(document.querySelectorAll('[data-lb-index]'));
+      let currentIdx = -1;
+
+      function resetMedia() {
+        lbImg.hidden = true;
+        lbImg.removeAttribute('src');
+        lbImg.alt = '';
+        lbVideo.pause();
+        lbVideo.hidden = true;
+        lbVideo.removeAttribute('src');
+        lbVideo.removeAttribute('poster');
+        lbVideo.load();
+        lbIframe.hidden = true;
+        lbIframe.removeAttribute('src');
+      }
+
+      function openMedia({ type, src, poster, title, caption, showNav }) {
+        resetMedia();
+        lbTitle.textContent = title || 'Kabit';
+        lbCaption.textContent = caption || '';
+        lbPrev.hidden = !showNav;
+        lbNext.hidden = !showNav;
+
+        if (type === 'video') {
+          lbVideo.src = src;
+          if (poster) lbVideo.setAttribute('poster', poster);
+          lbVideo.hidden = false;
+          lbVideo.load();
+          lbVideo.play().catch(() => {});
+        } else if (type === 'iframe') {
+          lbIframe.src = src;
+          lbIframe.hidden = false;
+        } else {
+          lbImg.src = src;
+          lbImg.alt = title || 'Kabit UI capture';
+          lbImg.hidden = false;
+        }
+
+        if (!dialog.open) {
+          if (typeof dialog.showModal === 'function') {
+            dialog.showModal();
+          } else {
+            dialog.setAttribute('open', '');
+          }
+        }
+      }
+
+      function openGalleryAt(idx) {
+        if (!galleryItems.length) return;
+        currentIdx = (idx + galleryItems.length) % galleryItems.length;
+        const el = galleryItems[currentIdx];
+        openMedia({
+          type: 'image',
+          src: el.getAttribute('data-lb-src'),
+          title: el.getAttribute('data-lb-title'),
+          caption: el.getAttribute('data-lb-caption'),
+          showNav: true,
+        });
+      }
+
+      galleryItems.forEach((el) => {
+        el.addEventListener('click', () => openGalleryAt(Number(el.getAttribute('data-lb-index'))));
+      });
+
+      document.querySelectorAll('[data-lb-type="video"]').forEach((el) => {
+        el.addEventListener('click', () => {
+          currentIdx = -1;
+          openMedia({
+            type: 'video',
+            src: el.getAttribute('data-lb-src'),
+            poster: el.getAttribute('data-lb-poster'),
+            title: el.getAttribute('data-lb-title'),
+            caption: el.getAttribute('data-lb-caption'),
+            showNav: false,
+          });
+        });
+      });
+
+      document.querySelectorAll('[data-open-sandbox]').forEach((el) => {
+        el.addEventListener('click', () => {
+          currentIdx = -1;
+          openMedia({
+            type: 'iframe',
+            src: '../site-assets/kabit-sim.html?v=2',
+            title: 'Kabit - Interactive Paper-Mode Sandbox',
+            caption: 'Simplified local browser simulation modeling entry fills, Barbell freeroll exits, and top-right Co-Pilot confirmations using 100% synthetic data.',
+            showNav: false,
+          });
+        });
+      });
+
+      lbPrev.addEventListener('click', () => {
+        if (currentIdx !== -1) openGalleryAt(currentIdx - 1);
+      });
+      lbNext.addEventListener('click', () => {
+        if (currentIdx !== -1) openGalleryAt(currentIdx + 1);
+      });
+      lbClose.addEventListener('click', () => dialog.close());
+
+      dialog.addEventListener('keydown', (e) => {
+        if (currentIdx === -1) return;
+        if (e.key === 'ArrowLeft') openGalleryAt(currentIdx - 1);
+        if (e.key === 'ArrowRight') openGalleryAt(currentIdx + 1);
+      });
+
+      // Fallback for browsers without <dialog closedby="any"> support (e.g., Safari)
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        dialog.addEventListener('click', (event) => {
+          if (event.target !== dialog) return;
+          const rect = dialog.getBoundingClientRect();
+          const inBox = (
+            rect.top <= event.clientY &&
+            event.clientY <= rect.top + rect.height &&
+            rect.left <= event.clientX &&
+            event.clientX <= rect.left + rect.width
+          );
+          if (!inBox) dialog.close();
+        });
+      }
+
+      dialog.addEventListener('close', resetMedia);
+    })();
+  </script>
+</body>
+</html>
