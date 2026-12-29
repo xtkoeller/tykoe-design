@@ -251,8 +251,8 @@ const PROJECTS = [
     file: 'die-of-cancer_sto8c5.gif',
     isGifMp4: true,
     w: 400, h: 300,
-    medium: 'Rotoscope Animation',
-    desc: 'Hand-drawn glowing neon line animation rotoscoped directly over live-action video.',
+    medium: 'Rotoscope Animation • Almonds',
+    desc: 'Hand-drawn glowing neon line animation rotoscoped directly over live-action video, excerpted from the Almonds short film.',
   },
   {
     id: 'loch-doubt',
