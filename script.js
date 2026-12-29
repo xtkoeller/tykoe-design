@@ -125,26 +125,6 @@ const PROJECTS = [
     ],
   },
   {
-    id: 'miami-nexus',
-    title: 'Miami University NEXUS Display',
-    category: 'BRAND',
-    tags: ['ART3D'],
-    localPath: 'site-assets/miami-nexus-display.webp',
-    w: 1400, h: 1703,
-    medium: '3D Spatial Rendering • Ideal Image Inc.',
-    desc: 'Photorealistic 3D rendering of a freestanding interactive athletic kiosk featuring powder-coated steel framing, dimensional typography, fabric graphic wings, and an integrated touchscreen bay.',
-  },
-  {
-    id: 'porsche-guide',
-    title: 'Porsche Fixture Care & Warranty Guide',
-    category: 'BRAND',
-    localPath: 'site-assets/porsche-care-guide.webp',
-    w: 1200, h: 1553,
-    lightBg: true,
-    medium: 'Print Collateral & 3D Visualization • Ideal Image Inc.',
-    desc: 'Client-facing dealership documentation pairing an architectural hospitality bar render with clean, scannable material-care and warranty typography.',
-  },
-  {
     id: 'dayton-dj',
     title: 'Dayton Mobile DJ — Brand Identity',
     category: 'BRAND',
@@ -170,15 +150,6 @@ const PROJECTS = [
     w: 960, h: 540,
     medium: 'Logo Animation • Staind',
     desc: 'Animated brush-stroke band logo reveal created for multi-platinum rock band Staind.',
-  },
-  {
-    id: 'remy25-smoke',
-    title: 'Remy — Neon Illustration',
-    category: 'ILLUSTRATION',
-    localPath: 'site-assets/remy25-smoke-poster.jpg',
-    w: 832, h: 480,
-    medium: 'Character Illustration',
-    desc: 'Custom neon character illustration set against a glowing nighttime facade.',
   },
   {
     id: 'almonds',
@@ -277,16 +248,6 @@ const PROJECTS = [
   },
 
   // --- BRAND & DESIGN ---
-  {
-    id: 'cbs-mycbs',
-    title: 'CBS All Access — Mobile Personalization UI',
-    category: 'BRAND',
-    localPath: 'site-assets/cbs-mycbs.webp',
-    w: 640, h: 1136,
-    lightBg: true,
-    medium: 'UI & Motion Prototyping • CBS Interactive',
-    desc: 'Single iOS drag-to-rank show personalization screen ("My CBS") from broader CBS All Access UI design across iOS, Android, web, and set-top devices (PlayStation, Roku), centered on motion-forward interactive prototypes.',
-  },
   {
     id: 'danger-matches',
     title: 'Danger Matches',
@@ -502,6 +463,15 @@ const PROJECTS = [
     desc: 'Loose impasto-style portrait of Alexei from Stranger Things with his cherry Slurpee.',
   },
   {
+    id: 'remy-neon',
+    title: 'Remy - Neon Illustration',
+    category: 'ILLUSTRATION',
+    localPath: 'site-assets/remy-neon.webp',
+    w: 1920, h: 1107,
+    medium: 'Character Illustration',
+    desc: 'Custom neon character illustration set against a glowing nighttime facade.',
+  },
+  {
     id: 'remy-shiftin',
     title: 'Remy Shiftin',
     category: 'ILLUSTRATION',
@@ -683,6 +653,36 @@ const PROJECTS = [
     medium: 'Commemorative Portrait',
     desc: 'Mixed-media portrait illustration integrating bold stencil "80" numerals for a family milestone.',
   },
+  {
+    id: 'miami-nexus',
+    title: 'Miami University NEXUS Display',
+    category: 'BRAND',
+    tags: ['ART3D'],
+    localPath: 'site-assets/miami-nexus-display.webp',
+    w: 1400, h: 1703,
+    medium: '3D Spatial Rendering • Ideal Image Inc.',
+    desc: 'Photorealistic 3D rendering of a freestanding interactive athletic kiosk featuring powder-coated steel framing, dimensional typography, fabric graphic wings, and an integrated touchscreen bay.',
+  },
+  {
+    id: 'porsche-guide',
+    title: 'Porsche Fixture Care & Warranty Guide',
+    category: 'BRAND',
+    localPath: 'site-assets/porsche-care-guide.webp',
+    w: 1200, h: 1553,
+    lightBg: true,
+    medium: 'Print Collateral & 3D Visualization • Ideal Image Inc.',
+    desc: 'Client-facing dealership documentation pairing an architectural hospitality bar render with clean, scannable material-care and warranty typography.',
+  },
+  {
+    id: 'cbs-mycbs',
+    title: 'CBS All Access — Mobile Personalization UI',
+    category: 'BRAND',
+    localPath: 'site-assets/cbs-mycbs.webp',
+    w: 640, h: 1136,
+    lightBg: true,
+    medium: 'UI & Motion Prototyping • CBS Interactive',
+    desc: 'Single iOS drag-to-rank show personalization screen ("My CBS") from broader CBS All Access UI design across iOS, Android, web, and set-top devices (PlayStation, Roku), centered on motion-forward interactive prototypes.',
+  },
 ];
 
 // Attach slug + fast lookup map
@@ -788,11 +788,21 @@ function initHeroReel() {
   }
 
   // Load YouTube IFrame API asynchronously
+  const disableCaptions = (p) => {
+    try {
+      p.unloadModule('captions');
+      p.unloadModule('cc');
+      p.setOption('captions', 'track', {});
+      p.setOption('cc', 'track', {});
+    } catch {}
+  };
+
   window.onYouTubeIframeAPIReady = () => {
     try {
       ytPlayer = new window.YT.Player('hero-reel-iframe', {
         events: {
           onReady: (e) => {
+            disableCaptions(e.target);
             if (prefersReducedMotion) {
               e.target.pauseVideo();
               reelPlaying = false;
@@ -800,9 +810,15 @@ function initHeroReel() {
             reelMuted = e.target.isMuted();
             updateReelUI();
           },
+          onApiChange: (e) => {
+            disableCaptions(e.target);
+          },
           onStateChange: (e) => {
             // 1 = PLAYING, 2 = PAUSED, 0 = ENDED
-            if (e.data === 1) reelPlaying = true;
+            if (e.data === 1) {
+              reelPlaying = true;
+              disableCaptions(e.target);
+            }
             if (e.data === 2 || e.data === 0) reelPlaying = false;
             updateReelUI();
           },
