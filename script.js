@@ -143,6 +143,15 @@ const PROJECTS = [
       { type: 'video', src: 'https://res.cloudinary.com/dydqxus0f/image/upload/f_mp4,q_auto/dayton-mobile-dj_xfz5oz.gif', poster: 'https://res.cloudinary.com/dydqxus0f/image/upload/so_0,f_auto,q_auto/dayton-mobile-dj_xfz5oz.jpg', label: 'Color Lockups', caption: 'Cycling preview testing legibility and contrast of the Dayton Mobile DJ badge across core brand color pairings.' },
     ],
   },
+  {
+    id: 'sally-diner',
+    title: "I'll have what she's havin!",
+    category: 'ILLUSTRATION',
+    localPath: 'site-assets/sally-diner.webp',
+    w: 1080, h: 1920,
+    medium: 'Digital Painting • Caricature',
+    desc: "Caricaturized digital painting of Sally (Meg Ryan) from the iconic diner scene in When Harry Met Sally, pairing expressive brushwork with bold geometric framing.",
+  },
 
   // --- MOTION ---
   {
